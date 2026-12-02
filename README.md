@@ -8,48 +8,48 @@ Pastikan komputer sudah memiliki PHP 8.3 atau lebih baru, Composer, Node.js dan 
 
 1. Masuk ke folder proyek:
 
-   ```bash
-   cd bahan-baku-kolektif
-   ```
+    ```bash
+    cd bahan-baku-kolektif
+    ```
 
 2. Pasang dependency PHP dan JavaScript:
 
-   ```bash
-   composer install
-   npm install
-   ```
+    ```bash
+    composer install
+    npm install
+    ```
 
 3. Buat konfigurasi lokal dan kunci aplikasi:
 
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
 
-   Jika file `.env` sudah ada, jangan menimpanya. Atur nilai `DB_*` di dalamnya agar sesuai dengan MySQL lokal, lalu buat database dengan nama yang sama. `.env` berisi konfigurasi lokal dan tidak ikut dibagikan melalui Git.
+    Jika file `.env` sudah ada, jangan menimpanya. Atur nilai `DB_*` di dalamnya agar sesuai dengan MySQL lokal, lalu buat database dengan nama yang sama. `.env` berisi konfigurasi lokal dan tidak ikut dibagikan melalui Git.
 
 4. Siapkan tabel database dan aset frontend:
 
-   ```bash
-   php artisan migrate
-   npm run build
-   ```
+    ```bash
+    php artisan migrate
+    npm run build
+    ```
 
 5. Pasang konfigurasi Laravel Boost untuk agent coding seperti Claude Code, Codex, dan OpenCode:
 
-   ```bash
-   php artisan boost:install
-   ```
+    ```bash
+    php artisan boost:install
+    ```
 
-   Jalankan perintah ini jika folder atau konfigurasi agent Boost (misalnya `.claude`) belum ada atau perlu dibuat ulang.
+    Jalankan perintah ini jika folder atau konfigurasi agent Boost (misalnya `.claude`) belum ada atau perlu dibuat ulang.
 
 6. Jalankan aplikasi lokal:
 
-   ```bash
-   composer run dev
-   ```
+    ```bash
+    composer run dev
+    ```
 
-   Buka alamat yang ditampilkan di terminal (biasanya `http://localhost:8000`). Hentikan server dengan `Ctrl+C`.
+    Buka alamat yang ditampilkan di terminal (biasanya `http://localhost:8000`). Hentikan server dengan `Ctrl+C`.
 
 ## Setelah `git pull`
 
