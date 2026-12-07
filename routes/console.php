@@ -1,8 +1,19 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
+use App\Services\DeliveryAndRefundService;
+use App\Services\PoolReservationService;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Artisan::command('app:expire-reservations', function (PoolReservationService $service): void {
+    $count = $service->expireReservations();
+    $this->info("Expired {$count} reservation(s).");
+})->purpose('Expire unpaid pool reservations and release quota');
+
+Artisan::command('app:process-delivery-retries-and-refunds', function (DeliveryAndRefundService $service): void {
+    $count = $service->processRetriesAndRefunds();
+    $this->info("Processed {$count} refund(s).");
+})->purpose('Process failed delivery retries and idempotent refunds');
+
+Schedule::command('app:expire-reservations')->everyMinute();
+Schedule::command('app:process-delivery-retries-and-refunds')->everyFiveMinutes();
