@@ -138,8 +138,10 @@ it('expires unpaid reservations and releases quota', function (): void {
     $reservationService = app(PoolReservationService::class);
     $paymentService = app(PaymentSimulationService::class);
 
-    $participant = $reservationService->joinPool($customer, $pool, $address, 4, 10000, -5);
+    $participant = $reservationService->joinPool($customer, $pool, $address, 4, 10000);
     $tx = $paymentService->createAttempt($participant, 'QRIS');
+
+    $participant->update(['reservation_expires_at' => now()->subMinute()]);
 
     $expiredCount = $reservationService->expireReservations();
 
