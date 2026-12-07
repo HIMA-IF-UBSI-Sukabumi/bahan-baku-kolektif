@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-brown': '#78350F',
+        'on-warm-brown': '#FFFBEB',
+        'medium-brown': '#92400E',
+        'pale-cream': '#FFFBEB',
+        'warm-cream': '#FEF3C7',
+        'harvest-amber': '#D97706',
+        'amber-hover': '#B45309',
+        'amber-accent': '#FBBF24',
+        'on-harvest-amber': '#2A2A2A',
+        'amber-gold': '#F59E0B',
+        'on-amber-gold': '#71320E',
+        'card-border': '#FDE68A',
+        'pool-red': '#B91C1C',
+        'savings-green': '#15803D',
+        'savings-bg': '#DCFCE7',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#991B1B',
+        'info-blue': '#1E40AF',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#78350F',
+        'light-secondary': '#78350F',
+        'light-on-secondary': '#FFFBEB',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEE2E2',
+        'light-on-tertiary-container': '#991B1B',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FEF3C7',
+        'light-on-background': '#78350F',
+        'light-surface': '#FFFBEB',
+        'light-surface-dim': '#FDE68A',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBEB',
+        'light-surface-container': '#FEF3C7',
+        'light-surface-container-high': '#FDE68A',
+        'light-surface-container-highest': '#FBBF24',
+        'light-on-surface': '#78350F',
+        'light-surface-variant': '#FFFBEB',
+        'light-on-surface-variant': '#92400E',
+        'light-outline': '#D97706',
+        'light-outline-variant': '#FDE68A',
+        'light-inverse-surface': '#78350F',
+        'light-inverse-on-surface': '#FFFBEB',
+        'light-inverse-primary': '#FBBF24',
+        'light-shadow': '#78350F',
+        'light-scrim': '#78350F',
+        'dark-primary': '#FFB77D',
+        'dark-on-primary': '#4D2600',
+        'dark-primary-container': '#D97707',
+        'dark-on-primary-container': '#432000',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#76330D',
+        'dark-on-secondary-container': '#FC9E6F',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-tertiary-container': '#FF5449',
+        'dark-on-tertiary-container': '#5B0004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A120B',
+        'dark-on-background': '#F2DFD3',
+        'dark-surface': '#1A120B',
+        'dark-surface-dim': '#1A120B',
+        'dark-surface-bright': '#42372F',
+        'dark-surface-container-lowest': '#150C06',
+        'dark-surface-container-low': '#231A13',
+        'dark-surface-container': '#271E16',
+        'dark-surface-container-high': '#322820',
+        'dark-surface-container-highest': '#3E332B',
+        'dark-on-surface': '#F2DFD3',
+        'dark-surface-variant': '#554336',
+        'dark-on-surface-variant': '#DBC2B0',
+        'dark-outline': '#A38C7C',
+        'dark-outline-variant': '#554336',
+        'dark-inverse-surface': '#F2DFD3',
+        'dark-inverse-on-surface': '#392E26',
+        'dark-inverse-primary': '#904D00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
+    <div class="px-gutter-md py-3 flex items-center justify-between gap-3">
+      <a href="#checkout" class="inline-flex items-center gap-1 font-body text-label-lg text-warm-brown">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Kembali</span>
+      </a>
+      <span class="font-headline text-title-md text-warm-brown">Pembayaran</span>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-4 flex flex-col gap-4">
+
+    <!-- 3-Step Progress -->
+    <section class="bg-pale-cream border border-card-border rounded-lg p-3 shadow-sm">
+      <ol class="grid grid-cols-3 gap-2 text-center">
+        <li class="flex flex-col items-center gap-1">
+          <span class="w-6 h-6 rounded-full bg-savings-bg text-savings-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+          </span>
+          <span class="font-body text-label-sm text-savings-green">Rincian</span>
+        </li>
+        <li class="flex flex-col items-center gap-1">
+          <span class="w-6 h-6 rounded-full bg-harvest-amber text-on-harvest-amber font-mono text-label-sm flex items-center justify-center">2</span>
+          <span class="font-body text-label-sm text-warm-brown">Pembayaran</span>
+        </li>
+        <li class="flex flex-col items-center gap-1">
+          <span class="w-6 h-6 rounded-full bg-light-surface-container-lowest border border-card-border text-light-on-surface-variant font-mono text-label-sm flex items-center justify-center">3</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant">Selesai</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Countdown Banner -->
+    <section class="bg-pale-cream border-2 border-warning-amber rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-amber-gold text-on-amber-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+        </span>
+        <div>
+          <h1 class="font-headline text-title-md text-warm-brown tabular-nums">Selesaikan dalam 24:36</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Kuota kamu ditahan sampai waktu habis.</p>
+        </div>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+        <div class="h-full bg-warning-amber rounded-full" style="width: 82%"></div>
+      </div>
+    </section>
+
+    <!-- Order Summary Card -->
+    <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+      <div class="flex items-center justify-between border-b border-card-border pb-2">
+        <h2 class="font-headline text-title-md text-warm-brown">Ringkasan</h2>
+        <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">TRX-20261203-0001</span>
+      </div>
+      <div class="flex justify-between text-body-sm">
+        <span>Pool Tepung Terigu (50 kg)</span>
+        <span class="tabular-nums font-body text-label-sm">Rp 1.250.000</span>
+      </div>
+      <div class="flex justify-between text-body-sm">
+        <span>Ongkir customer</span>
+        <span class="tabular-nums font-body text-label-sm">Rp 80.000</span>
+      </div>
+      <div class="flex justify-between text-body-sm text-savings-green">
+        <span>Subsidi ongkir (50%)</span>
+        <span class="tabular-nums font-body text-label-sm">- Rp 40.000</span>
+      </div>
+      <div class="border-t border-card-border pt-2 flex justify-between items-center">
+        <span class="font-headline text-title-md text-warm-brown">Total bayar</span>
+        <span class="font-headline text-title-lg text-warm-brown tabular-nums">Rp 1.290.000</span>
+      </div>
+    </section>
+
+    <!-- Pilih Metode Pembayaran -->
+    <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-headline text-title-md text-warm-brown">Pilih Metode Pembayaran</h2>
+        <span class="px-2 py-0.5 rounded-full bg-pale-cream border border-card-border font-body text-label-sm text-light-on-surface-variant">Simulasi</span>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <div class="rounded-md border border-card-border p-3 flex items-center gap-3">
+          <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">account_balance</span>
+          <div>
+            <p class="font-body text-label-lg text-warm-brown">Transfer Bank</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">BCA, Mandiri, BNI, BRI</p>
+          </div>
+        </div>
+        <div class="rounded-md border border-card-border p-3 flex items-center gap-3">
+          <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">account_balance_wallet</span>
+          <div>
+            <p class="font-body text-label-lg text-warm-brown">E-Wallet</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">GoPay, OVO, DANA</p>
+          </div>
+        </div>
+        <div class="rounded-md border-2 border-harvest-amber bg-pale-cream p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">qr_code_2</span>
+            <div>
+              <p class="font-body text-label-lg text-warm-brown">QRIS</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Scan instan</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-harvest-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+      </div>
+
+      <!-- QRIS Box -->
+      <div class="bg-pale-cream border border-card-border rounded-md p-4 flex flex-col items-center gap-2">
+        <div class="bg-light-surface-container-lowest border border-card-border rounded p-3">
+          <svg width="112" height="112" viewBox="0 0 24 24" fill="none" aria-label="Contoh QR Code QRIS" class="text-warm-brown">
+            <rect x="2" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+            <rect x="4" y="4" width="3" height="3" fill="currentColor"></rect>
+            <rect x="15" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+            <rect x="17" y="4" width="3" height="3" fill="currentColor"></rect>
+            <rect x="2" y="15" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+            <rect x="4" y="17" width="3" height="3" fill="currentColor"></rect>
+            <rect x="11" y="3" width="2" height="2" fill="currentColor"></rect>
+            <rect x="11" y="7" width="2" height="4" fill="currentColor"></rect>
+            <rect x="3" y="11" width="4" height="2" fill="currentColor"></rect>
+            <rect x="9" y="11" width="4" height="2" fill="currentColor"></rect>
+            <rect x="15" y="11" width="3" height="2" fill="currentColor"></rect>
+            <rect x="20" y="11" width="2" height="5" fill="currentColor"></rect>
+            <rect x="11" y="15" width="4" height="2" fill="currentColor"></rect>
+            <rect x="17" y="15" width="2" height="3" fill="currentColor"></rect>
+            <rect x="11" y="19" width="2" height="3" fill="currentColor"></rect>
+            <rect x="15" y="20" width="7" height="2" fill="currentColor"></rect>
+          </svg>
+        </div>
+        <span class="font-body text-label-sm text-warm-brown">Scan QRIS Simulasi</span>
+      </div>
+
+      <button type="button" class="w-full py-3 px-6 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">
+        Bayar Sekarang
+      </button>
+    </section>
+
+    <!-- State Variants -->
+    <section class="flex flex-col gap-3">
+      <h2 class="font-headline text-title-md text-warm-brown">Variasi Status Pembayaran</h2>
+
+      <!-- Processing -->
+      <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 flex flex-col gap-2.5">
+        <span class="font-body text-label-sm text-light-on-surface-variant">Processing</span>
+        <button type="button" disabled class="w-full py-3 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg inline-flex items-center justify-center gap-2 cursor-wait">
+          <svg class="animate-spin h-4 w-4 text-on-harvest-amber" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span>Memproses pembayaran...</span>
+        </button>
+      </div>
+
+      <!-- Success -->
+      <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 flex flex-col items-center text-center gap-2.5">
+        <span class="font-body text-label-sm text-light-on-surface-variant self-start">Success</span>
+        <span class="w-11 h-11 rounded-full bg-savings-bg text-savings-green flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </span>
+        <h3 class="font-headline text-title-md text-warm-brown">Pembayaran Berhasil</h3>
+        <div class="w-full bg-savings-bg rounded p-2.5 text-savings-green font-body text-label-sm">
+          Kuotamu sudah terhitung di pool
+        </div>
+        <div class="grid grid-cols-2 gap-2 w-full">
+          <button type="button" class="py-2 px-3 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-sm">Lihat Pesanan</button>
+          <button type="button" class="py-2 px-3 rounded border border-card-border text-warm-brown font-body text-label-sm">Jelajah Pool Lain</button>
+        </div>
+      </div>
+
+      <!-- Failed -->
+      <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 flex flex-col gap-2.5">
+        <span class="font-body text-label-sm text-light-on-surface-variant">Failed</span>
+        <div role="alert" class="bg-light-tertiary-container border border-danger-red/30 rounded p-3 flex items-start gap-2 text-danger-red">
+          <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+          <p class="font-body text-label-sm">Pembayaran gagal. Kamu masih bisa mencoba lagi selama waktu reservasi belum habis.</p>
+        </div>
+        <div class="flex items-center justify-between bg-pale-cream border border-card-border rounded px-3 py-2">
+          <span class="font-body text-body-sm text-warm-brown">Percobaan #1</span>
+          <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-danger-red font-body text-label-sm">Gagal</span>
+        </div>
+        <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Coba Lagi</button>
+      </div>
+
+      <!-- Expired -->
+      <div class="bg-pale-cream border border-card-border rounded-lg p-4 flex flex-col items-center text-center gap-2.5">
+        <span class="font-body text-label-sm text-light-on-surface-variant self-start">Expired</span>
+        <h3 class="font-headline text-title-md text-warm-brown">Waktu reservasi habis</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Kuota telah dilepas</p>
+        <div class="grid grid-cols-2 gap-2 w-full">
+          <button type="button" class="py-2 px-3 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-sm">Gabung Lagi</button>
+          <button type="button" class="py-2 px-3 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-label-sm">Kembali ke Pool</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>

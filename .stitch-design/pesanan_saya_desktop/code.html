@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya — BahanBakuKolektif</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-brown': '#78350F',
+        'on-warm-brown': '#FFFBEB',
+        'medium-brown': '#92400E',
+        'pale-cream': '#FFFBEB',
+        'warm-cream': '#FEF3C7',
+        'harvest-amber': '#D97706',
+        'amber-hover': '#B45309',
+        'amber-accent': '#FBBF24',
+        'on-harvest-amber': '#2A2A2A',
+        'amber-gold': '#F59E0B',
+        'on-amber-gold': '#71320E',
+        'card-border': '#FDE68A',
+        'pool-red': '#B91C1C',
+        'savings-green': '#15803D',
+        'savings-bg': '#DCFCE7',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#991B1B',
+        'info-blue': '#1E40AF',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#78350F',
+        'light-secondary': '#78350F',
+        'light-on-secondary': '#FFFBEB',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEE2E2',
+        'light-on-tertiary-container': '#991B1B',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FEF3C7',
+        'light-on-background': '#78350F',
+        'light-surface': '#FFFBEB',
+        'light-surface-dim': '#FDE68A',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBEB',
+        'light-surface-container': '#FEF3C7',
+        'light-surface-container-high': '#FDE68A',
+        'light-surface-container-highest': '#FBBF24',
+        'light-on-surface': '#78350F',
+        'light-surface-variant': '#FFFBEB',
+        'light-on-surface-variant': '#92400E',
+        'light-outline': '#D97706',
+        'light-outline-variant': '#FDE68A',
+        'light-inverse-surface': '#78350F',
+        'light-inverse-on-surface': '#FFFBEB',
+        'light-inverse-primary': '#FBBF24',
+        'light-shadow': '#78350F',
+        'light-scrim': '#78350F',
+        'dark-primary': '#FFB77D',
+        'dark-on-primary': '#4D2600',
+        'dark-primary-container': '#D97707',
+        'dark-on-primary-container': '#432000',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#76330D',
+        'dark-on-secondary-container': '#FC9E6F',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-tertiary-container': '#FF5449',
+        'dark-on-tertiary-container': '#5B0004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A120B',
+        'dark-on-background': '#F2DFD3',
+        'dark-surface': '#1A120B',
+        'dark-surface-dim': '#1A120B',
+        'dark-surface-bright': '#42372F',
+        'dark-surface-container-lowest': '#150C06',
+        'dark-surface-container-low': '#231A13',
+        'dark-surface-container': '#271E16',
+        'dark-surface-container-high': '#322820',
+        'dark-surface-container-highest': '#3E332B',
+        'dark-on-surface': '#F2DFD3',
+        'dark-surface-variant': '#554336',
+        'dark-on-surface-variant': '#DBC2B0',
+        'dark-outline': '#A38C7C',
+        'dark-outline-variant': '#554336',
+        'dark-inverse-surface': '#F2DFD3',
+        'dark-inverse-on-surface': '#392E26',
+        'dark-inverse-primary': '#904D00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Customer Navbar -->
+  <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="#jelajah-pool" class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber rounded-sm">
+          <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+          </span>
+          <span class="font-headline text-title-md text-warm-brown">BahanBakuKolektif</span>
+        </a>
+
+        <nav aria-label="Navigasi Customer" class="hidden md:flex items-center gap-6">
+          <a href="#jelajah-pool" class="font-body text-label-lg text-light-on-surface-variant hover:text-warm-brown transition-colors duration-state-change ease-state-change">
+            Jelajah Pool
+          </a>
+          <a href="#pesanan-saya" aria-current="page" class="font-body text-label-lg text-warm-brown border-b-2 border-harvest-amber pb-0.5">
+            Pesanan Saya
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Notifikasi (3 belum dibaca)" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </button>
+
+        <div class="relative">
+          <button id="desktop-avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border border-card-border hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-7 h-7 rounded-full object-cover border border-card-border">
+            <span class="font-body text-label-lg text-warm-brown">Sari Roti</span>
+            <span class="material-symbols-outlined text-body-md text-warm-brown" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="desktop-avatar-menu" role="menu" aria-label="Menu Akun Customer" class="hidden absolute right-0 mt-2 w-56 bg-light-surface-container-lowest border border-card-border rounded-lg shadow-md py-1.5 flex flex-col z-40">
+            <a href="#profil" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span><span>Profil</span></a>
+            <a href="#alamat-saya" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream"><span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span><span>Alamat Saya</span></a>
+            <div class="my-1 border-t border-card-border"></div>
+            <button type="button" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-danger-red hover:bg-light-tertiary-container text-left w-full"><span class="material-symbols-outlined text-title-md text-danger-red" aria-hidden="true">logout</span><span>Keluar</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+
+    <!-- 2. Title -->
+    <section class="flex flex-col gap-1">
+      <h1 class="font-headline text-headline-lg text-warm-brown">Pesanan Saya</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant">Pantau status pembayaran, progres MOQ pool, pengiriman, dan pengembalian dana.</p>
+    </section>
+
+    <!-- 3. Status Tabs with Counts -->
+    <section aria-label="Filter Status Pesanan" class="bg-pale-cream border border-card-border rounded-lg px-4 pt-3 shadow-sm overflow-x-auto">
+      <div role="tablist" class="flex items-center gap-2 min-w-max">
+        <button type="button" role="tab" aria-selected="true" class="order-tab px-4 py-2.5 font-body text-label-lg text-warm-brown border-b-2 border-harvest-amber whitespace-nowrap">
+          Semua <span class="ml-1 px-2 py-0.5 rounded-full bg-harvest-amber text-on-harvest-amber font-body text-label-sm tabular-nums">12</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="order-tab px-4 py-2.5 font-body text-label-lg text-light-on-surface-variant border-b-2 border-transparent hover:text-warm-brown whitespace-nowrap">
+          Menunggu Bayar <span class="ml-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-sm tabular-nums">1</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="order-tab px-4 py-2.5 font-body text-label-lg text-light-on-surface-variant border-b-2 border-transparent hover:text-warm-brown whitespace-nowrap">
+          Dibayar <span class="ml-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-sm tabular-nums">2</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="order-tab px-4 py-2.5 font-body text-label-lg text-light-on-surface-variant border-b-2 border-transparent hover:text-warm-brown whitespace-nowrap">
+          Sedang Dikirim <span class="ml-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-sm tabular-nums">2</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="order-tab px-4 py-2.5 font-body text-label-lg text-light-on-surface-variant border-b-2 border-transparent hover:text-warm-brown whitespace-nowrap">
+          Selesai <span class="ml-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-sm tabular-nums">4</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="order-tab px-4 py-2.5 font-body text-label-lg text-light-on-surface-variant border-b-2 border-transparent hover:text-warm-brown whitespace-nowrap">
+          Refund <span class="ml-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-sm tabular-nums">3</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Search & Date Filter -->
+    <section class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+      <div class="relative flex-1">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Cari nama produk atau kode pesanan (mis. TRX-20261203-0001)" aria-label="Cari pesanan" class="w-full pl-10 pr-4 py-2.5 rounded bg-light-surface-container-lowest border border-card-border font-body text-body-md text-warm-brown placeholder:text-light-on-surface-variant/75 focus:border-harvest-amber focus:ring-harvest-amber">
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+        <select aria-label="Filter tanggal pesanan" class="py-2.5 pl-3 pr-9 rounded bg-light-surface-container-lowest border border-card-border font-body text-body-sm text-warm-brown focus:border-harvest-amber focus:ring-harvest-amber">
+          <option value="all">Semua Tanggal</option>
+          <option value="7d">7 Hari Terakhir</option>
+          <option value="30d">30 Hari Terakhir</option>
+          <option value="90d">3 Bulan Terakhir</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 5. List of Order Cards (All 7 States) -->
+    <section class="flex flex-col gap-4">
+
+      <!-- 1. Menunggu Bayar -->
+      <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-warm-brown tabular-nums">TRX-20261203-0001</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 3 Des 2026, 14:20</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-gold text-on-amber-gold font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">hourglass_top</span>
+            <span>Menunggu Bayar</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvhGwayzfCJ6u3yNPsYRmA0Ur9F0BiukFWV6NdrVaJ0RSF5mz0y4S2-bhOum-ng9b_yc7hcdvQcbgVuEHffCjcwUlV6RAzqFhJk8Fi8EYOMGycCEjV6x0--BlTneEC6_dhXP1IlQS_R7_1VqcSwj8zyWcmaWuCJxtMSHfg_sUVkoOeflZ-6V7DkAvCF3iXdkUzzjnFDx0ZLf3dY9ZdlRQLzlRMtu_0mmUBw7OeMiwcYOBHtMA2oFM2wF9F" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-warm-brown">Pool Tepung Terigu Protein Tinggi 25 kg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">CV Sumber Pangan Jaya • 50 kg</p>
+              <p class="font-body text-label-lg text-warm-brown tabular-nums">Total: Rp 1.290.000</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:items-end gap-2.5 shrink-0">
+            <span role="timer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-danger-red bg-light-tertiary-container text-danger-red font-body text-label-sm tabular-nums">
+              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+              <span>Sisa waktu bayar 12:30</span>
+            </span>
+            <button type="button" class="px-5 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg hover:bg-amber-hover">
+              Bayar Sekarang
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Dibayar -->
+      <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-warm-brown tabular-nums">TRX-20261202-0084</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 2 Des 2026, 09:45</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
+            <span>Dibayar</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4REMa4EQh1vKTMlaVGqo7xjfdNum4IHzTncl6ZtaXTY2VB1K4AgFqDHVooLAAhyQ2Dp9FZPAlN4Uk5W8MbrWiPLSo5cYHIEdVRzxovhXwd3CVKv4P13FpvN-n1GcIZd_ILLGEDwRRVvl1QGlazRisMs6FwXzN1tZFKBcJJQI5UTbv4uUX7Q3zZc62SbT0KWFeILl6fLFqw77-OLTNsg06PsaMFIsmgMp6AT0wPmgoZ0Ntqwylb445JA" alt="Gula Pasir Kristal 50kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-warm-brown">Pool Gula Pasir Kristal 50 kg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">UD Manis Nusantara • 2 karung</p>
+              <p class="font-body text-label-lg text-warm-brown tabular-nums">Total: Rp 1.370.000</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 w-full sm:w-72 shrink-0">
+            <p class="font-body text-body-sm text-light-on-surface-variant">Menunggu MOQ tercapai dan pool ditutup supplier</p>
+            <div class="relative w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full bg-savings-green rounded-full" style="width: 64%"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 bg-warm-brown" style="left: 50%"></div>
+            </div>
+            <span class="font-mono text-label-sm text-warm-brown tabular-nums">64 / 100 karung, MOQ 50</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Sedang Dikirim -->
+      <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-warm-brown tabular-nums">TRX-20261130-0042</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 30 Nov 2026, 16:10</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pale-cream border border-info-blue/30 text-info-blue font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_shipping</span>
+            <span>Sedang Dikirim</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM9cj4YUZq-2WNGX-XgYJi2tP1-HsMCmjKtGD6c_mbPn3ZdZYxwVueJCxU-fIkcGjqYjTQITU4lpz5nthfHE737qDvzQ9EZDTQoXJqkZZX4KXynUUv5d4PzT2i4zMTsAs-ZxSVxV8Ko6G67VYo60KyGQ863BFkNXyHdpZR0RkzK0jrz-2aG-Sy9HXVylzNdtZCR_ggtKEpN6goq0631YoqwlOAVjrIh4S6iATRc5chbbqghlDutRfQ6sbKZQ" alt="Minyak Goreng Sawit 18L" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-warm-brown">Pool Minyak Goreng Sawit 18L</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">PT Agro Nabati Sejahtera • 4 jerigen</p>
+              <p class="font-body text-label-lg text-warm-brown tabular-nums">Total: Rp 1.112.000</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:items-end gap-2 shrink-0">
+            <div class="text-left sm:text-right">
+              <p class="font-body text-label-sm text-warm-brown">JNE Trucking (JTR)</p>
+              <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Resi: JTR-8849201452</p>
+            </div>
+            <button type="button" class="px-5 py-2.5 rounded border border-card-border bg-pale-cream text-warm-brown font-body text-label-lg hover:bg-warm-cream">
+              Lacak Pengiriman
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Kendala Pengiriman -->
+      <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-warm-brown tabular-nums">TRX-20261128-0019</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 28 Nov 2026, 11:05</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-danger-red font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">report_problem</span>
+            <span>Kendala Pengiriman</span>
+          </span>
+        </div>
+
+        <div role="alert" class="bg-light-tertiary-container border border-danger-red/30 rounded-md p-3 flex items-center justify-between gap-3 flex-wrap text-danger-red">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            <span class="font-body text-label-sm">Armada mengalami kendala pengiriman. Konfirmasi pilihanmu.</span>
+          </div>
+          <span class="font-body text-label-sm tabular-nums">Keputusan kirim ulang: sisa 18 jam</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCn2AtNDoG2Wit1pr16tJ6w_Ew2UlT6Cmkea3Qa4mJV1jPfV82WafDA9DeoWzcsG3wrvqjRPdI5p8Cb4FSwA_4aRsnX80LtBE2Dvc1dMIfmHORGdgJe99EUmH6R9haVQiD2f42OYnsEr1jXxQWAYMXXEfZj2i9G7eJp1HySwd4G7v49JToPd59ppb6befWa_BrPQgOdnu1SyICYPiPzoFr3W8UXo1kCAz-mkyui1Hki46jvBCM88Eo7KU" alt="Cabai Merah Keriting 10kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-warm-brown">Pool Cabai Merah Keriting 10 kg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sentra Sayur Lembang • 10 kg</p>
+              <p class="font-body text-label-lg text-warm-brown tabular-nums">Total: Rp 360.000</p>
+            </div>
+          </div>
+
+          <button type="button" class="px-5 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg hover:bg-amber-hover shrink-0">
+            Lihat Keputusan
+          </button>
+        </div>
+      </article>
+
+      <!-- 5. Selesai -->
+      <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-warm-brown tabular-nums">TRX-20261122-0103</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 22 Nov 2026, 08:30</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span>Selesai</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXFwUF2MTO330yNr11D6_xXDdhFjVwPk4A0bxMIFEZQLFb-b8c4rp5eTJTPjtqx36cIrLVWj-8nwYUysO8K6N9URDEjBR4svdOpMMxZCTM9gy9w_J1MslEymvjP00CH30CfbxKgtduNrxx6xlJdzzP6tRXqNGjxGwpY6dZxNi02UQkZjwTACjuNPBSiMLVkVleYR6ugqOq8tYS8XkIQz5xuiNSVZPY_lsiUfvar5APUoV-CcWMfa6a_j0" alt="Beras Pandan Wangi 25kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-warm-brown">Pool Beras Pandan Wangi 25 kg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Penggilingan Padi Cianjur • 3 sak</p>
+              <p class="font-body text-label-lg text-warm-brown tabular-nums">Total: Rp 1.065.000</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" class="px-4 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg hover:bg-amber-hover">
+              Tulis Ulasan
+            </button>
+            <button type="button" class="px-4 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-label-lg hover:bg-pale-cream">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Refund Diproses / Refunded -->
+      <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-warm-brown tabular-nums">TRX-20261118-0077</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 18 Nov 2026, 13:15</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-warm-brown font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">autorenew</span>
+            <span>Refund Diproses</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQPU3R1lsW_CZcFZ2hwka9IlKd7j9Z1mhiVFsXN6GRGTBetCMP3OHOfewBTipyMttOxopI8jqA8Sac3Dtq7OuYhdkAa5YWZ-_cQuTPPoMdH-8fqjOcEAL7VcpL747W7OffHgYTB2wZWTgHadZEDiI7ty8L6Xc4_3x0hjWXO-Zcg8R5R80FtH79ORp26F36BQZEOhxIoqW2iRHbdfM3a2Ds75npcjjRu7azx1f8hNJIwn9jW2tg30gwopIf" alt="Bawang Merah Brebes 10kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-warm-brown">Pool Bawang Merah Brebes 10 kg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Koperasi Tani Brebes • 10 kg</p>
+              <p class="font-body text-label-lg text-savings-green tabular-nums">Dana dikembalikan: Rp 305.000</p>
+            </div>
+          </div>
+
+          <button type="button" class="px-5 py-2.5 rounded border border-card-border bg-pale-cream text-warm-brown font-body text-label-lg hover:bg-warm-cream shrink-0">
+            Lihat Refund
+          </button>
+        </div>
+      </article>
+
+      <!-- 7. Dibatalkan (Gray-brown card) -->
+      <article class="bg-pale-cream border border-card-border rounded-lg p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">TRX-20261115-0012</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">• 15 Nov 2026, 19:00</span>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-danger-red font-body text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cancel</span>
+            <span>Dibatalkan</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtMkjNdtKeNLAnNK0A3o8lRcXZ2-Nao6FYtFkKwxdOQUE0PQ7K5vCcz1FC_HqOodgw4o9tr3tOHj-Dai3Yn0peH_tPPOoRDEt49ZN_CxVdE7EDINfpe-ZIFhP6fFOJkQD_eVL5AVA3Etkgg8PNENpmEXRF2qPsRDuYuTw5IfCfDOVJOMiRKVhZ7F1QEaoWzLIZqzFFWXL8Q8FUFCSjH8JNNESaOa1Ht-Ls_0cod2AdMwxyqiOqSmOP5Wd00g" alt="Margarin Serbaguna 15kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-light-on-surface-variant">Pool Margarin Serbaguna 15 kg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">PT Roti Mitra Grosir • 1 karton</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant">Alasan: Waktu pembayaran habis</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 6. Pagination -->
+    <nav aria-label="Paginasi Pesanan" class="flex items-center justify-center gap-2 pt-2">
+      <button type="button" aria-label="Halaman sebelumnya" class="w-10 h-10 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown flex items-center justify-center hover:bg-pale-cream">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+      </button>
+      <button type="button" aria-current="page" class="w-10 h-10 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg tabular-nums">1</button>
+      <button type="button" class="w-10 h-10 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-label-lg hover:bg-pale-cream tabular-nums">2</button>
+      <button type="button" class="w-10 h-10 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-label-lg hover:bg-pale-cream tabular-nums">3</button>
+      <button type="button" aria-label="Halaman berikutnya" class="w-10 h-10 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown flex items-center justify-center hover:bg-pale-cream">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+      </button>
+    </nav>
+
+    <!-- 7. Empty State Example -->
+    <section class="bg-pale-cream border border-card-border rounded-lg p-8 flex flex-col items-center text-center gap-4">
+      <span class="font-body text-label-sm text-light-on-surface-variant">Contoh Tampilan Kosong (Empty State)</span>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrALGnB8SbqYjdDAUzwnmb5FCth5b5-g5Q02a-I6b7II1IDXddzO-JufMq3HGSobQp_6gR9Vx008r0d6k1rQOHwsjNcX6zde_0yLll3sp0zGyuswByta2t1FsW2SOW-xiSGmTA5DBT03Dv2CxDhN4fmWEEYGYw5F-fobrZAifp-EjMaIeQxePWdLvL5pAMcDgVrpn7WVHHtRVwzf4P7_TBU9oQ-2qUqlBgUu22q6HvXuFJlO-vHMUHIb1CU6Zj7tpUk" alt="Ilustrasi belum ada pesanan" class="w-44 h-32 object-cover rounded-md border border-card-border">
+      <h3 class="font-headline text-title-lg text-warm-brown">Belum ada pesanan</h3>
+      <a href="#jelajah-pool" class="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg hover:bg-amber-hover">
+        <span>Jelajah Pool</span>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    const avatarBtn = document.getElementById('desktop-avatar-btn');
+    const avatarMenu = document.getElementById('desktop-avatar-menu');
+    avatarBtn?.addEventListener('click', () => {
+      const isOpen = !avatarMenu.classList.contains('hidden');
+      avatarMenu.classList.toggle('hidden', isOpen);
+      avatarBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  </script>
+
+
+</body></html>
