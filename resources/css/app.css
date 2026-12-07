@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @source '../views';
@@ -5,7 +6,100 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Inter', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --color-warm-brown: #78350f;
+    --color-on-warm-brown: #fffbeb;
+    --color-medium-brown: #92400e;
+    --color-pale-cream: #fffbeb;
+    --color-warm-cream: #fef3c7;
+    --color-harvest-amber: #d97706;
+    --color-amber-hover: #b45309;
+    --color-amber-accent: #fbbf24;
+    --color-on-harvest-amber: #2a2a2a;
+    --color-amber-gold: #f59e0b;
+    --color-on-amber-gold: #71320e;
+    --color-card-border: #fde68a;
+    --color-pool-red: #b91c1c;
+    --color-savings-green: #15803d;
+    --color-savings-bg: #dcfce7;
+    --color-warning-amber: #f59e0b;
+    --color-danger-red: #991b1b;
+    --color-info-blue: #1e40af;
+
+    --color-light-primary: #b45309;
+    --color-light-on-primary: #ffffff;
+    --color-light-primary-container: #fef3c7;
+    --color-light-on-primary-container: #78350f;
+    --color-light-secondary: #78350f;
+    --color-light-on-secondary: #fffbeb;
+    --color-light-secondary-container: #fde68a;
+    --color-light-on-secondary-container: #78350f;
+    --color-light-tertiary: #b91c1c;
+    --color-light-on-tertiary: #ffffff;
+    --color-light-tertiary-container: #fee2e2;
+    --color-light-on-tertiary-container: #991b1b;
+    --color-light-error: #991b1b;
+    --color-light-on-error: #ffffff;
+    --color-light-error-container: #fee2e2;
+    --color-light-on-error-container: #991b1b;
+    --color-light-background: #fef3c7;
+    --color-light-on-background: #78350f;
+    --color-light-surface: #fffbeb;
+    --color-light-surface-dim: #fde68a;
+    --color-light-surface-bright: #ffffff;
+    --color-light-surface-container-lowest: #ffffff;
+    --color-light-surface-container-low: #fffbeb;
+    --color-light-surface-container: #fef3c7;
+    --color-light-surface-container-high: #fde68a;
+    --color-light-surface-container-highest: #fbbf24;
+    --color-light-on-surface: #78350f;
+    --color-light-surface-variant: #fffbeb;
+    --color-light-on-surface-variant: #92400e;
+    --color-light-outline: #d97706;
+    --color-light-outline-variant: #fde68a;
+    --color-light-inverse-surface: #78350f;
+    --color-light-inverse-on-surface: #fffbeb;
+    --color-light-inverse-primary: #fbbf24;
+    --color-light-shadow: #78350f;
+    --color-light-scrim: #78350f;
+
+    --color-dark-primary: #ffb77d;
+    --color-dark-on-primary: #4d2600;
+    --color-dark-primary-container: #d97707;
+    --color-dark-on-primary-container: #432000;
+    --color-dark-secondary: #ffb693;
+    --color-dark-on-secondary: #561f00;
+    --color-dark-secondary-container: #76330d;
+    --color-dark-on-secondary-container: #fc9e6f;
+    --color-dark-tertiary: #ffb4ab;
+    --color-dark-on-tertiary: #690005;
+    --color-dark-tertiary-container: #ff5449;
+    --color-dark-on-tertiary-container: #5b0004;
+    --color-dark-error: #ffb4ab;
+    --color-dark-on-error: #690005;
+    --color-dark-error-container: #93000a;
+    --color-dark-on-error-container: #ffdad6;
+    --color-dark-background: #1a120b;
+    --color-dark-on-background: #f2dfd3;
+    --color-dark-surface: #1a120b;
+    --color-dark-surface-dim: #1a120b;
+    --color-dark-surface-bright: #42372f;
+    --color-dark-surface-container-lowest: #150c06;
+    --color-dark-surface-container-low: #231a13;
+    --color-dark-surface-container: #271e16;
+    --color-dark-surface-container-high: #322820;
+    --color-dark-surface-container-highest: #3e332b;
+    --color-dark-on-surface: #f2dfd3;
+    --color-dark-surface-variant: #554336;
+    --color-dark-on-surface-variant: #dbc2b0;
+    --color-dark-outline: #a38c7c;
+    --color-dark-outline-variant: #554336;
+    --color-dark-inverse-surface: #f2dfd3;
+    --color-dark-inverse-on-surface: #392e26;
+    --color-dark-inverse-primary: #904d00;
+    --color-dark-shadow: #000000;
+    --color-dark-scrim: #000000;
 }
