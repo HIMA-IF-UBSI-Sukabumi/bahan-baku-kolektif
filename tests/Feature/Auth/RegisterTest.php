@@ -85,6 +85,37 @@ it('stores empty optional fields as null', function (): void {
     expect($customer->phone)->toBeNull();
 });
 
+it('stores empty supplier optional fields as null', function (): void {
+    $this->post(route('register.store'), [
+        'role' => 'supplier',
+        'username' => 'sumber_pangan_jaya',
+        'email' => 'kontak@sumberpangan.co.id',
+        'password' => 'PanganJaya2026!',
+        'password_confirmation' => 'PanganJaya2026!',
+        'terms' => 'on',
+        'business_name' => 'CV Sumber Pangan Jaya',
+        'contact_name' => 'Hendra Wijaya',
+        'business_email' => '',
+        'business_phone' => '',
+    ])->assertRedirect(route('login'));
+
+    $supplier = Supplier::query()->firstOrFail();
+
+    expect($supplier->business_email)->toBeNull()
+        ->and($supplier->phone)->toBeNull();
+});
+
+it('rolls back the user when the profile row cannot be created', function (): void {
+    Customer::creating(function (): void {
+        throw new RuntimeException('forced customer failure');
+    });
+
+    $this->post(route('register.store'), validCustomerPayload());
+
+    expect(User::query()->count())->toBe(0)
+        ->and(Customer::query()->count())->toBe(0);
+});
+
 it('rejects a duplicate username', function (): void {
     User::factory()->create(['username' => 'dapur_roti_sari']);
 
@@ -145,6 +176,13 @@ it('requires the terms to be accepted', function (): void {
     unset($payload['terms']);
 
     $this->post(route('register.store'), $payload)
+        ->assertSessionHasErrors('terms');
+
+    expect(User::query()->count())->toBe(0);
+});
+
+it('rejects an explicitly false terms value', function (): void {
+    $this->post(route('register.store'), validCustomerPayload(['terms' => false]))
         ->assertSessionHasErrors('terms');
 
     expect(User::query()->count())->toBe(0);

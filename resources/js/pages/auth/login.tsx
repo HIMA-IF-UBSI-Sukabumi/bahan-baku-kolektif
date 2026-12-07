@@ -4,7 +4,7 @@ import { BasketIcon, CheckCircleIcon } from '@/components/icons';
 
 interface LoginProps {
     flash?: {
-        success?: string;
+        success: string | null;
     };
 }
 
@@ -47,7 +47,7 @@ export default function Login({ flash }: LoginProps) {
                 </section>
 
                 <section className="flex items-center justify-center bg-warm-cream p-4 lg:p-12">
-                    <div className="flex w-full max-w-md flex-col gap-6 rounded-2xl border border-card-border bg-light-surface-container-lowest p-8 shadow-md">
+                    <div className="flex w-full max-w-md flex-col gap-6 rounded-lg border border-card-border bg-light-surface-container-lowest p-8 shadow-md">
                         <header className="flex flex-col gap-1.5">
                             <h2 className="font-headline text-headline-md text-warm-brown">
                                 Masuk ke Akun
