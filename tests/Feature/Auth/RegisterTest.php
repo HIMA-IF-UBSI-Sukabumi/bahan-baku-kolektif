@@ -33,12 +33,27 @@ it('renders the login stub', function (): void {
         ->assertInertia(fn (Assert $page) => $page->component('auth/login'));
 });
 
+it('renders the dashboard for authenticated users', function (): void {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('dashboard'));
+});
+
+it('redirects guests away from the dashboard', function (): void {
+    $this->get(route('dashboard'))->assertRedirect(route('login'));
+});
+
 it('registers a customer account', function (): void {
     $this->post(route('register.store'), validCustomerPayload())
-        ->assertRedirect(route('login'))
+        ->assertRedirect(route('dashboard'))
         ->assertSessionHas('success');
 
     $user = User::query()->where('username', 'dapur_roti_sari')->firstOrFail();
+
+    $this->assertAuthenticatedAs($user);
 
     expect($user->role)->toBe(UserRole::Customer)
         ->and($user->name)->toBe('Sari Wulandari')
@@ -62,7 +77,7 @@ it('registers a supplier account pending verification', function (): void {
         'contact_name' => 'Hendra Wijaya',
         'business_email' => 'sales@sumberpangan.co.id',
         'business_phone' => '02155508899',
-    ])->assertRedirect(route('login'));
+    ])->assertRedirect(route('dashboard'));
 
     $user = User::query()->where('username', 'sumber_pangan_jaya')->firstOrFail();
     expect($user->role)->toBe(UserRole::Supplier)
@@ -77,7 +92,7 @@ it('registers a supplier account pending verification', function (): void {
 
 it('stores empty optional fields as null', function (): void {
     $this->post(route('register.store'), validCustomerPayload(['phone' => '']))
-        ->assertRedirect(route('login'));
+        ->assertRedirect(route('dashboard'));
 
     $user = User::query()->where('username', 'dapur_roti_sari')->firstOrFail();
     $customer = Customer::query()->where('user_id', $user->id)->firstOrFail();
@@ -97,7 +112,7 @@ it('stores empty supplier optional fields as null', function (): void {
         'contact_name' => 'Hendra Wijaya',
         'business_email' => '',
         'business_phone' => '',
-    ])->assertRedirect(route('login'));
+    ])->assertRedirect(route('dashboard'));
 
     $supplier = Supplier::query()->firstOrFail();
 

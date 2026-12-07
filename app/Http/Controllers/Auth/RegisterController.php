@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\StoreRegisterRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -24,7 +25,7 @@ class RegisterController extends Controller
         $validated = $request->validated();
         $isSupplier = $validated['role'] === 'supplier';
 
-        DB::transaction(function () use ($validated, $isSupplier): void {
+        $user = DB::transaction(function () use ($validated, $isSupplier): User {
             $user = User::query()->create([
                 'name' => $isSupplier
                     ? (string) $validated['business_name']
@@ -48,17 +49,21 @@ class RegisterController extends Controller
                     'verification_status' => VerificationStatus::Pending,
                 ]);
 
-                return;
+                return $user;
             }
 
             $user->customer()->create([
                 'full_name' => (string) $validated['full_name'],
                 'phone' => isset($validated['phone']) ? (string) $validated['phone'] : null,
             ]);
+
+            return $user;
         });
 
+        Auth::login($user);
+
         return redirect()
-            ->route('login')
-            ->with('success', 'Akun berhasil dibuat. Silakan masuk.');
+            ->route('dashboard')
+            ->with('success', 'Akun berhasil dibuat.');
     }
 }
