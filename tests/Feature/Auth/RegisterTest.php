@@ -24,7 +24,7 @@ function validCustomerPayload(array $overrides = []): array
 it('renders the register page', function (): void {
     $this->get(route('register'))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('auth/register'));
+        ->assertInertia(fn (Assert $page) => $page->component('register/index'));
 });
 
 it('renders the login stub', function (): void {
