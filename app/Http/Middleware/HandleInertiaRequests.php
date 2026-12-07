@@ -41,6 +41,13 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'flash' => [
+                'success' => function () use ($request): ?string {
+                    $success = $request->session()->get('success');
+
+                    return is_string($success) ? $success : null;
+                },
+            ],
         ];
     }
 }
