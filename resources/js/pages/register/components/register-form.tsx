@@ -12,9 +12,17 @@ interface RegisterFormProps {
 export function RegisterForm({ form, submit }: RegisterFormProps) {
     const { data, setData, processing, errors, clearErrors } = form;
     const isSupplier = data.role === 'supplier';
+    const linkClassName = `font-semibold text-amber-hover underline ${
+        processing ? 'pointer-events-none opacity-50' : 'cursor-pointer'
+    }`;
 
     return (
-        <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
+        <form
+            className="flex flex-col gap-4"
+            onSubmit={submit}
+            aria-busy={processing}
+            noValidate
+        >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormField
                     id="reg-username"
@@ -175,14 +183,18 @@ export function RegisterForm({ form, submit }: RegisterFormProps) {
                 Saya setuju dengan{' '}
                 <a
                     href="#"
-                    className="cursor-pointer font-semibold text-amber-hover underline"
+                    aria-disabled={processing}
+                    tabIndex={processing ? -1 : undefined}
+                    className={linkClassName}
                 >
                     Syarat &amp; Ketentuan
                 </a>{' '}
                 dan{' '}
                 <a
                     href="#"
-                    className="cursor-pointer font-semibold text-amber-hover underline"
+                    aria-disabled={processing}
+                    tabIndex={processing ? -1 : undefined}
+                    className={linkClassName}
                 >
                     Kebijakan Privasi
                 </a>

@@ -34,7 +34,7 @@ export function CheckboxField({
                     onChange={(event) => onChange(event.target.checked)}
                     aria-invalid={!!error}
                     aria-describedby={error ? `${id}-error` : undefined}
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-card-border text-harvest-amber focus:ring-harvest-amber"
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-card-border text-harvest-amber focus:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-70"
                 />
                 <span className="font-body text-body-sm text-warm-brown">
                     {children}

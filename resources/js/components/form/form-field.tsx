@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { FieldError } from './field-error';
 
 const inputBase =
-    'w-full rounded-md border bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-warm-brown placeholder:text-medium-brown/50 focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none';
+    'w-full rounded-md border bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-warm-brown placeholder:text-medium-brown/50 focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none disabled:cursor-not-allowed disabled:opacity-70';
 
 interface FormFieldProps {
     id: string;

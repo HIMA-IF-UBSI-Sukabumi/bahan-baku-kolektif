@@ -19,7 +19,7 @@ export function RoleCard({
             role="radio"
             aria-checked={active}
             onClick={onSelect}
-            className={`duration-state-change flex cursor-pointer items-start justify-between gap-2 rounded-md p-3.5 text-left transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber ${
+            className={`duration-state-change flex cursor-pointer items-start justify-between gap-2 rounded-md p-3.5 text-left transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-70 ${
                 active
                     ? 'border-2 border-harvest-amber bg-pale-cream'
                     : 'border border-card-border bg-light-surface-container-lowest hover:bg-pale-cream'

@@ -40,7 +40,7 @@ export function PasswordField({
                     type="button"
                     onClick={() => setVisible((value) => !value)}
                     aria-label={visible ? hideLabel : showLabel}
-                    className="absolute right-3 cursor-pointer rounded text-light-on-surface-variant hover:text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+                    className="absolute right-3 cursor-pointer rounded text-light-on-surface-variant hover:text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {visible ? (
                         <EyeOffIcon className="text-title-md" />
