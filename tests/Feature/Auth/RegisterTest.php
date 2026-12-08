@@ -27,10 +27,10 @@ it('renders the register page', function (): void {
         ->assertInertia(fn (Assert $page) => $page->component('register/index'));
 });
 
-it('renders the login stub', function (): void {
+it('renders the login page', function (): void {
     $this->get(route('login'))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('auth/login'));
+        ->assertInertia(fn (Assert $page) => $page->component('login/index'));
 });
 
 it('renders the dashboard for authenticated users', function (): void {

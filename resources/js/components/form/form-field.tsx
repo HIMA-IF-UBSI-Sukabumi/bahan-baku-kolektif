@@ -16,6 +16,7 @@ interface FormFieldProps {
     error?: string;
     onFocus?: () => void;
     adornment?: ReactNode;
+    leadingAdornment?: ReactNode;
     hint?: ReactNode;
 }
 
@@ -31,6 +32,7 @@ export function FormField({
     error,
     onFocus,
     adornment,
+    leadingAdornment,
     hint,
 }: FormFieldProps) {
     return (
@@ -42,8 +44,17 @@ export function FormField({
                 {label}
             </label>
             <div
-                className={adornment ? 'relative flex items-center' : undefined}
+                className={
+                    adornment || leadingAdornment
+                        ? 'relative flex items-center'
+                        : undefined
+                }
             >
+                {leadingAdornment ? (
+                    <span className="pointer-events-none absolute left-3.5 text-light-on-surface-variant">
+                        {leadingAdornment}
+                    </span>
+                ) : null}
                 <input
                     id={id}
                     name={name}
@@ -55,9 +66,9 @@ export function FormField({
                     onFocus={onFocus}
                     aria-invalid={!!error}
                     aria-describedby={error ? `${id}-error` : undefined}
-                    className={`${inputBase} ${adornment ? 'pr-10' : ''} ${
-                        error ? 'border-danger-red' : 'border-card-border'
-                    }`}
+                    className={`${inputBase} ${leadingAdornment ? 'pl-10' : ''} ${
+                        adornment ? 'pr-10' : ''
+                    } ${error ? 'border-danger-red' : 'border-card-border'}`}
                 />
                 {adornment}
             </div>
