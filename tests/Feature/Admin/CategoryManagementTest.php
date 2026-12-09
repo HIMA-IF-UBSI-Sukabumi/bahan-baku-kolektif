@@ -10,6 +10,7 @@ use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -253,5 +254,269 @@ class CategoryManagementTest extends TestCase
             ->assertSessionHasErrors('category');
 
         $this->assertDatabaseHas('categories', ['id' => $category->id]);
+    }
+
+    public function test_editing_a_subcategory_keeps_its_parent(): void
+    {
+        $parent = $this->category(['slug' => 'sembako']);
+        $child = $this->category([
+            'name' => 'Tepung',
+            'slug' => 'tepung',
+            'category_parent_id' => $parent->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->put("/admin/categories/{$child->id}", [
+                'name' => 'Tepung Serbaguna',
+                'slug' => 'tepung',
+                'category_parent_id' => $parent->id,
+                'is_active' => true,
+            ])
+            ->assertRedirect();
+
+        $this->assertSame($parent->id, $child->refresh()->category_parent_id);
+    }
+
+    public function test_updating_without_the_is_active_key_keeps_the_current_state(): void
+    {
+        $category = $this->category(['is_active' => false]);
+
+        $this->actingAs($this->admin())
+            ->put("/admin/categories/{$category->id}", [
+                'name' => 'Sembako',
+                'slug' => 'sembako',
+            ])
+            ->assertRedirect();
+
+        $this->assertFalse($category->refresh()->is_active);
+    }
+
+    public function test_a_category_can_be_moved_to_a_parent_three_levels_deep(): void
+    {
+        $l1 = $this->category(['name' => 'L1', 'slug' => 'l1']);
+        $l2 = $this->category(['name' => 'L2', 'slug' => 'l2', 'category_parent_id' => $l1->id]);
+        $l3 = $this->category(['name' => 'L3', 'slug' => 'l3', 'category_parent_id' => $l2->id]);
+        $moving = $this->category(['name' => 'Pindah', 'slug' => 'pindah']);
+
+        $this->actingAs($this->admin())
+            ->get('/admin/categories')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('parentOptions', fn ($options) => collect($options)
+                    ->pluck('id')
+                    ->contains($l3->id)));
+
+        $this->actingAs($this->admin())
+            ->put("/admin/categories/{$moving->id}", [
+                'name' => 'Pindah',
+                'slug' => 'pindah',
+                'category_parent_id' => $l3->id,
+                'is_active' => true,
+            ])
+            ->assertRedirect();
+
+        $this->assertSame($l3->id, $moving->refresh()->category_parent_id);
+    }
+
+    public function test_a_deep_cycle_is_rejected(): void
+    {
+        $l1 = $this->category(['name' => 'L1', 'slug' => 'l1']);
+        $l2 = $this->category(['name' => 'L2', 'slug' => 'l2', 'category_parent_id' => $l1->id]);
+        $l3 = $this->category(['name' => 'L3', 'slug' => 'l3', 'category_parent_id' => $l2->id]);
+
+        $this->actingAs($this->admin())
+            ->from('/admin/categories')
+            ->put("/admin/categories/{$l1->id}", [
+                'name' => 'L1',
+                'slug' => 'l1',
+                'category_parent_id' => $l3->id,
+                'is_active' => true,
+            ])
+            ->assertRedirect('/admin/categories')
+            ->assertSessionHasErrors('category_parent_id');
+
+        $this->assertNull($l1->refresh()->category_parent_id);
+    }
+
+    public function test_a_category_with_grandchildren_cannot_be_deleted(): void
+    {
+        $parent = $this->category(['slug' => 'sembako']);
+        $child = $this->category([
+            'name' => 'Tepung',
+            'slug' => 'tepung',
+            'category_parent_id' => $parent->id,
+        ]);
+        $this->category([
+            'name' => 'Tepung Protein Tinggi',
+            'slug' => 'tepung-protein-tinggi',
+            'category_parent_id' => $child->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->from('/admin/categories')
+            ->delete("/admin/categories/{$parent->id}")
+            ->assertRedirect('/admin/categories')
+            ->assertSessionHasErrors('category');
+
+        $this->assertDatabaseHas('categories', ['id' => $parent->id]);
+    }
+
+    public function test_updating_without_a_new_image_keeps_the_existing_one(): void
+    {
+        Storage::fake('public');
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->post('/admin/categories', [
+            'name' => 'Sayur',
+            'slug' => 'sayur',
+            'is_active' => true,
+            'image' => UploadedFile::fake()->image('sayur.png'),
+        ])->assertRedirect();
+
+        $category = Category::query()->where('slug', 'sayur')->firstOrFail();
+        $originalPath = $category->image_path;
+
+        $this->actingAs($admin)->put("/admin/categories/{$category->id}", [
+            'name' => 'Sayur Segar',
+            'slug' => 'sayur',
+            'is_active' => true,
+        ])->assertRedirect();
+
+        $category->refresh();
+        $this->assertSame($originalPath, $category->image_path);
+        Storage::disk('public')->assertExists($originalPath);
+    }
+
+    public function test_a_failed_update_preserves_the_existing_image(): void
+    {
+        Storage::fake('public');
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->post('/admin/categories', [
+            'name' => 'Sayur',
+            'slug' => 'sayur',
+            'is_active' => true,
+            'image' => UploadedFile::fake()->image('sayur.png'),
+        ])->assertRedirect();
+
+        $category = Category::query()->where('slug', 'sayur')->firstOrFail();
+        $originalPath = $category->image_path;
+
+        $this->category(['name' => 'Buah', 'slug' => 'buah']);
+
+        $this->actingAs($admin)
+            ->from('/admin/categories')
+            ->put("/admin/categories/{$category->id}", [
+                'name' => 'Sayur',
+                'slug' => 'buah',
+                'is_active' => true,
+            ])
+            ->assertRedirect('/admin/categories')
+            ->assertSessionHasErrors('slug');
+
+        $category->refresh();
+        $this->assertSame($originalPath, $category->image_path);
+        Storage::disk('public')->assertExists($originalPath);
+    }
+
+    public function test_deleting_a_category_removes_its_image(): void
+    {
+        Storage::fake('public');
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->post('/admin/categories', [
+            'name' => 'Sayur',
+            'slug' => 'sayur',
+            'is_active' => true,
+            'image' => UploadedFile::fake()->image('sayur.png'),
+        ])->assertRedirect();
+
+        $category = Category::query()->where('slug', 'sayur')->firstOrFail();
+        $imagePath = $category->image_path;
+        Storage::disk('public')->assertExists($imagePath);
+
+        $this->actingAs($admin)
+            ->delete("/admin/categories/{$category->id}")
+            ->assertRedirect();
+
+        Storage::disk('public')->assertMissing($imagePath);
+    }
+
+    public function test_guests_cannot_touch_category_mutation_routes(): void
+    {
+        $category = $this->category();
+
+        $this->post('/admin/categories', ['name' => 'X', 'slug' => 'x'])
+            ->assertRedirect('/login');
+        $this->put("/admin/categories/{$category->id}", ['name' => 'X', 'slug' => 'x'])
+            ->assertRedirect('/login');
+        $this->patch("/admin/categories/{$category->id}/status")
+            ->assertRedirect('/login');
+        $this->delete("/admin/categories/{$category->id}")
+            ->assertRedirect('/login');
+
+        $this->assertDatabaseHas('categories', ['id' => $category->id, 'name' => 'Sembako']);
+    }
+
+    public function test_non_admins_cannot_touch_category_mutation_routes(): void
+    {
+        $customer = User::factory()->create(['role' => 'CUSTOMER']);
+        $category = $this->category();
+
+        $this->actingAs($customer)
+            ->post('/admin/categories', ['name' => 'X', 'slug' => 'x'])
+            ->assertForbidden();
+        $this->actingAs($customer)
+            ->put("/admin/categories/{$category->id}", ['name' => 'X', 'slug' => 'x'])
+            ->assertForbidden();
+        $this->actingAs($customer)
+            ->patch("/admin/categories/{$category->id}/status")
+            ->assertForbidden();
+        $this->actingAs($customer)
+            ->delete("/admin/categories/{$category->id}")
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('categories', ['id' => $category->id, 'name' => 'Sembako']);
+        $this->assertTrue($category->refresh()->is_active);
+    }
+
+    public function test_the_tree_payload_exposes_each_category_parent_id(): void
+    {
+        $parent = $this->category(['slug' => 'sembako']);
+        $child = $this->category([
+            'name' => 'Tepung',
+            'slug' => 'tepung',
+            'category_parent_id' => $parent->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get('/admin/categories')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.0.parentId', null)
+                ->where('categories.0.children.0.parentId', $child->category_parent_id));
+    }
+
+    public function test_the_tree_query_count_does_not_grow_with_children(): void
+    {
+        $root = $this->category(['slug' => 'sembako']);
+        foreach (range(1, 6) as $index) {
+            $this->category([
+                'name' => "Anak {$index}",
+                'slug' => "anak-{$index}",
+                'category_parent_id' => $root->id,
+            ]);
+        }
+
+        $admin = $this->admin();
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->actingAs($admin)->get('/admin/categories')->assertOk();
+        $queries = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        // 1 roots + 1 children + 1 products-count + 1 parent-options roots
+        // + 1 all-categories + auth/notification/supplier lookups. The point is
+        // that it is constant, not proportional to the 6 children.
+        $this->assertLessThanOrEqual(8, $queries);
     }
 }

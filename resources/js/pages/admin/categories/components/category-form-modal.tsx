@@ -53,7 +53,12 @@ export function CategoryFormModal({
     const form = useForm<CategoryFormFields>({
         name: category?.name ?? '',
         slug: category?.slug ?? '',
-        category_parent_id: mode === 'create' ? (defaultParentId ?? '') : '',
+        // Editing must pre-select the category's real parent, otherwise saving
+        // without touching the select silently promotes a subcategory to root.
+        category_parent_id:
+            mode === 'create'
+                ? (defaultParentId ?? '')
+                : (category?.parentId ?? ''),
         description: category?.description ?? '',
         is_active: category?.isActive ?? true,
         image: null,

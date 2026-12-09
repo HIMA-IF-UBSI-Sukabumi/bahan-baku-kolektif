@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -20,9 +21,9 @@ class CategoryService
         /** @var Collection<int, Category> $roots */
         $roots = Category::query()
             ->whereNull('category_parent_id')
-            ->withCount('products')
-            ->with(['children' => function ($query): void {
-                $query->withCount('products')->orderBy('name');
+            ->withCount(['products', 'children'])
+            ->with(['children' => function (HasMany $query): void {
+                $query->withCount(['products', 'children'])->orderBy('name');
             }])
             ->orderBy('name')
             ->get();
@@ -33,6 +34,9 @@ class CategoryService
     }
 
     /**
+     * Every category except the excluded one and its descendants, rendered as
+     * "Root › Child › Grandchild" so an admin can nest at any depth.
+     *
      * @return array<int, array{id: string, name: string}>
      */
     public function parentOptions(?string $excludeCategoryId = null): array
@@ -47,42 +51,92 @@ class CategoryService
             }
         }
 
+        /** @var Collection<int, Category> $categories */
+        $categories = Category::query()->orderBy('name')->get();
+
+        $childrenByParent = [];
+
+        foreach ($categories as $category) {
+            $parentId = $category->category_parent_id;
+
+            if ($parentId !== null) {
+                $childrenByParent[$parentId][] = $category;
+            }
+        }
+
         $options = [];
+        $visited = [];
 
-        $categories = Category::query()
-            ->whereNull('category_parent_id')
-            ->with(['children' => fn ($query) => $query->orderBy('name')])
-            ->orderBy('name')
-            ->get();
-
-        foreach ($categories as $parent) {
-            if (! in_array($parent->id, $excludedIds, true)) {
-                $options[] = ['id' => $parent->id, 'name' => $parent->name];
+        foreach ($categories as $category) {
+            if ($category->category_parent_id !== null) {
+                continue;
             }
 
-            foreach ($parent->children as $child) {
-                if (! in_array($child->id, $excludedIds, true)) {
-                    $options[] = [
-                        'id' => $child->id,
-                        'name' => $parent->name.' › '.$child->name,
-                    ];
-                }
-            }
+            $this->flattenOption($category, null, $childrenByParent, $excludedIds, $options, $visited);
         }
 
         return $options;
     }
 
     /**
+     * @param  array<string, array<int, Category>>  $childrenByParent
+     * @param  array<int, string>  $excludedIds
+     * @param  array<int, array{id: string, name: string}>  $options
+     * @param  array<string, bool>  $visited
+     */
+    private function flattenOption(
+        Category $category,
+        ?string $prefix,
+        array $childrenByParent,
+        array $excludedIds,
+        array &$options,
+        array &$visited,
+    ): void {
+        if (isset($visited[$category->id])) {
+            return;
+        }
+
+        $visited[$category->id] = true;
+
+        $label = $prefix === null ? $category->name : $prefix.' › '.$category->name;
+
+        if (! in_array($category->id, $excludedIds, true)) {
+            $options[] = ['id' => $category->id, 'name' => $label];
+        }
+
+        foreach ($childrenByParent[$category->id] ?? [] as $child) {
+            $this->flattenOption($child, $label, $childrenByParent, $excludedIds, $options, $visited);
+        }
+    }
+
+    /**
+     * Walks one level per query instead of one query per node.
+     *
      * @return array<int, string>
      */
     public function descendantIds(Category $category): array
     {
         $ids = [];
+        $frontier = [$category->id];
+        $seen = [$category->id => true];
 
-        foreach ($category->children()->get() as $child) {
-            $ids[] = $child->id;
-            $ids = [...$ids, ...$this->descendantIds($child)];
+        while ($frontier !== []) {
+            $childIds = Category::query()
+                ->whereIn('category_parent_id', $frontier)
+                ->pluck('id')
+                ->all();
+
+            $frontier = [];
+
+            foreach ($childIds as $childId) {
+                if (isset($seen[$childId])) {
+                    continue;
+                }
+
+                $seen[$childId] = true;
+                $ids[] = $childId;
+                $frontier[] = $childId;
+            }
         }
 
         return $ids;
@@ -103,6 +157,7 @@ class CategoryService
             'slug' => $data['slug'],
             'description' => $data['description'] ?? null,
             'image_path' => $data['image_path'] ?? null,
+            // A create with no `is_active` key is a new, active category.
             'is_active' => (bool) ($data['is_active'] ?? true),
         ]);
     }
@@ -118,8 +173,13 @@ class CategoryService
             'name' => $data['name'],
             'slug' => $data['slug'],
             'description' => $data['description'] ?? null,
-            'is_active' => (bool) ($data['is_active'] ?? true),
         ];
+
+        // An omitted key means "leave it alone"; only an explicit value changes
+        // the state. Otherwise a partial update silently reactivates the row.
+        if (array_key_exists('is_active', $data)) {
+            $attributes['is_active'] = (bool) $data['is_active'];
+        }
 
         if ($image !== null) {
             $attributes['image_path'] = $image->store('categories', 'public');
@@ -177,16 +237,18 @@ class CategoryService
     private function nodeData(Category $category, bool $withChildren = false): array
     {
         $productCount = (int) ($category->products_count ?? 0);
+        $childrenCount = (int) ($category->children_count ?? 0);
 
         $data = [
             'id' => $category->id,
+            'parentId' => $category->category_parent_id,
             'name' => $category->name,
             'slug' => $category->slug,
             'description' => $category->description,
             'imageUrl' => $this->imageUrl($category->image_path),
             'isActive' => (bool) $category->is_active,
             'productCount' => $productCount,
-            'canDelete' => $productCount === 0 && $category->children()->count() === 0,
+            'canDelete' => $productCount === 0 && $childrenCount === 0,
         ];
 
         if ($withChildren) {

@@ -3,6 +3,7 @@ import type { ComponentType, ReactNode } from 'react';
 
 export interface CategoryNode {
     id: string;
+    parentId: string | null;
     name: string;
     slug: string;
     description: string | null;
@@ -15,6 +16,7 @@ export interface CategoryNode {
 
 export interface CategoryChild {
     id: string;
+    parentId: string | null;
     name: string;
     slug: string;
     description: string | null;
