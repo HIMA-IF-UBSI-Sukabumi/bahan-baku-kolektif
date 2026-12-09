@@ -1,13 +1,16 @@
+export type UserRole = 'ADMIN' | 'CUSTOMER' | 'SUPPLIER';
+
 export type User = {
-    id: number;
+    id: string;
     name: string;
+    username: string;
     email: string;
-    avatar?: string;
+    role: UserRole;
     created_at: string;
     updated_at: string;
-    [key: string]: unknown; // This allows for additional properties...
+    [key: string]: unknown;
 };
 
 export type Auth = {
-    user: User;
+    user: User | null;
 };
