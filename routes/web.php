@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OperationalMonitoringController;
 use App\Http\Controllers\Admin\SupplierVerificationController;
@@ -37,6 +38,8 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])
     ->group(function () {
+        Route::get('/categories', [CategoryController::class, 'index'])
+            ->name('categories.index');
         Route::get('/operational-monitoring', [OperationalMonitoringController::class, 'index'])
             ->name('operational-monitoring.index');
         Route::get('/operational-monitoring/{section}/export', [OperationalMonitoringController::class, 'export'])

@@ -1,0 +1,128 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Models\Category;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Storage;
+
+class CategoryService
+{
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function tree(): array
+    {
+        /** @var Collection<int, Category> $roots */
+        $roots = Category::query()
+            ->whereNull('category_parent_id')
+            ->withCount('products')
+            ->with(['children' => function ($query): void {
+                $query->withCount('products')->orderBy('name');
+            }])
+            ->orderBy('name')
+            ->get();
+
+        return $roots
+            ->map(fn (Category $category): array => $this->nodeData($category, true))
+            ->all();
+    }
+
+    /**
+     * @return array<int, array{id: string, name: string}>
+     */
+    public function parentOptions(?string $excludeCategoryId = null): array
+    {
+        $excludedIds = [];
+
+        if ($excludeCategoryId !== null) {
+            $excluded = Category::query()->find($excludeCategoryId);
+
+            if ($excluded instanceof Category) {
+                $excludedIds = [$excluded->id, ...$this->descendantIds($excluded)];
+            }
+        }
+
+        $options = [];
+
+        $categories = Category::query()
+            ->whereNull('category_parent_id')
+            ->with(['children' => fn ($query) => $query->orderBy('name')])
+            ->orderBy('name')
+            ->get();
+
+        foreach ($categories as $parent) {
+            if (! in_array($parent->id, $excludedIds, true)) {
+                $options[] = ['id' => $parent->id, 'name' => $parent->name];
+            }
+
+            foreach ($parent->children as $child) {
+                if (! in_array($child->id, $excludedIds, true)) {
+                    $options[] = [
+                        'id' => $child->id,
+                        'name' => $parent->name.' › '.$child->name,
+                    ];
+                }
+            }
+        }
+
+        return $options;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function descendantIds(Category $category): array
+    {
+        $ids = [];
+
+        foreach ($category->children()->get() as $child) {
+            $ids[] = $child->id;
+            $ids = [...$ids, ...$this->descendantIds($child)];
+        }
+
+        return $ids;
+    }
+
+    public function imageUrl(?string $path): ?string
+    {
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        if (filter_var($path, FILTER_VALIDATE_URL) !== false) {
+            return $path;
+        }
+
+        return Storage::disk('public')->url($path);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function nodeData(Category $category, bool $withChildren = false): array
+    {
+        $productCount = (int) ($category->products_count ?? 0);
+
+        $data = [
+            'id' => $category->id,
+            'name' => $category->name,
+            'slug' => $category->slug,
+            'description' => $category->description,
+            'imageUrl' => $this->imageUrl($category->image_path),
+            'isActive' => (bool) $category->is_active,
+            'productCount' => $productCount,
+            'canDelete' => $productCount === 0 && $category->children()->count() === 0,
+        ];
+
+        if ($withChildren) {
+            $data['children'] = $category->children
+                ->map(fn (Category $child): array => $this->nodeData($child))
+                ->all();
+        }
+
+        return $data;
+    }
+}
