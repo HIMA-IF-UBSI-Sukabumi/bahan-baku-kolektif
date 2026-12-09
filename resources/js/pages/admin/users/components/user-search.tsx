@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface UserSearchProps {
     initialValue: string;
@@ -10,23 +10,33 @@ const DEBOUNCE_MS = 300;
 
 export function UserSearch({ initialValue, onSearch }: UserSearchProps) {
     const [value, setValue] = useState(initialValue);
+    const onSearchRef = useRef(onSearch);
+
+    // Keep the callback current without making it an effect dependency: a
+    // pending timer must fire with the *latest* filter state, otherwise typing
+    // then clicking a role tab lets the stale timer overwrite the new role.
+    useEffect(() => {
+        onSearchRef.current = onSearch;
+    }, [onSearch]);
 
     useEffect(() => {
         setValue(initialValue);
     }, [initialValue]);
 
     useEffect(() => {
-        if (value === initialValue) {
+        const trimmed = value.trim();
+
+        if (trimmed === initialValue) {
             return;
         }
 
         const timer = window.setTimeout(
-            () => onSearch(value.trim()),
+            () => onSearchRef.current(trimmed),
             DEBOUNCE_MS,
         );
 
         return () => window.clearTimeout(timer);
-    }, [value, initialValue, onSearch]);
+    }, [value, initialValue]);
 
     return (
         <div className="relative">

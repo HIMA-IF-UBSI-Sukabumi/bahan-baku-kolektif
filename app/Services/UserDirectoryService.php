@@ -13,7 +13,16 @@ class UserDirectoryService
 {
     /**
      * @param  array{role?: string|null, search?: string|null}  $filters
-     * @return LengthAwarePaginator<int, array<string, mixed>>
+     * @return LengthAwarePaginator<int, array{
+     *     id: string,
+     *     name: string,
+     *     username: string,
+     *     email: string,
+     *     role: string,
+     *     registeredAt: string|null,
+     *     avatarUrl: string|null,
+     *     detail: array<string, mixed>
+     * }>
      */
     public function paginate(array $filters): LengthAwarePaginator
     {
@@ -25,7 +34,7 @@ class UserDirectoryService
             'supplier' => fn ($relation) => $relation->withCount('products'),
         ]);
 
-        if ($role !== null && $role !== '' && $role !== 'all') {
+        if ($role !== 'all') {
             $query->where('role', UserRole::from(mb_strtoupper($role)));
         }
 
@@ -65,7 +74,10 @@ class UserDirectoryService
         $admin = $aggregates[UserRole::Admin->value] ?? 0;
 
         return [
-            'all' => $customer + $supplier + $admin,
+            // A real total, not the sum of known roles: the `role` column is a
+            // plain varchar with no CHECK constraint, so a legacy out-of-enum
+            // value must still be counted or the "Semua" tab disagrees with the list.
+            'all' => User::query()->count(),
             'customer' => $customer,
             'supplier' => $supplier,
             'admin' => $admin,
@@ -86,38 +98,55 @@ class UserDirectoryService
      */
     public function rowData(User $user): array
     {
+        $role = $this->resolveRole($user);
+
         return [
             'id' => $user->id,
             'name' => $user->name,
             'username' => $user->username,
             'email' => $user->email,
-            'role' => $user->role->value,
+            'role' => $role === null ? (string) $user->getRawOriginal('role') : $role->value,
             'registeredAt' => $user->created_at?->toIso8601String(),
             'avatarUrl' => $this->avatarUrl($user),
-            'detail' => $this->detailData($user),
+            'detail' => $role === null ? [] : $this->detailData($user, $role),
         ];
+    }
+
+    /**
+     * Resolve the role without triggering the enum cast, which throws on a
+     * value outside the enum (the `role` column has no CHECK constraint, so a
+     * legacy row can hold one). Returns null for such a row instead of a 500.
+     */
+    private function resolveRole(User $user): ?UserRole
+    {
+        $raw = $user->getRawOriginal('role');
+
+        return is_string($raw) ? UserRole::tryFrom($raw) : null;
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function detailData(User $user): array
+    private function detailData(User $user, UserRole $role): array
     {
-        return match ($user->role) {
+        $customer = $user->customer;
+        $supplier = $user->supplier;
+
+        return match ($role) {
             UserRole::Customer => [
-                'full_name' => $user->customer?->full_name,
-                'phone' => $user->customer?->phone,
-                'address_count' => (int) ($user->customer?->addresses_count ?? 0),
-                'joined_pool_count' => (int) ($user->customer?->pool_participants_count ?? 0),
+                'full_name' => $customer?->full_name,
+                'phone' => $customer?->phone,
+                'address_count' => $customer === null ? 0 : (int) $customer->addresses_count,
+                'joined_pool_count' => $customer === null ? 0 : (int) $customer->pool_participants_count,
             ],
             UserRole::Supplier => [
-                'business_name' => $user->supplier?->business_name,
-                'contact_name' => $user->supplier?->contact_name,
-                'business_email' => $user->supplier?->business_email,
-                'phone' => $user->supplier?->phone,
-                'address' => $user->supplier?->address,
-                'verification_status' => $user->supplier?->verification_status?->value,
-                'product_count' => (int) ($user->supplier?->products_count ?? 0),
+                'business_name' => $supplier?->business_name,
+                'contact_name' => $supplier?->contact_name,
+                'business_email' => $supplier?->business_email,
+                'phone' => $supplier?->phone,
+                'address' => $supplier?->address,
+                'verification_status' => $supplier?->verification_status?->value,
+                'product_count' => $supplier === null ? 0 : (int) $supplier->products_count,
             ],
             UserRole::Admin => [],
         };
@@ -125,7 +154,11 @@ class UserDirectoryService
 
     private function avatarUrl(User $user): ?string
     {
-        $path = $user->customer?->profile_img ?? $user->supplier?->profile_img;
+        $customer = $user->customer;
+        $supplier = $user->supplier;
+
+        $path = $customer === null ? null : $customer->profile_img;
+        $path ??= $supplier === null ? null : $supplier->profile_img;
 
         return $this->imageUrl($path);
     }

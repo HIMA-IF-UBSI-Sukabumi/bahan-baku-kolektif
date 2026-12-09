@@ -43,6 +43,10 @@ const UserDirectory: UserDirectoryPageComponent = ({
 
             return users.data[0]?.id ?? null;
         });
+
+        // The open modal must not silently swap to a different user when the
+        // admin pages or filters — close it instead.
+        setIsDetailOpen(false);
     }, [users.data]);
 
     const selectedUser = useMemo(
@@ -124,19 +128,7 @@ const UserDirectory: UserDirectoryPageComponent = ({
                                     onSelect={selectUser}
                                 />
                             </div>
-                            <UserPagination
-                                links={users.links}
-                                onNavigate={(url) =>
-                                    router.get(
-                                        url,
-                                        {},
-                                        {
-                                            preserveState: true,
-                                            preserveScroll: true,
-                                        },
-                                    )
-                                }
-                            />
+                            <UserPagination links={users.links} />
                         </div>
 
                         <div className="hidden lg:col-span-4 lg:block">

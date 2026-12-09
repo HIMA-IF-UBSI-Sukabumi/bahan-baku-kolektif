@@ -9,6 +9,8 @@ use App\Models\CustomerAddress;
 use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -230,5 +232,68 @@ class UserManagementTest extends TestCase
                 ->where('users.data.0.detail.business_name', null)
                 ->where('users.data.0.detail.verification_status', null)
                 ->where('users.data.0.detail.product_count', 0));
+    }
+
+    public function test_customer_role_without_customer_row_degrades_to_nulls(): void
+    {
+        $admin = $this->admin();
+        User::factory()->create(['name' => 'Tanpa Profil', 'role' => 'CUSTOMER']);
+
+        $this->actingAs($admin)
+            ->get('/admin/users?role=customer')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('users.data.0.detail.full_name', null)
+                ->where('users.data.0.detail.phone', null)
+                ->where('users.data.0.detail.address_count', 0)
+                ->where('users.data.0.detail.joined_pool_count', 0));
+    }
+
+    public function test_role_outside_the_enum_does_not_break_the_page(): void
+    {
+        $admin = $this->admin();
+        DB::table('users')->insert([
+            'id' => (string) Str::uuid(),
+            'name' => 'Legacy Moderator',
+            'username' => 'legacy_mod',
+            'email' => 'legacy@example.test',
+            'password' => bcrypt('x'),
+            'role' => 'MODERATOR',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/users')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('users.data', 2)
+                ->where('counts.all', 2)
+                ->where('counts.customer', 0));
+    }
+
+    public function test_pagination_links_preserve_the_active_filter_and_search(): void
+    {
+        $admin = $this->admin();
+        User::factory()->count(20)->create([
+            'name' => 'Cust Banyak',
+            'role' => 'CUSTOMER',
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/users?role=customer&search=Cust&page=2')
+            ->assertInertia(function (Assert $page) {
+                $links = $page->toArray()['props']['users']['links'];
+
+                foreach ($links as $link) {
+                    if ($link['url'] === null) {
+                        continue;
+                    }
+
+                    expect($link['url'])
+                        ->toContain('role=customer')
+                        ->toContain('search=Cust');
+                }
+            });
     }
 }
