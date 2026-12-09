@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\SupplierVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -30,6 +31,18 @@ Route::inertia('/forgot-password', 'login/forgot-password')
 Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'role:ADMIN'])
     ->name('dashboard');
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:ADMIN'])
+    ->group(function () {
+        Route::get('/supplier-verification', [SupplierVerificationController::class, 'index'])
+            ->name('supplier-verification.index');
+        Route::post('/supplier-verification/{supplier}/approve', [SupplierVerificationController::class, 'approve'])
+            ->name('supplier-verification.approve');
+        Route::post('/supplier-verification/{supplier}/reject', [SupplierVerificationController::class, 'reject'])
+            ->name('supplier-verification.reject');
+    });
 
 Route::post('/logout', LogoutController::class)
     ->middleware('auth')

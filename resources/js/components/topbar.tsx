@@ -5,6 +5,7 @@ interface TopbarProps {
     userName: string;
     notificationCount?: number;
     searchPlaceholder?: string;
+    showSearch?: boolean;
     onOpenSidebar: () => void;
 }
 
@@ -47,6 +48,7 @@ export function Topbar({
     userName,
     notificationCount = 0,
     searchPlaceholder = 'Cari pool, transaksi, atau pengguna...',
+    showSearch = true,
     onOpenSidebar,
 }: TopbarProps) {
     return (
@@ -68,10 +70,12 @@ export function Topbar({
                 </div>
 
                 <div className="flex items-center gap-2 sm:gap-3">
-                    <GlobalSearch
-                        placeholder={searchPlaceholder}
-                        className="hidden w-64 lg:block"
-                    />
+                    {showSearch ? (
+                        <GlobalSearch
+                            placeholder={searchPlaceholder}
+                            className="hidden w-64 lg:block"
+                        />
+                    ) : null}
 
                     <button
                         type="button"
@@ -98,10 +102,12 @@ export function Topbar({
                 </div>
             </div>
 
-            <GlobalSearch
-                placeholder={searchPlaceholder}
-                className="px-4 pb-3 lg:hidden"
-            />
+            {showSearch ? (
+                <GlobalSearch
+                    placeholder={searchPlaceholder}
+                    className="px-4 pb-3 lg:hidden"
+                />
+            ) : null}
         </header>
     );
 }

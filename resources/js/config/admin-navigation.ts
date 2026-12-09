@@ -11,6 +11,7 @@ import {
     Wallet,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
+import { index as supplierVerificationIndex } from '@/routes/admin/supplier-verification';
 
 export interface AdminNavItem {
     label: string;
@@ -33,9 +34,8 @@ export const adminNavigation: AdminNavItem[] = [
     },
     {
         label: 'Verifikasi Supplier',
-        href: '#verifikasi-supplier',
+        href: supplierVerificationIndex.url(),
         icon: ShieldCheck,
-        badge: 5,
     },
     {
         label: 'Pool',

@@ -8,21 +8,30 @@ import { Topbar } from './topbar';
 interface AdminLayoutProps {
     title: string;
     notificationCount?: number;
+    pendingSupplierCount?: number;
+    showSearch?: boolean;
     children: ReactNode;
 }
 
 export function AdminLayout({
     title,
     notificationCount = 0,
+    pendingSupplierCount,
+    showSearch = true,
     children,
 }: AdminLayoutProps) {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const { url, props } = usePage();
+    const navigationItems = adminNavigation.map((item) =>
+        item.label === 'Verifikasi Supplier'
+            ? { ...item, badge: pendingSupplierCount }
+            : item,
+    );
 
     return (
         <div className="flex min-h-screen bg-warm-cream font-body text-warm-brown antialiased">
             <Sidebar
-                items={adminNavigation}
+                items={navigationItems}
                 currentPath={url}
                 isOpen={isSidebarOpen}
                 onClose={() => setIsSidebarOpen(false)}
@@ -34,6 +43,7 @@ export function AdminLayout({
                     title={title}
                     userName={props.auth.user?.name ?? 'Admin'}
                     notificationCount={notificationCount}
+                    showSearch={showSearch}
                     onOpenSidebar={() => setIsSidebarOpen(true)}
                 />
 
