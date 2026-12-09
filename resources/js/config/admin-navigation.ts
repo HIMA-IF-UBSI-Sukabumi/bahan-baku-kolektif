@@ -10,6 +10,7 @@ import { dashboard } from '@/routes';
 import { index as categoriesIndex } from '@/routes/admin/categories';
 import { index as operationalMonitoringIndex } from '@/routes/admin/operational-monitoring';
 import { index as supplierVerificationIndex } from '@/routes/admin/supplier-verification';
+import { index as usersIndex } from '@/routes/admin/users';
 
 export interface AdminNavItem {
     label: string;
@@ -47,7 +48,7 @@ export const adminNavigation: AdminNavItem[] = [
     },
     {
         label: 'Pengguna',
-        href: '#pengguna',
+        href: usersIndex.url(),
         icon: Users,
     },
 ];
