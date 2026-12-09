@@ -7,10 +7,14 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreCategoryRequest;
+use App\Http\Requests\Admin\UpdateCategoryRequest;
+use App\Models\Category;
 use App\Models\Notification;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Services\CategoryService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -34,6 +38,20 @@ class CategoryController extends Controller
                 ->where('verification_status', VerificationStatus::Pending)
                 ->count(),
         ]);
+    }
+
+    public function store(StoreCategoryRequest $request): RedirectResponse
+    {
+        $this->categories->create($request->validated(), $request->file('image'));
+
+        return redirect()->back()->with('success', 'Kategori berhasil disimpan.');
+    }
+
+    public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
+    {
+        $this->categories->update($category, $request->validated(), $request->file('image'));
+
+        return redirect()->back()->with('success', 'Kategori berhasil disimpan.');
     }
 
     private function authorizeAdmin(Request $request): User

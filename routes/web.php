@@ -40,6 +40,10 @@ Route::prefix('admin')
     ->group(function () {
         Route::get('/categories', [CategoryController::class, 'index'])
             ->name('categories.index');
+        Route::post('/categories', [CategoryController::class, 'store'])
+            ->name('categories.store');
+        Route::put('/categories/{category}', [CategoryController::class, 'update'])
+            ->name('categories.update');
         Route::get('/operational-monitoring', [OperationalMonitoringController::class, 'index'])
             ->name('operational-monitoring.index');
         Route::get('/operational-monitoring/{section}/export', [OperationalMonitoringController::class, 'export'])

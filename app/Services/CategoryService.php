@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 class CategoryService
@@ -84,6 +85,52 @@ class CategoryService
         }
 
         return $ids;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function create(array $data, ?UploadedFile $image = null): Category
+    {
+        if ($image !== null) {
+            $data['image_path'] = $image->store('categories', 'public');
+        }
+
+        return Category::query()->create([
+            'category_parent_id' => $data['category_parent_id'] ?? null,
+            'name' => $data['name'],
+            'slug' => $data['slug'],
+            'description' => $data['description'] ?? null,
+            'image_path' => $data['image_path'] ?? null,
+            'is_active' => (bool) ($data['is_active'] ?? true),
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function update(Category $category, array $data, ?UploadedFile $image = null): Category
+    {
+        $previousImage = $category->image_path;
+        $attributes = [
+            'category_parent_id' => $data['category_parent_id'] ?? null,
+            'name' => $data['name'],
+            'slug' => $data['slug'],
+            'description' => $data['description'] ?? null,
+            'is_active' => (bool) ($data['is_active'] ?? true),
+        ];
+
+        if ($image !== null) {
+            $attributes['image_path'] = $image->store('categories', 'public');
+        }
+
+        $category->update($attributes);
+
+        if ($image !== null && $previousImage !== null && $previousImage !== '') {
+            Storage::disk('public')->delete($previousImage);
+        }
+
+        return $category;
     }
 
     public function imageUrl(?string $path): ?string
