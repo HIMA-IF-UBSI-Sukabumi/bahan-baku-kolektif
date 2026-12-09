@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { CheckboxField } from '@/components/form/checkbox-field';
 import { FormField } from '@/components/form/form-field';
 import { PasswordField } from '@/components/form/password-field';
-import { LockIcon, UserIcon } from '@/components/icons';
+import { Lock, User } from 'lucide-react';
 import type { LoginFormApi } from '../use-login-form';
 
 interface LoginFormProps {
@@ -32,7 +32,9 @@ export function LoginForm({ form, submit, credentialError }: LoginFormProps) {
                     value={data.username}
                     onChange={(value) => setData('username', value)}
                     error={hasCredentialError ? undefined : errors.username}
-                    leadingAdornment={<UserIcon className="text-title-md" />}
+                    leadingAdornment={
+                        <User className="h-4 w-4" aria-hidden="true" />
+                    }
                 />
 
                 <PasswordField
@@ -44,7 +46,9 @@ export function LoginForm({ form, submit, credentialError }: LoginFormProps) {
                     value={data.password}
                     onChange={(value) => setData('password', value)}
                     error={errors.password}
-                    leadingAdornment={<LockIcon className="text-title-md" />}
+                    leadingAdornment={
+                        <Lock className="h-4 w-4" aria-hidden="true" />
+                    }
                     showLabel="Tampilkan password"
                     hideLabel="Sembunyikan password"
                 />

@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -168,11 +168,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
     <div class="px-gutter-md py-3 flex items-center justify-between gap-3">
       <a href="#checkout" class="inline-flex items-center gap-1 font-body text-label-lg text-warm-brown">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
         <span>Kembali</span>
       </a>
       <span class="font-headline text-title-md text-warm-brown">Pembayaran</span>
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDZznyqxdW6LnUOH3nLiDNwpZN1cAVC_xIZgPSMptmQGza_gzTfPApXITui5tt84rVtiblcKRlEnwTuf83XkPLOC1SOkNxHny5-IQS5pzFfmq7iNSzobufAEWNX4N-gg82atyhT4D0tb5NocNVJV8W_LlamcRdbhIAaYeA7OK-7xegRb900n2mdQdYjIQOyefNLq7tf15odkh1hNUokd_SRRdFDpzhlBMzs0BVRFLh7VDjL5c" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
     </div>
   </header>
 
@@ -183,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <ol class="grid grid-cols-3 gap-2 text-center">
         <li class="flex flex-col items-center gap-1">
           <span class="w-6 h-6 rounded-full bg-savings-bg text-savings-green flex items-center justify-center">
-            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+            <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
           </span>
           <span class="font-body text-label-sm text-savings-green">Rincian</span>
         </li>
@@ -202,7 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section class="bg-pale-cream border-2 border-warning-amber rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
       <div class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded-full bg-amber-gold text-on-amber-gold flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
         </span>
         <div>
           <h1 class="font-headline text-title-md text-warm-brown tabular-nums">Selesaikan dalam 24:36</h1>
@@ -247,14 +247,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="flex flex-col gap-2.5">
         <div class="rounded-md border border-card-border p-3 flex items-center gap-3">
-          <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">account_balance</span>
+          <i data-lucide="landmark" class="w-5 h-5 text-warm-brown" aria-hidden="true"></i>
           <div>
             <p class="font-body text-label-lg text-warm-brown">Transfer Bank</p>
             <p class="font-body text-body-sm text-light-on-surface-variant">BCA, Mandiri, BNI, BRI</p>
           </div>
         </div>
         <div class="rounded-md border border-card-border p-3 flex items-center gap-3">
-          <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">account_balance_wallet</span>
+          <i data-lucide="wallet" class="w-5 h-5 text-warm-brown" aria-hidden="true"></i>
           <div>
             <p class="font-body text-label-lg text-warm-brown">E-Wallet</p>
             <p class="font-body text-body-sm text-light-on-surface-variant">GoPay, OVO, DANA</p>
@@ -262,13 +262,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="rounded-md border-2 border-harvest-amber bg-pale-cream p-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">qr_code_2</span>
+            <i data-lucide="qr-code" class="w-5 h-5 text-warm-brown" aria-hidden="true"></i>
             <div>
               <p class="font-body text-label-lg text-warm-brown">QRIS</p>
               <p class="font-body text-body-sm text-light-on-surface-variant">Scan instan</p>
             </div>
           </div>
-          <span class="material-symbols-outlined text-title-lg text-harvest-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <i data-lucide="check-circle" class="w-5 h-5 text-harvest-amber" aria-hidden="true"></i>
         </div>
       </div>
 
@@ -310,10 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 flex flex-col gap-2.5">
         <span class="font-body text-label-sm text-light-on-surface-variant">Processing</span>
         <button type="button" disabled class="w-full py-3 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg inline-flex items-center justify-center gap-2 cursor-wait">
-          <svg class="animate-spin h-4 w-4 text-on-harvest-amber" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-          </svg>
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-on-harvest-amber" aria-hidden="true"></i>
           <span>Memproses pembayaran...</span>
         </button>
       </div>
@@ -322,7 +319,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 flex flex-col items-center text-center gap-2.5">
         <span class="font-body text-label-sm text-light-on-surface-variant self-start">Success</span>
         <span class="w-11 h-11 rounded-full bg-savings-bg text-savings-green flex items-center justify-center">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <i data-lucide="check-circle" class="w-5 h-5" aria-hidden="true"></i>
         </span>
         <h3 class="font-headline text-title-md text-warm-brown">Pembayaran Berhasil</h3>
         <div class="w-full bg-savings-bg rounded p-2.5 text-savings-green font-body text-label-sm">
@@ -338,7 +335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 flex flex-col gap-2.5">
         <span class="font-body text-label-sm text-light-on-surface-variant">Failed</span>
         <div role="alert" class="bg-light-tertiary-container border border-danger-red/30 rounded p-3 flex items-start gap-2 text-danger-red">
-          <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
           <p class="font-body text-label-sm">Pembayaran gagal. Kamu masih bisa mencoba lagi selama waktu reservasi belum habis.</p>
         </div>
         <div class="flex items-center justify-between bg-pale-cream border border-card-border rounded px-3 py-2">
@@ -362,6 +359,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </main>
 
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

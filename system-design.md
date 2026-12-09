@@ -109,6 +109,17 @@ Copy is written in clear, warm, practical **Bahasa Indonesia** for culinary UMKM
 - **Capitalisation:** Sentence case for headings and descriptions; concise title case for navigation links and button labels such as `Gabung Pool`, `Mulai Gabung Pool`, and `Daftar Sebagai Supplier`.
 - **Numbers and currency:** Use Indonesian Rupiah formatting (`Rp 11.500/kg`) with tabular numbers, clear units (`kg`, `liter`, `karung`), and explicit MOQ targets (`64 / 100 kg, MOQ 50`).
 
+## Iconography
+
+All icons across BahanBakuKolektif use **Lucide Icons** (`lucide-react` / `lucide@1.89.0`, `stroke-width="2"`) with a strict single-icon-per-context standard to eliminate redundant variants:
+
+- **Brand & Commerce:** `shopping-basket` (logo/brand), `store` (supplier/toko), `package` (produk/stok/pesanan/gudang), `layers` (pool/batch), `layout-grid` (kategori), `tag` (harga/promo/hemat)
+- **Status & Feedback:** `check-circle` (selesai/berhasil/terkonfirmasi), `check` (centang stepper/checkbox), `badge-check` (supplier terverifikasi), `shield-check` (escrow/keamanan/admin), `alert-circle` (error/gagal), `alert-triangle` (peringatan/perlu perhatian), `x-circle` (ditolak/dibatalkan), `info` (informasi), `help-circle` (bantuan)
+- **Time, Shipping & Location:** `clock` (waktu/countdown/menunggu/kedaluwarsa), `calendar` (tanggal), `calendar-x` (tautan/jadwal kedaluwarsa), `truck` (pengiriman/kurir), `route` (lacak rute), `map-pin` (lokasi/alamat)
+- **Finance & Payments:** `wallet` (dompet/pembayaran/payout/hemat), `landmark` (transfer bank), `rotate-ccw` (refund/kirim ulang/retur), `receipt` (riwayat transaksi/invoice), `qr-code` (QRIS)
+- **Navigation & Actions:** `arrow-left`, `arrow-right`, `arrow-up`, `arrow-down`, `chevron-right`, `chevron-left`, `chevron-down`, `chevron-up`, `menu`, `home`, `layout-dashboard`, `compass`, `plus`, `minus`, `pencil`, `search`, `sliders-horizontal`, `filter-x`, `refresh-cw`, `download`, `upload`, `copy`, `send`, `x`
+- **Account & Media:** `user`, `users`, `log-out`, `lock`, `eye`/`eye-off`, `mail`, `mail-check`, `bell`, `bell-off`, `star` (`fill-current` when active), `camera`, `clipboard-check`, `trending-up`, `wifi-off`, `headphones`, `wrench`, `zap`, `loader-2`
+
 ## Components
 
 Component implementations live as individual HTML sticker sheet files in `components/`. Each file contains canonical styled HTML components with `<!-- COMPONENT: name -->` markers. Read each file before use.

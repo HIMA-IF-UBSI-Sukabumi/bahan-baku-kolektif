@@ -159,20 +159,20 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased">
   <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Left 50%: Branded Ingredients Panel -->
     <section class="hidden lg:flex relative flex-col justify-between p-12 overflow-hidden bg-warm-brown text-on-warm-brown">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSwmGcO-F7Bx28cBpdHBoPGmD7xcoJA3XW41SFUr4YYVlIKPlRRylhDkdi-mZJrQ71fa-bIOgn6mLIfk8Ax3q-lD9Ikr7XscPKzxCIpZykHKUhKh5qc0Rs9KNYVXPZZwFCsa_hxuzLvnjrCKSJGyhE_HyoZn_uiYKI2wBvCQqO2zAxzXLzle3C6_8FkocJio01j9G_lVayfOfcSTH-bNiEVS-JI48oVFJT7bPJX-4l_KVIc4WWAicUar88d8zdMicq" alt="Bahan baku kuliner segar di dapur UMKM" class="absolute inset-0 w-full h-full object-cover">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfenhv7nO7NhFgZHkJTw1wK-5w-xjxKYExVMavkRKEjm0AX76JSwHh-9HWl7iZgaScxam6eAFhtzK4sM_yP_AYsfqLJMkGlhP33qLYAgutMlmWHTu9y3wi8d6LPYCFFDizqdLrBLYTmqbR1OBlsQmcwAoqXtLcJWVcZrhePuc1pY2FkZLMe_Mj_yMx7rqwujHVkvONYHVR92qvxPrlTylF-alJX2cdkmDZXgiOH3NiPEJ6kHkdK7EeIWPnLMXvD7d3-g" alt="Bahan baku kuliner segar di dapur UMKM" class="absolute inset-0 w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-br from-amber-hover/90 to-warm-brown/95" aria-hidden="true"></div>
 
       <div class="relative z-10 flex items-center gap-3">
         <span class="w-10 h-10 rounded bg-pale-cream border border-card-border flex items-center justify-center text-harvest-amber shrink-0">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+          <i data-lucide="shopping-basket" class="w-5 h-5" aria-hidden="true"></i>
         </span>
         <span class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">BahanBakuKolektif</span>
       </div>
@@ -209,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Customer</span>
               <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Saya ingin membeli bahan baku</span>
             </div>
-            <span id="role-customer-check" class="material-symbols-outlined text-title-md text-harvest-amber shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <i data-lucide="check-circle" id="role-customer-check" class="w-4 h-4 text-harvest-amber shrink-0" aria-hidden="true"></i>
           </button>
 
           <button id="role-supplier-btn" type="button" role="radio" aria-checked="false" class="text-left p-3.5 rounded-md border border-card-border bg-light-surface-container-lowest hover:bg-pale-cream flex items-start justify-between gap-2 transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
@@ -217,7 +217,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Supplier</span>
               <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Saya ingin menjual lewat pool</span>
             </div>
-            <span id="role-supplier-check" class="material-symbols-outlined text-title-md text-harvest-amber shrink-0 hidden" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <i data-lucide="check-circle" id="role-supplier-check" class="w-4 h-4 text-harvest-amber shrink-0 hidden" aria-hidden="true"></i>
           </button>
         </div>
 
@@ -229,10 +229,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <label for="reg-username" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Username</label>
               <div class="relative flex items-center">
                 <input id="reg-username" type="text" value="dapur_roti_sari" class="w-full pl-3.5 pr-10 py-2.5 rounded bg-light-surface-container-lowest border border-savings-green text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
-                <span class="material-symbols-outlined text-title-md text-savings-green absolute right-3 pointer-events-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <i data-lucide="check-circle" class="w-4 h-4 text-savings-green absolute right-3 pointer-events-none" aria-hidden="true"></i>
               </div>
               <div class="flex items-center gap-1 text-savings-green">
-                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
                 <span class="font-body text-label-sm" data-design-text-token="label-sm">Username tersedia</span>
               </div>
             </div>
@@ -242,7 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <label for="reg-email" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Email</label>
               <input id="reg-email" type="email" value="sari@dapurroti" aria-invalid="true" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-danger-red text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
               <div class="flex items-start gap-1 text-danger-red">
-                <span class="material-symbols-outlined text-body-sm shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
                 <span class="font-body text-label-sm" data-design-text-token="label-sm">Format email tidak valid.</span>
               </div>
             </div>
@@ -281,7 +281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
             <div class="rounded border border-info-blue bg-light-surface-container-lowest p-3.5 flex items-start gap-2.5 text-info-blue">
-              <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">info</span>
+              <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
               <p class="font-body text-body-sm" data-design-text-token="body-sm">Akun supplier akan diverifikasi terlebih dahulu sebelum bisa membuka pool.</p>
             </div>
           </div>
@@ -293,7 +293,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="relative flex items-center">
                 <input id="reg-password" type="password" value="RotiEnak2026!" class="w-full pl-3.5 pr-10 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
                 <button type="button" data-toggle-target="reg-password" aria-label="Tampilkan password" class="absolute right-3 rounded text-light-on-surface-variant hover:text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
                 </button>
               </div>
               <!-- Password Strength Indicator -->
@@ -313,7 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="relative flex items-center">
                 <input id="reg-confirm-password" type="password" value="RotiEnak2026!" class="w-full pl-3.5 pr-10 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
                 <button type="button" data-toggle-target="reg-confirm-password" aria-label="Tampilkan konfirmasi password" class="absolute right-3 rounded text-light-on-surface-variant hover:text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -378,15 +378,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.querySelectorAll('[data-toggle-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var target = document.getElementById(btn.getAttribute('data-toggle-target'));
-          var icon = btn.querySelector('.material-symbols-outlined');
+          var icon = btn.querySelector('[data-lucide]');
           if (!target || !icon) return;
           var isPass = target.type === 'password';
           target.type = isPass ? 'text' : 'password';
-          icon.textContent = isPass ? 'visibility_off' : 'visibility';
+          icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
+          if (window.lucide) lucide.createIcons();
         });
       });
     })();
   </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

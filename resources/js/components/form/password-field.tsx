@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { FormField } from './form-field';
-import { EyeIcon, EyeOffIcon } from '@/components/icons';
+import { Eye, EyeOff } from 'lucide-react';
 import { PasswordStrength } from './password-strength';
 
 interface PasswordFieldProps {
@@ -44,9 +44,9 @@ export function PasswordField({
                     className="absolute right-3 cursor-pointer rounded text-light-on-surface-variant hover:text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {visible ? (
-                        <EyeOffIcon className="text-title-md" />
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
                     ) : (
-                        <EyeIcon className="text-title-md" />
+                        <Eye className="h-4 w-4" aria-hidden="true" />
                     )}
                 </button>
             }
