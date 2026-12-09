@@ -44,6 +44,10 @@ Route::prefix('admin')
             ->name('categories.store');
         Route::put('/categories/{category}', [CategoryController::class, 'update'])
             ->name('categories.update');
+        Route::patch('/categories/{category}/status', [CategoryController::class, 'toggleActive'])
+            ->name('categories.status');
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+            ->name('categories.destroy');
         Route::get('/operational-monitoring', [OperationalMonitoringController::class, 'index'])
             ->name('operational-monitoring.index');
         Route::get('/operational-monitoring/{section}/export', [OperationalMonitoringController::class, 'export'])

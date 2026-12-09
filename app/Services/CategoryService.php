@@ -8,6 +8,7 @@ use App\Models\Category;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class CategoryService
 {
@@ -131,6 +132,30 @@ class CategoryService
         }
 
         return $category;
+    }
+
+    public function toggleActive(Category $category): Category
+    {
+        $category->update(['is_active' => ! $category->is_active]);
+
+        return $category;
+    }
+
+    public function delete(Category $category): void
+    {
+        if ($category->products()->exists() || $category->children()->exists()) {
+            throw ValidationException::withMessages([
+                'category' => 'Kategori masih dipakai produk atau memiliki subkategori. Nonaktifkan saja.',
+            ]);
+        }
+
+        $imagePath = $category->image_path;
+
+        $category->delete();
+
+        if ($imagePath !== null && $imagePath !== '') {
+            Storage::disk('public')->delete($imagePath);
+        }
     }
 
     public function imageUrl(?string $path): ?string

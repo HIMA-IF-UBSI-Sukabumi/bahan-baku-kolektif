@@ -54,6 +54,20 @@ class CategoryController extends Controller
         return redirect()->back()->with('success', 'Kategori berhasil disimpan.');
     }
 
+    public function toggleActive(Category $category): RedirectResponse
+    {
+        $this->categories->toggleActive($category);
+
+        return redirect()->back()->with('success', 'Status kategori diperbarui.');
+    }
+
+    public function destroy(Category $category): RedirectResponse
+    {
+        $this->categories->delete($category);
+
+        return redirect()->back()->with('success', 'Kategori dihapus.');
+    }
+
     private function authorizeAdmin(Request $request): User
     {
         $user = $request->user();

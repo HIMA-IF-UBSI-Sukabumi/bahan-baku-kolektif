@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Admin;
 
 use App\Models\Category;
+use App\Models\Product;
+use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -183,5 +185,73 @@ class CategoryManagementTest extends TestCase
         $category->refresh();
         Storage::disk('public')->assertMissing($firstPath);
         Storage::disk('public')->assertExists($category->image_path);
+    }
+
+    public function test_admin_can_toggle_a_category_active_state(): void
+    {
+        $category = $this->category(['is_active' => true]);
+
+        $this->actingAs($this->admin())
+            ->patch("/admin/categories/{$category->id}/status")
+            ->assertRedirect();
+
+        $this->assertFalse($category->refresh()->is_active);
+    }
+
+    public function test_unused_category_can_be_deleted(): void
+    {
+        $category = $this->category();
+
+        $this->actingAs($this->admin())
+            ->delete("/admin/categories/{$category->id}")
+            ->assertRedirect();
+
+        $this->assertDatabaseMissing('categories', ['id' => $category->id]);
+    }
+
+    public function test_category_with_children_cannot_be_deleted(): void
+    {
+        $parent = $this->category();
+        $this->category([
+            'name' => 'Tepung',
+            'slug' => 'tepung',
+            'category_parent_id' => $parent->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->from('/admin/categories')
+            ->delete("/admin/categories/{$parent->id}")
+            ->assertRedirect('/admin/categories')
+            ->assertSessionHasErrors('category');
+
+        $this->assertDatabaseHas('categories', ['id' => $parent->id]);
+    }
+
+    public function test_category_used_by_products_cannot_be_deleted(): void
+    {
+        $category = $this->category();
+        $supplierUser = User::factory()->create(['role' => 'SUPPLIER']);
+        $supplier = Supplier::query()->create([
+            'user_id' => $supplierUser->id,
+            'business_name' => 'CV Sumber Pangan',
+            'contact_name' => 'Kontak Supplier',
+            'verification_status' => 'VERIFIED',
+        ]);
+        Product::query()->create([
+            'supplier_id' => $supplier->id,
+            'category_id' => $category->id,
+            'name' => 'Tepung Terigu 25 kg',
+            'retail_price' => 20000,
+            'stock_quantity' => 100,
+            'unit' => 'kg',
+        ]);
+
+        $this->actingAs($this->admin())
+            ->from('/admin/categories')
+            ->delete("/admin/categories/{$category->id}")
+            ->assertRedirect('/admin/categories')
+            ->assertSessionHasErrors('category');
+
+        $this->assertDatabaseHas('categories', ['id' => $category->id]);
     }
 }
