@@ -6,7 +6,6 @@ namespace App\Services;
 
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -14,23 +13,87 @@ use Illuminate\Validation\ValidationException;
 class CategoryService
 {
     /**
+     * The whole tree, at any depth. Loading every category in one query and
+     * grouping it in memory keeps the query count constant no matter how deep
+     * the nesting goes, and means a category can never silently drop out of the
+     * page just because it sits below the second level.
+     *
      * @return array<int, array<string, mixed>>
      */
     public function tree(): array
     {
-        /** @var Collection<int, Category> $roots */
-        $roots = Category::query()
-            ->whereNull('category_parent_id')
-            ->withCount(['products', 'children'])
-            ->with(['children' => function (HasMany $query): void {
-                $query->withCount(['products', 'children'])->orderBy('name');
-            }])
+        /** @var Collection<int, Category> $categories */
+        $categories = Category::query()
+            ->withCount('products')
             ->orderBy('name')
             ->get();
 
-        return $roots
-            ->map(fn (Category $category): array => $this->nodeData($category, true))
-            ->all();
+        $childrenByParent = [];
+
+        foreach ($categories as $category) {
+            if ($category->category_parent_id !== null) {
+                $childrenByParent[$category->category_parent_id][] = $category;
+            }
+        }
+
+        $nodes = [];
+
+        foreach ($categories as $category) {
+            if ($category->category_parent_id === null) {
+                $nodes[] = $this->nodeData($category, $childrenByParent, true, []);
+            }
+        }
+
+        return $nodes;
+    }
+
+    /**
+     * @param  array<string, array<int, Category>>  $childrenByParent
+     * @param  array<string, bool>  $path  guards against a cyclic parent chain
+     * @return array<string, mixed>
+     */
+    private function nodeData(
+        Category $category,
+        array $childrenByParent,
+        bool $withChildren = false,
+        array $path = [],
+    ): array {
+        $productCount = (int) ($category->products_count ?? 0);
+        // Derived from the grouped tree rather than from a `children_count`
+        // aggregate: a missing aggregate would read as 0 and wrongly offer a
+        // delete button on a parent category.
+        $childrenCount = count($childrenByParent[$category->id] ?? []);
+
+        $data = [
+            'id' => $category->id,
+            'parentId' => $category->category_parent_id,
+            'name' => $category->name,
+            'slug' => $category->slug,
+            'description' => $category->description,
+            'imageUrl' => $this->imageUrl($category->image_path),
+            'isActive' => (bool) $category->is_active,
+            'productCount' => $productCount,
+            'canDelete' => $productCount === 0 && $childrenCount === 0,
+        ];
+
+        if (! $withChildren) {
+            return $data;
+        }
+
+        $path[$category->id] = true;
+        $children = [];
+
+        foreach ($childrenByParent[$category->id] ?? [] as $child) {
+            if (isset($path[$child->id])) {
+                continue;
+            }
+
+            $children[] = $this->nodeData($child, $childrenByParent, true, $path);
+        }
+
+        $data['children'] = $children;
+
+        return $data;
     }
 
     /**
@@ -169,7 +232,6 @@ class CategoryService
     {
         $previousImage = $category->image_path;
         $attributes = [
-            'category_parent_id' => $data['category_parent_id'] ?? null,
             'name' => $data['name'],
             'slug' => $data['slug'],
             'description' => $data['description'] ?? null,
@@ -179,6 +241,16 @@ class CategoryService
         // the state. Otherwise a partial update silently reactivates the row.
         if (array_key_exists('is_active', $data)) {
             $attributes['is_active'] = (bool) $data['is_active'];
+        }
+
+        // Same rule for the parent: an omitted key keeps the current parent,
+        // while an explicit empty value is how the admin moves a category to
+        // the top level.
+        if (array_key_exists('category_parent_id', $data)) {
+            $parentId = $data['category_parent_id'];
+            $attributes['category_parent_id'] = $parentId === '' || $parentId === null
+                ? null
+                : (string) $parentId;
         }
 
         if ($image !== null) {
@@ -229,34 +301,5 @@ class CategoryService
         }
 
         return Storage::disk('public')->url($path);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function nodeData(Category $category, bool $withChildren = false): array
-    {
-        $productCount = (int) ($category->products_count ?? 0);
-        $childrenCount = (int) ($category->children_count ?? 0);
-
-        $data = [
-            'id' => $category->id,
-            'parentId' => $category->category_parent_id,
-            'name' => $category->name,
-            'slug' => $category->slug,
-            'description' => $category->description,
-            'imageUrl' => $this->imageUrl($category->image_path),
-            'isActive' => (bool) $category->is_active,
-            'productCount' => $productCount,
-            'canDelete' => $productCount === 0 && $childrenCount === 0,
-        ];
-
-        if ($withChildren) {
-            $data['children'] = $category->children
-                ->map(fn (Category $child): array => $this->nodeData($child))
-                ->all();
-        }
-
-        return $data;
     }
 }

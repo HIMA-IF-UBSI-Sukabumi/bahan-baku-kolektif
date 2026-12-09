@@ -265,6 +265,10 @@ class CategoryManagementTest extends TestCase
             'category_parent_id' => $parent->id,
         ]);
 
+        // The real fix for this bug lives in the frontend: the edit form now
+        // seeds `category_parent_id` from the node's `parentId` instead of an
+        // empty string (see category-form-modal.tsx). This test locks the
+        // server-side half — resending the tree's own parentId keeps the parent.
         $this->actingAs($this->admin())
             ->put("/admin/categories/{$child->id}", [
                 'name' => 'Tepung Serbaguna',
@@ -403,12 +407,14 @@ class CategoryManagementTest extends TestCase
 
         $this->category(['name' => 'Buah', 'slug' => 'buah']);
 
+        // A new image is uploaded but validation fails on the duplicate slug.
         $this->actingAs($admin)
             ->from('/admin/categories')
             ->put("/admin/categories/{$category->id}", [
                 'name' => 'Sayur',
                 'slug' => 'buah',
                 'is_active' => true,
+                'image' => UploadedFile::fake()->image('pengganti.png'),
             ])
             ->assertRedirect('/admin/categories')
             ->assertSessionHasErrors('slug');
@@ -416,6 +422,7 @@ class CategoryManagementTest extends TestCase
         $category->refresh();
         $this->assertSame($originalPath, $category->image_path);
         Storage::disk('public')->assertExists($originalPath);
+        $this->assertCount(1, Storage::disk('public')->files('categories'));
     }
 
     public function test_deleting_a_category_removes_its_image(): void
@@ -495,10 +502,70 @@ class CategoryManagementTest extends TestCase
                 ->where('categories.0.children.0.parentId', $child->category_parent_id));
     }
 
+    public function test_the_tree_renders_categories_nested_three_levels_deep(): void
+    {
+        $l1 = $this->category(['name' => 'L1', 'slug' => 'l1']);
+        $l2 = $this->category(['name' => 'L2', 'slug' => 'l2', 'category_parent_id' => $l1->id]);
+        $l3 = $this->category(['name' => 'L3', 'slug' => 'l3', 'category_parent_id' => $l2->id]);
+
+        $this->actingAs($this->admin())
+            ->get('/admin/categories')
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('categories', 1)
+                ->where('categories.0.slug', 'l1')
+                ->has('categories.0.children', 1)
+                ->where('categories.0.children.0.slug', 'l2')
+                ->has('categories.0.children.0.children', 1)
+                ->where('categories.0.children.0.children.0.slug', 'l3')
+                ->where('categories.0.children.0.children.0.parentId', $l2->id)
+                ->where('categories.0.children.0.children.0.id', $l3->id));
+    }
+
+    public function test_a_category_omitting_the_parent_key_keeps_its_parent(): void
+    {
+        $root = $this->category(['slug' => 'sembako']);
+        $child = $this->category([
+            'name' => 'Tepung',
+            'slug' => 'tepung',
+            'category_parent_id' => $root->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->put("/admin/categories/{$child->id}", [
+                'name' => 'Tepung Serbaguna',
+                'slug' => 'tepung',
+                'is_active' => true,
+            ])
+            ->assertRedirect();
+
+        $this->assertSame($root->id, $child->refresh()->category_parent_id);
+    }
+
+    public function test_sending_an_empty_parent_moves_a_category_to_the_top_level(): void
+    {
+        $root = $this->category(['slug' => 'sembako']);
+        $child = $this->category([
+            'name' => 'Tepung',
+            'slug' => 'tepung',
+            'category_parent_id' => $root->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->put("/admin/categories/{$child->id}", [
+                'name' => 'Tepung',
+                'slug' => 'tepung',
+                'category_parent_id' => '',
+                'is_active' => true,
+            ])
+            ->assertRedirect();
+
+        $this->assertNull($child->refresh()->category_parent_id);
+    }
+
     public function test_the_tree_query_count_does_not_grow_with_children(): void
     {
         $root = $this->category(['slug' => 'sembako']);
-        foreach (range(1, 6) as $index) {
+        foreach (range(1, 3) as $index) {
             $this->category([
                 'name' => "Anak {$index}",
                 'slug' => "anak-{$index}",
@@ -511,12 +578,46 @@ class CategoryManagementTest extends TestCase
         DB::flushQueryLog();
         DB::enableQueryLog();
         $this->actingAs($admin)->get('/admin/categories')->assertOk();
+        $fewQueries = count(DB::getQueryLog());
+
+        foreach (range(4, 12) as $index) {
+            $this->category([
+                'name' => "Anak {$index}",
+                'slug' => "anak-{$index}",
+                'category_parent_id' => $root->id,
+            ]);
+        }
+
+        DB::flushQueryLog();
+        $this->actingAs($admin)->get('/admin/categories')->assertOk();
+        $manyQueries = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        // A per-row `children()->count()` would make the second request issue
+        // nine more queries than the first. The count must be identical.
+        $this->assertSame($fewQueries, $manyQueries);
+    }
+
+    public function test_a_deeply_nested_tree_does_not_multiply_queries(): void
+    {
+        $parent = null;
+
+        foreach (range(1, 5) as $depth) {
+            $parent = $this->category([
+                'name' => "Level {$depth}",
+                'slug' => "level-{$depth}",
+                'category_parent_id' => $parent?->id,
+            ]);
+        }
+
+        $admin = $this->admin();
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->actingAs($admin)->get('/admin/categories')->assertOk();
         $queries = count(DB::getQueryLog());
         DB::disableQueryLog();
 
-        // 1 roots + 1 children + 1 products-count + 1 parent-options roots
-        // + 1 all-categories + auth/notification/supplier lookups. The point is
-        // that it is constant, not proportional to the 6 children.
         $this->assertLessThanOrEqual(8, $queries);
     }
 }

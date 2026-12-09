@@ -24,6 +24,7 @@ export interface CategoryChild {
     isActive: boolean;
     productCount: number;
     canDelete: boolean;
+    children: CategoryChild[];
 }
 
 export interface CategoryOption {

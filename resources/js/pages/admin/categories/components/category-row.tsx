@@ -14,6 +14,7 @@ import type { CategoryChild, CategoryNode } from '../types';
 interface CategoryRowProps {
     category: CategoryNode | CategoryChild;
     isChild?: boolean;
+    hasChildren?: boolean;
     isExpanded?: boolean;
     onToggleExpand?: () => void;
     onEdit: () => void;
@@ -28,6 +29,7 @@ const actionButtonClass =
 export function CategoryRow({
     category,
     isChild = false,
+    hasChildren = false,
     isExpanded = true,
     onToggleExpand,
     onEdit,
@@ -35,9 +37,6 @@ export function CategoryRow({
     onToggleActive,
     onDelete,
 }: CategoryRowProps) {
-    const hasChildren =
-        'children' in category ? category.children.length > 0 : false;
-
     return (
         <div
             className={cn(
@@ -47,7 +46,7 @@ export function CategoryRow({
             data-expanded={isChild ? undefined : isExpanded}
         >
             <div className="flex min-w-0 items-center gap-3">
-                {isChild ? null : hasChildren ? (
+                {hasChildren ? (
                     <button
                         type="button"
                         onClick={onToggleExpand}
@@ -68,7 +67,6 @@ export function CategoryRow({
                 ) : (
                     <span className="size-6 shrink-0" aria-hidden="true" />
                 )}
-
                 {category.imageUrl ? (
                     <img
                         src={category.imageUrl}
@@ -124,19 +122,17 @@ export function CategoryRow({
                     Ubah
                 </button>
 
-                {isChild ? null : (
-                    <button
-                        type="button"
-                        onClick={onAddChild}
-                        className={cn(
-                            actionButtonClass,
-                            'inline-flex items-center gap-1 bg-light-primary-container',
-                        )}
-                    >
-                        <Plus size={13} aria-hidden="true" />
-                        Tambah Subkategori
-                    </button>
-                )}
+                <button
+                    type="button"
+                    onClick={onAddChild}
+                    className={cn(
+                        actionButtonClass,
+                        'inline-flex items-center gap-1 bg-light-primary-container',
+                    )}
+                >
+                    <Plus size={13} aria-hidden="true" />
+                    Tambah Subkategori
+                </button>
 
                 <button
                     type="button"

@@ -1,14 +1,65 @@
 import { FolderTree, Info } from 'lucide-react';
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import type { CategoryChild, CategoryNode } from '../types';
 import { CategoryRow } from './category-row';
 
 interface CategoryTreeProps {
     categories: CategoryNode[];
     onEdit: (category: CategoryNode | CategoryChild) => void;
-    onAddChild: (parent: CategoryNode) => void;
+    onAddChild: (parent: CategoryNode | CategoryChild) => void;
     onToggleActive: (category: CategoryNode | CategoryChild) => void;
     onDelete: (category: CategoryNode | CategoryChild) => void;
+}
+
+interface CategoryBranchProps {
+    category: CategoryNode | CategoryChild;
+    depth: number;
+    isExpanded: boolean;
+    onToggleExpand: () => void;
+    onEdit: (category: CategoryNode | CategoryChild) => void;
+    onAddChild: (parent: CategoryNode | CategoryChild) => void;
+    onToggleActive: (category: CategoryNode | CategoryChild) => void;
+    onDelete: (category: CategoryNode | CategoryChild) => void;
+    renderChildren: (children: CategoryChild[], depth: number) => ReactNode;
+}
+
+/**
+ * Renders one row plus its subtree. Nesting is unbounded so a category placed
+ * under a third-level parent is still visible and editable.
+ */
+function CategoryBranch({
+    category,
+    depth,
+    isExpanded,
+    onToggleExpand,
+    onEdit,
+    onAddChild,
+    onToggleActive,
+    onDelete,
+    renderChildren,
+}: CategoryBranchProps) {
+    const hasChildren = category.children.length > 0;
+
+    return (
+        <div className="flex flex-col">
+            <CategoryRow
+                category={category}
+                isChild={depth > 0}
+                hasChildren={hasChildren}
+                isExpanded={isExpanded}
+                onToggleExpand={onToggleExpand}
+                onEdit={() => onEdit(category)}
+                onAddChild={() => onAddChild(category)}
+                onToggleActive={() => onToggleActive(category)}
+                onDelete={() => onDelete(category)}
+            />
+
+            {isExpanded && hasChildren
+                ? renderChildren(category.children, depth + 1)
+                : null}
+        </div>
+    );
 }
 
 export function CategoryTree({
@@ -27,6 +78,31 @@ export function CategoryTree({
                 : [...current, id],
         );
     };
+
+    const renderChildren = (
+        children: CategoryChild[],
+        depth: number,
+    ): ReactNode => (
+        <div
+            className="divide-y divide-card-border border-t border-card-border pr-4 pl-10"
+            style={{ marginLeft: `${(depth - 1) * 20}px` }}
+        >
+            {children.map((child) => (
+                <CategoryBranch
+                    key={child.id}
+                    category={child}
+                    depth={depth}
+                    isExpanded={!collapsedIds.includes(child.id)}
+                    onToggleExpand={() => toggleExpand(child.id)}
+                    onEdit={onEdit}
+                    onAddChild={onAddChild}
+                    onToggleActive={onToggleActive}
+                    onDelete={onDelete}
+                    renderChildren={renderChildren}
+                />
+            ))}
+        </div>
+    );
 
     if (categories.length === 0) {
         return (
@@ -67,40 +143,20 @@ export function CategoryTree({
                 </p>
             </div>
 
-            {categories.map((category) => {
-                const isExpanded = !collapsedIds.includes(category.id);
-
-                return (
-                    <div key={category.id} className="flex flex-col">
-                        <CategoryRow
-                            category={category}
-                            isExpanded={isExpanded}
-                            onToggleExpand={() => toggleExpand(category.id)}
-                            onEdit={() => onEdit(category)}
-                            onAddChild={() => onAddChild(category)}
-                            onToggleActive={() => onToggleActive(category)}
-                            onDelete={() => onDelete(category)}
-                        />
-
-                        {isExpanded && category.children.length > 0 ? (
-                            <div className="divide-y divide-card-border border-t border-card-border pr-4 pl-10">
-                                {category.children.map((child) => (
-                                    <CategoryRow
-                                        key={child.id}
-                                        category={child}
-                                        isChild
-                                        onEdit={() => onEdit(child)}
-                                        onToggleActive={() =>
-                                            onToggleActive(child)
-                                        }
-                                        onDelete={() => onDelete(child)}
-                                    />
-                                ))}
-                            </div>
-                        ) : null}
-                    </div>
-                );
-            })}
+            {categories.map((category) => (
+                <CategoryBranch
+                    key={category.id}
+                    category={category}
+                    depth={0}
+                    isExpanded={!collapsedIds.includes(category.id)}
+                    onToggleExpand={() => toggleExpand(category.id)}
+                    onEdit={onEdit}
+                    onAddChild={onAddChild}
+                    onToggleActive={onToggleActive}
+                    onDelete={onDelete}
+                    renderChildren={renderChildren}
+                />
+            ))}
         </section>
     );
 }
