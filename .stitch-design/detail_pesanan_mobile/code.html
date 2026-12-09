@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -168,10 +168,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
     <div class="px-gutter-md py-3 flex items-center justify-between gap-3">
       <a href="#pesanan-saya" class="inline-flex items-center gap-1 font-body text-label-lg text-warm-brown">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
         <span>Pesanan Saya</span>
       </a>
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDZznyqxdW6LnUOH3nLiDNwpZN1cAVC_xIZgPSMptmQGza_gzTfPApXITui5tt84rVtiblcKRlEnwTuf83XkPLOC1SOkNxHny5-IQS5pzFfmq7iNSzobufAEWNX4N-gg82atyhT4D0tb5NocNVJV8W_LlamcRdbhIAaYeA7OK-7xegRb900n2mdQdYjIQOyefNLq7tf15odkh1hNUokd_SRRdFDpzhlBMzs0BVRFLh7VDjL5c" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
     </div>
   </header>
 
@@ -180,7 +180,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- 1. Breadcrumb -->
     <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-label-sm text-light-on-surface-variant">
       <a href="#pesanan-saya">Pesanan Saya</a>
-      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+      <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
       <span class="text-warm-brown">Detail Pesanan</span>
     </nav>
 
@@ -189,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <h1 class="font-headline text-title-lg text-warm-brown tabular-nums">TRX-20261130-0042</h1>
         <span role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pale-cream border border-info-blue/30 text-info-blue font-body text-label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_shipping</span>
+          <i data-lucide="truck" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Sedang Dikirim</span>
         </span>
       </div>
@@ -200,23 +200,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section aria-label="Progres Pesanan" class="bg-pale-cream border border-card-border rounded-lg p-4 shadow-sm">
       <ol class="flex flex-col gap-3">
         <li class="flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span></span>
+          <span class="w-7 h-7 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i></span>
           <span class="font-body text-label-sm text-savings-green">Dibayar</span>
         </li>
         <li class="flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span></span>
+          <span class="w-7 h-7 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i></span>
           <span class="font-body text-label-sm text-savings-green">Pool Ditutup</span>
         </li>
         <li class="flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span></span>
+          <span class="w-7 h-7 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i></span>
           <span class="font-body text-label-sm text-savings-green">Diproses Supplier</span>
         </li>
         <li class="flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md" aria-hidden="true">local_shipping</span></span>
+          <span class="w-7 h-7 rounded-full bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0"><i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i></span>
           <span class="font-body text-label-lg text-warm-brown">Dikirim (Saat ini)</span>
         </li>
         <li class="flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-card-border text-light-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory</span></span>
+          <span class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-card-border text-light-on-surface-variant flex items-center justify-center shrink-0"><i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i></span>
           <span class="font-body text-body-sm text-light-on-surface-variant">Diterima</span>
         </li>
       </ol>
@@ -239,21 +239,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <ol class="flex flex-col gap-3 pt-1">
         <li class="flex items-start gap-2.5">
-          <span class="w-6 h-6 rounded-full bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-sm" aria-hidden="true">warehouse</span></span>
+          <span class="w-6 h-6 rounded-full bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0"><i data-lucide="package" class="w-3.5 h-3.5" aria-hidden="true"></i></span>
           <div>
             <p class="font-body text-label-sm text-warm-brown">Paket diterima di gudang Bandung</p>
             <p class="font-body text-label-sm text-light-on-surface-variant">2 Des 2026, 18:40 WIB</p>
           </div>
         </li>
         <li class="flex items-start gap-2.5">
-          <span class="w-6 h-6 rounded-full bg-pale-cream border border-card-border text-warm-brown flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_shipping</span></span>
+          <span class="w-6 h-6 rounded-full bg-pale-cream border border-card-border text-warm-brown flex items-center justify-center shrink-0"><i data-lucide="truck" class="w-3.5 h-3.5" aria-hidden="true"></i></span>
           <div>
             <p class="font-body text-label-sm text-warm-brown">Paket dalam perjalanan</p>
             <p class="font-body text-label-sm text-light-on-surface-variant">2 Des 2026, 11:15 WIB</p>
           </div>
         </li>
         <li class="flex items-start gap-2.5">
-          <span class="w-6 h-6 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-sm" aria-hidden="true">inventory_2</span></span>
+          <span class="w-6 h-6 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0"><i data-lucide="package" class="w-3.5 h-3.5" aria-hidden="true"></i></span>
           <div>
             <p class="font-body text-label-sm text-warm-brown">Paket diserahkan ke kurir</p>
             <p class="font-body text-label-sm text-light-on-surface-variant">1 Des 2026, 15:05 WIB</p>
@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Produk & Pool -->
     <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex items-center gap-3">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM9cj4YUZq-2WNGX-XgYJi2tP1-HsMCmjKtGD6c_mbPn3ZdZYxwVueJCxU-fIkcGjqYjTQITU4lpz5nthfHE737qDvzQ9EZDTQoXJqkZZX4KXynUUv5d4PzT2i4zMTsAs-ZxSVxV8Ko6G67VYo60KyGQ863BFkNXyHdpZR0RkzK0jrz-2aG-Sy9HXVylzNdtZCR_ggtKEpN6goq0631YoqwlOAVjrIh4S6iATRc5chbbqghlDutRfQ6sbKZQ" alt="Minyak Goreng" class="w-14 h-14 rounded object-cover border border-card-border shrink-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMY2YvezizFCPkMDd5AzYBef3TdsN9pFOWr8KLCN-icxv2JOHE6umqgGq7TULCG-13zXm5RXEEBkj6r065M6ixK3ikDp6LY1c-Uk42_UjDioT-XWViOXp-U_rfMDtepAiF0Pjkw4bK1OLhyLpk2ei3Kvpr0OpUABmh86wFk_eZZgDJQ7KcXYzGrYs6Xd_5yoFD7jeQyswsdQM_eMF8WmR4VI0B40EtlRnunh13a6_jGZseUTRIrugruBXZ" alt="Minyak Goreng" class="w-14 h-14 rounded object-cover border border-card-border shrink-0">
       <div class="flex-1 min-w-0">
         <p class="font-body text-label-lg text-warm-brown">Pool Minyak Goreng Sawit 18L</p>
         <p class="font-body text-body-sm text-light-on-surface-variant">PT Agro Nabati Sejahtera</p>
@@ -306,6 +306,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </main>
 
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

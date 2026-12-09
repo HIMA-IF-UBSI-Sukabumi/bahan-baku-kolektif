@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -168,7 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
     <div class="px-gutter-md py-3 flex items-center gap-2.5">
       <button type="button" aria-label="Buka menu admin" class="w-9 h-9 rounded bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
       </button>
       <h1 class="font-headline text-title-md text-warm-brown truncate" data-design-text-token="title-md">Verifikasi (States)</h1>
     </div>
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Empty Queue -->
     <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col items-center text-center gap-3">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdrKqd-wVijR68YSu-ZeJGBXOk5qWy6whYNulgU0FXlquwQd80YYExK0eSU6F5f1N-CniomoWSh8JrAquMBiw5PoAh1C2cx1aUwUC7W7yLyrYDAwef-aRT312v8mcPUFfZfu7_rwmPNZOG2QI-9aBQjQBXmfOf69PD1jhJJas6FSArqaOgZLrjXxZe-p-HLYLhTuTtvDIbxievh0nR-7OqZ15DmOIKpZQSfrEuUXM3zkH682stH7dy522uLbMZ3uQ" alt="Tidak ada supplier yang menunggu verifikasi" class="w-16 h-16 rounded-lg object-cover border border-card-border">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVCFiGGHBUSYFXVBH5xZ1jbx_3WuLwtNWpz5mp3AOiw-MPXmISwSKidAti-GP5pjg3DbOTZVsQInsLTHTPfJNnv-TBgk6r5ThTG0rJ-CocQ5krYX1CF8dsg1WNZfZ8DMpUzmZmuNWxijBkeU3WUB5QprNGrLbPQkDPWq-R6Buaqjz23g7TEOy_QopfD8YGjUuDqoD8-6ENtmFoMt_1TRlygcjxxv9HxP62UwLUwVQ-KjyU-Ya1oOn5SRn9dZRKDL0" alt="Tidak ada supplier yang menunggu verifikasi" class="w-16 h-16 rounded-lg object-cover border border-card-border">
       <h2 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Tidak ada supplier yang menunggu verifikasi</h2>
     </section>
 
@@ -206,6 +206,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </main>
 
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

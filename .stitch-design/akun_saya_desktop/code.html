@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akun Saya — BahanBakuKolektif</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-brown': '#78350F',
+        'on-warm-brown': '#FFFBEB',
+        'medium-brown': '#92400E',
+        'pale-cream': '#FFFBEB',
+        'warm-cream': '#FEF3C7',
+        'harvest-amber': '#D97706',
+        'amber-hover': '#B45309',
+        'amber-accent': '#FBBF24',
+        'on-harvest-amber': '#2A2A2A',
+        'amber-gold': '#F59E0B',
+        'on-amber-gold': '#71320E',
+        'card-border': '#FDE68A',
+        'pool-red': '#B91C1C',
+        'savings-green': '#15803D',
+        'savings-bg': '#DCFCE7',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#991B1B',
+        'info-blue': '#1E40AF',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#78350F',
+        'light-secondary': '#78350F',
+        'light-on-secondary': '#FFFBEB',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEE2E2',
+        'light-on-tertiary-container': '#991B1B',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FEF3C7',
+        'light-on-background': '#78350F',
+        'light-surface': '#FFFBEB',
+        'light-surface-dim': '#FDE68A',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBEB',
+        'light-surface-container': '#FEF3C7',
+        'light-surface-container-high': '#FDE68A',
+        'light-surface-container-highest': '#FBBF24',
+        'light-on-surface': '#78350F',
+        'light-surface-variant': '#FFFBEB',
+        'light-on-surface-variant': '#92400E',
+        'light-outline': '#D97706',
+        'light-outline-variant': '#FDE68A',
+        'light-inverse-surface': '#78350F',
+        'light-inverse-on-surface': '#FFFBEB',
+        'light-inverse-primary': '#FBBF24',
+        'light-shadow': '#78350F',
+        'light-scrim': '#78350F',
+        'dark-primary': '#FFB77D',
+        'dark-on-primary': '#4D2600',
+        'dark-primary-container': '#D97707',
+        'dark-on-primary-container': '#432000',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#76330D',
+        'dark-on-secondary-container': '#FC9E6F',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-tertiary-container': '#FF5449',
+        'dark-on-tertiary-container': '#5B0004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A120B',
+        'dark-on-background': '#F2DFD3',
+        'dark-surface': '#1A120B',
+        'dark-surface-dim': '#1A120B',
+        'dark-surface-bright': '#42372F',
+        'dark-surface-container-lowest': '#150C06',
+        'dark-surface-container-low': '#231A13',
+        'dark-surface-container': '#271E16',
+        'dark-surface-container-high': '#322820',
+        'dark-surface-container-highest': '#3E332B',
+        'dark-on-surface': '#F2DFD3',
+        'dark-surface-variant': '#554336',
+        'dark-on-surface-variant': '#DBC2B0',
+        'dark-outline': '#A38C7C',
+        'dark-outline-variant': '#554336',
+        'dark-inverse-surface': '#F2DFD3',
+        'dark-inverse-on-surface': '#392E26',
+        'dark-inverse-primary': '#904D00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
+</head>
+<body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Customer Navbar -->
+  <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="#jelajah-pool" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
+            <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">BahanBakuKolektif</span>
+        </a>
+
+        <nav aria-label="Navigasi Customer" class="hidden md:flex items-center gap-6">
+          <a href="#jelajah-pool" class="font-body text-label-lg text-light-on-surface-variant hover:text-warm-brown" data-design-text-token="label-lg">Jelajah Pool</a>
+          <a href="#pesanan-saya" class="font-body text-label-lg text-light-on-surface-variant hover:text-warm-brown" data-design-text-token="label-lg">Pesanan Saya</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" aria-label="Notifikasi (3 belum dibaca)" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">3</span>
+        </button>
+        <div class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border-2 border-harvest-amber min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx9KA0OFJNts_i_sFCr8ayRse7voXH8qRTce1Gu6MxwU5vuYdUNiRjxNGDMxjVUDZUw3O92LJChtSeiUEi4b-xE-IOFGQdXM9MO9pDrpsrwgHrMiUzWlC0OX-f8yRpdIyDMUJRddhudD35_9G_5fOsJ2uM-O38A2TtsAFyqhYvrJCpHlFynQXKyl8cYNtTQdcaFvwAPLPsf6grGEiz5zA1FBqEd1I6t9du2R3MBlo5Ryi5P1Q" alt="Sari Wulandari" class="w-7 h-7 rounded-full object-cover border border-card-border shrink-0">
+          <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Sari Roti</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+
+    <header class="flex flex-col gap-1">
+      <h1 class="font-headline text-headline-lg text-warm-brown" data-design-text-token="headline-lg">Akun Saya</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kelola profil usaha, keamanan kata sandi, dan daftar alamat pengirimanmu.</p>
+    </header>
+
+    <!-- Two-Column Layout: Left Sidebar + Right Tab Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Sidebar -->
+      <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-card-border rounded-lg p-3 shadow-sm flex flex-col gap-1">
+        <button id="side-tab-profil" type="button" data-tab="profil" class="tab-trigger w-full flex items-center gap-3 px-4 py-3 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg text-left">
+          <i data-lucide="user" class="w-4 h-4 text-amber-hover" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Profil</span>
+        </button>
+        <button id="side-tab-alamat" type="button" data-tab="alamat" class="tab-trigger w-full flex items-center gap-3 px-4 py-3 rounded text-light-on-surface-variant hover:bg-pale-cream hover:text-warm-brown font-body text-label-lg text-left">
+          <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Alamat Saya</span>
+        </button>
+        <a href="#notifikasi" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded text-light-on-surface-variant hover:bg-pale-cream hover:text-warm-brown font-body text-label-lg">
+          <span class="flex items-center gap-3">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Notifikasi</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+        </a>
+        <div class="my-1 border-t border-card-border"></div>
+        <a href="#keluar" class="w-full flex items-center gap-3 px-4 py-3 rounded text-danger-red hover:bg-light-error-container font-body text-label-lg">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Keluar</span>
+        </a>
+      </aside>
+
+      <!-- Main Tab Area -->
+      <div class="lg:col-span-9 flex flex-col gap-6">
+
+        <!-- TAB 1: PROFIL -->
+        <div id="panel-profil" class="flex flex-col gap-6">
+
+          <!-- Profile Info Card -->
+          <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-card-border">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx9KA0OFJNts_i_sFCr8ayRse7voXH8qRTce1Gu6MxwU5vuYdUNiRjxNGDMxjVUDZUw3O92LJChtSeiUEi4b-xE-IOFGQdXM9MO9pDrpsrwgHrMiUzWlC0OX-f8yRpdIyDMUJRddhudD35_9G_5fOsJ2uM-O38A2TtsAFyqhYvrJCpHlFynQXKyl8cYNtTQdcaFvwAPLPsf6grGEiz5zA1FBqEd1I6t9du2R3MBlo5Ryi5P1Q" alt="Sari Wulandari" class="w-20 h-20 rounded-full object-cover border-2 border-card-border shrink-0">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Sari Wulandari</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dapur Roti Sari • Bergabung sejak Jan 2026</p>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown hover:bg-warm-cream font-body text-label-lg">
+                <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Ganti Foto</span>
+              </button>
+            </div>
+
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-5" onsubmit="return false;">
+              <!-- Nama Lengkap (Valid state with green check) -->
+              <div class="flex flex-col gap-1.5">
+                <label for="profil-nama" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nama Lengkap</label>
+                <div class="relative flex items-center">
+                  <input id="profil-nama" type="text" value="Sari Wulandari" class="w-full pr-10 pl-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-savings-green text-warm-brown font-body text-body-md focus:outline-none focus:ring-2 focus:ring-harvest-amber">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-savings-green absolute right-3 pointer-events-none" aria-hidden="true"></i>
+                </div>
+                <p class="font-body text-label-sm text-savings-green flex items-center gap-1">
+                  <span data-design-text-token="label-sm">Nama lengkap valid</span>
+                </p>
+              </div>
+
+              <!-- Nomor Telepon (Validation Error Example) -->
+              <div class="flex flex-col gap-1.5">
+                <label for="profil-telepon" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nomor Telepon</label>
+                <input id="profil-telepon" type="tel" value="0812-345" aria-invalid="true" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-danger-red text-warm-brown font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-danger-red">
+                <p class="font-body text-label-sm text-danger-red flex items-center gap-1">
+                  <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm">Nomor telepon minimal 10 digit.</span>
+                </p>
+              </div>
+
+              <!-- Email (Read-only with lock icon) -->
+              <div class="flex flex-col gap-1.5">
+                <label for="profil-email" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Email</label>
+                <div class="relative flex items-center">
+                  <input id="profil-email" type="email" value="sari@dapurrotisari.id" readonly class="w-full pr-10 pl-3.5 py-2.5 rounded bg-pale-cream border border-card-border text-light-on-surface-variant font-body text-body-md cursor-not-allowed">
+                  <i data-lucide="lock" class="w-4 h-4 text-light-on-surface-variant absolute right-3 pointer-events-none" aria-hidden="true"></i>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Email akun tidak dapat diubah di sini</p>
+              </div>
+
+              <!-- Username (Read-only) -->
+              <div class="flex flex-col gap-1.5">
+                <label for="profil-username" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Username</label>
+                <input id="profil-username" type="text" value="sariroti_umkm" readonly class="w-full px-3.5 py-2.5 rounded bg-pale-cream border border-card-border text-light-on-surface-variant font-body text-body-md cursor-not-allowed">
+              </div>
+
+              <div class="md:col-span-2 flex justify-end pt-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Simpan Perubahan</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Separate Card: Ubah Password -->
+          <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Ubah Password</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Gunakan kombinasi huruf, angka, dan simbol minimal 8 karakter.</p>
+            </div>
+
+            <form class="grid grid-cols-1 md:grid-cols-3 gap-4" onsubmit="return false;">
+              <div class="flex flex-col gap-1.5">
+                <label for="pw-old" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Password Lama</label>
+                <input id="pw-old" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="pw-new" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Password Baru</label>
+                <input id="pw-new" type="password" placeholder="Minimal 8 karakter" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="pw-confirm" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Konfirmasi Password</label>
+                <input id="pw-confirm" type="password" placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+              </div>
+
+              <div class="md:col-span-3 flex justify-end pt-1">
+                <button type="submit" class="px-5 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown hover:bg-pale-cream font-body text-label-lg" data-design-text-token="label-lg">
+                  Perbarui Password
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+
+        <!-- TAB 2: ALAMAT SAYA -->
+        <div id="panel-alamat" class="hidden flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-headline text-headline-md text-warm-brown" data-design-text-token="headline-md">Alamat Pengiriman</h2>
+            <button id="btn-open-add-addr" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Tambah Alamat</span>
+            </button>
+          </div>
+
+          <!-- Address Cards -->
+          <div class="flex flex-col gap-4">
+            <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-pale-cream border border-card-border font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Rumah</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm">Utama</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="open-edit-addr font-body text-label-lg text-amber-hover hover:underline" data-design-text-token="label-lg">Ubah</button>
+                  <button type="button" class="open-delete-addr font-body text-label-lg text-danger-red hover:underline" data-design-text-token="label-lg">Hapus</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <p class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Sari Wulandari • <span class="tabular-nums">0812-3456-7890</span></p>
+                <p class="font-body text-body-md text-warm-brown text-pretty" data-design-text-token="body-md">Jl. Melati Raya No. 18, Kel. Kebon Jeruk, Kec. Kebon Jeruk, Kota Jakarta Barat, DKI Jakarta 11530</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Catatan: Gerbang coklat di samping toko kelontong.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-pale-cream border border-card-border font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Gudang</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <button type="button" class="font-body text-label-lg text-savings-green hover:underline" data-design-text-token="label-lg">Jadikan Utama</button>
+                  <button type="button" class="open-edit-addr font-body text-label-lg text-amber-hover hover:underline" data-design-text-token="label-lg">Ubah</button>
+                  <button type="button" class="open-delete-addr font-body text-label-lg text-danger-red hover:underline" data-design-text-token="label-lg">Hapus</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <p class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Sari Wulandari (Dapur Produksi) • <span class="tabular-nums">0812-9988-7766</span></p>
+                <p class="font-body text-body-md text-warm-brown text-pretty" data-design-text-token="body-md">Jl. Kemanggisan Ilir III No. 42, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta 11480</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Preview of Tab 2 (Alamat Saya), Empty State & Modals -->
+    <section class="pt-6 border-t border-card-border flex flex-col gap-5">
+      <div class="flex flex-col gap-1">
+        <h2 class="font-headline text-headline-md text-warm-brown" data-design-text-token="headline-md">Pratinjau Tab Alamat Saya, Kosong &amp; Konfirmasi</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Klik tab &#34;Alamat Saya&#34; di sidebar untuk interaksi penuh, atau lihat pratinjau kartu alamat, status kosong, dan modal hapus di bawah.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+
+        <!-- Preview: Address Card -->
+        <article class="h-full bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-pale-cream border border-card-border font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Kantor</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm">Utama</span>
+                </span>
+              </div>
+              <span class="font-body text-label-sm text-amber-hover" data-design-text-token="label-sm">Ubah • Hapus</span>
+            </div>
+            <p class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Sari Wulandari • 0812-3456-7890</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Jl. Melati Raya No. 18, Kebon Jeruk, Jakarta Barat, DKI Jakarta 11530</p>
+          </div>
+          <button type="button" id="btn-preview-add-modal" class="w-full px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown hover:bg-warm-cream font-body text-label-lg" data-design-text-token="label-lg">
+            Buka Modal Tambah Alamat
+          </button>
+        </article>
+
+        <!-- Preview: Empty State -->
+        <article class="h-full bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col items-center justify-between text-center gap-4">
+          <div class="flex flex-col items-center gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVCFiGGHBUSYFXVBH5xZ1jbx_3WuLwtNWpz5mp3AOiw-MPXmISwSKidAti-GP5pjg3DbOTZVsQInsLTHTPfJNnv-TBgk6r5ThTG0rJ-CocQ5krYX1CF8dsg1WNZfZ8DMpUzmZmuNWxijBkeU3WUB5QprNGrLbPQkDPWq-R6Buaqjz23g7TEOy_QopfD8YGjUuDqoD8-6ENtmFoMt_1TRlygcjxxv9HxP62UwLUwVQ-KjyU-Ya1oOn5SRn9dZRKDL0" alt="Belum ada alamat" class="w-24 h-24 rounded-lg object-cover border border-card-border">
+            <h3 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Belum ada alamat</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tambahkan alamat pengiriman agar checkout lebih cepat.</p>
+          </div>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg" data-design-text-token="label-lg">
+            Tambah Alamat Pertama
+          </button>
+        </article>
+
+        <!-- Preview: Delete Confirmation Modal Card -->
+        <article class="h-full bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">KONFIRMASI HAPUS ALAMAT</span>
+            <h3 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Hapus alamat ini?</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Pesanan yang sudah dibuat tidak terpengaruh.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg" data-design-text-token="label-lg">Batal</button>
+            <button type="button" class="px-4 py-2.5 rounded bg-danger-red text-light-on-error font-body text-label-lg" data-design-text-token="label-lg">Ya, Hapus</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add / Edit Address Modal -->
+  <div id="address-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="address-modal-title">
+    <div class="w-full max-w-xl bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-lg flex flex-col gap-4 max-h-[1024px] overflow-y-auto" data-stitch-vh="max-h-[1024px]===max-h-screen">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-card-border">
+        <h3 id="address-modal-title" class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Tambah Alamat Pengiriman</h3>
+        <button id="close-addr-modal" type="button" aria-label="Tutup modal" class="w-8 h-8 rounded-full bg-pale-cream flex items-center justify-center text-warm-brown">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" onsubmit="return false;">
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Label Alamat</label>
+          <input type="text" placeholder="Rumah / Kantor / Gudang" class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nama Penerima</label>
+          <input type="text" placeholder="Nama lengkap penerima" class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nomor Telepon</label>
+          <input type="tel" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Provinsi</label>
+          <select class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+            <option>DKI Jakarta</option>
+            <option>Jawa Barat</option>
+            <option>Banten</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Kota/Kabupaten</label>
+          <select class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+            <option>Jakarta Barat</option>
+            <option>Jakarta Selatan</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Kecamatan</label>
+          <select class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+            <option>Kebon Jeruk</option>
+            <option>Palmerah</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Kode Pos</label>
+          <input type="text" placeholder="11530" class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Pin Lokasi (Opsional)</label>
+          <button type="button" class="w-full px-3 py-2 rounded border border-card-border bg-pale-cream text-warm-brown font-body text-label-lg inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-pool-red" aria-hidden="true"></i>
+            <span>Pilih Titik Peta</span>
+          </button>
+        </div>
+        <div class="sm:col-span-2 flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Alamat Lengkap</label>
+          <textarea rows="2" placeholder="Nama jalan, nomor rumah, RT/RW" class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md"></textarea>
+        </div>
+        <div class="sm:col-span-2 flex flex-col gap-1">
+          <label class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Catatan untuk kurir (Opsional)</label>
+          <input type="text" placeholder="Patokan atau warna gerbang" class="w-full px-3 py-2 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md">
+        </div>
+        <label class="sm:col-span-2 inline-flex items-center gap-2 cursor-pointer pt-1">
+          <input type="checkbox" class="w-4 h-4 rounded-sm border-card-border text-harvest-amber focus:ring-harvest-amber">
+          <span class="font-body text-body-md text-warm-brown">Jadikan alamat utama</span>
+        </label>
+        <div class="sm:col-span-2 flex items-center justify-end gap-3 pt-2 border-t border-card-border">
+          <button id="cancel-addr-modal" type="button" class="px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg">Batal</button>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg">Simpan Alamat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-addr-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-addr-title">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <h3 id="delete-addr-title" class="font-headline text-title-lg text-warm-brown">Hapus alamat ini?</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Pesanan yang sudah dibuat tidak terpengaruh.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="cancel-delete-addr" type="button" class="px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg">Batal</button>
+        <button id="confirm-delete-addr" type="button" class="px-4 py-2.5 rounded bg-danger-red text-light-on-error font-body text-label-lg">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var triggers = document.querySelectorAll('.tab-trigger');
+      var panelProfil = document.getElementById('panel-profil');
+      var panelAlamat = document.getElementById('panel-alamat');
+      var addrModal = document.getElementById('address-modal');
+      var delModal = document.getElementById('delete-addr-modal');
+
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          triggers.forEach(function (t) {
+            t.classList.remove('bg-pale-cream', 'border', 'border-card-border', 'text-warm-brown');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-pale-cream', 'border', 'border-card-border', 'text-warm-brown');
+          btn.classList.remove('text-light-on-surface-variant');
+          if (target === 'alamat') {
+            if (panelProfil) panelProfil.classList.add('hidden');
+            if (panelAlamat) { panelAlamat.classList.remove('hidden'); panelAlamat.classList.add('flex'); }
+          } else {
+            if (panelAlamat) { panelAlamat.classList.add('hidden'); panelAlamat.classList.remove('flex'); }
+            if (panelProfil) panelProfil.classList.remove('hidden');
+          }
+        });
+      });
+
+      var openAdd = document.getElementById('btn-open-add-addr');
+      var openPreviewAdd = document.getElementById('btn-preview-add-modal');
+      var closeAdd = document.getElementById('close-addr-modal');
+      var cancelAdd = document.getElementById('cancel-addr-modal');
+      [openAdd, openPreviewAdd].forEach(function (el) {
+        if (el && addrModal) el.addEventListener('click', function () { addrModal.classList.remove('hidden'); });
+      });
+      [closeAdd, cancelAdd].forEach(function (el) {
+        if (el && addrModal) el.addEventListener('click', function () { addrModal.classList.add('hidden'); });
+      });
+
+      document.querySelectorAll('.open-edit-addr').forEach(function (el) {
+        el.addEventListener('click', function () { if (addrModal) addrModal.classList.remove('hidden'); });
+      });
+      document.querySelectorAll('.open-delete-addr').forEach(function (el) {
+        el.addEventListener('click', function () { if (delModal) delModal.classList.remove('hidden'); });
+      });
+      var cancelDel = document.getElementById('cancel-delete-addr');
+      var confirmDel = document.getElementById('confirm-delete-addr');
+      [cancelDel, confirmDel].forEach(function (el) {
+        if (el && delModal) el.addEventListener('click', function () { delModal.classList.add('hidden'); });
+      });
+    })();
+  </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
+
+
+</body></html>

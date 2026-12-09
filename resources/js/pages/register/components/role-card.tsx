@@ -1,4 +1,4 @@
-import { CheckCircleIcon } from '@/components/icons';
+import { CheckCircle } from 'lucide-react';
 
 interface RoleCardProps {
     label: string;
@@ -34,7 +34,10 @@ export function RoleCard({
                 </span>
             </div>
             {active && (
-                <CheckCircleIcon className="shrink-0 text-title-md text-harvest-amber" />
+                <CheckCircle
+                    className="h-4 w-4 shrink-0 text-harvest-amber"
+                    aria-hidden="true"
+                />
             )}
         </button>
     );

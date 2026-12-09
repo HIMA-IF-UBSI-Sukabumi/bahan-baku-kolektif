@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -169,20 +169,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
       <div class="flex items-center gap-4">
         <a href="#detail-pool" class="inline-flex items-center gap-1.5 font-body text-label-lg text-warm-brown hover:text-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber rounded-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
           <span>Kembali ke Detail Pool</span>
         </a>
       </div>
 
       <a href="#jelajah-pool" class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+          <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
         </span>
         <span class="font-headline text-title-md text-warm-brown">BahanBakuKolektif</span>
       </a>
 
       <div class="flex items-center gap-2.5">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDZznyqxdW6LnUOH3nLiDNwpZN1cAVC_xIZgPSMptmQGza_gzTfPApXITui5tt84rVtiblcKRlEnwTuf83XkPLOC1SOkNxHny5-IQS5pzFfmq7iNSzobufAEWNX4N-gg82atyhT4D0tb5NocNVJV8W_LlamcRdbhIAaYeA7OK-7xegRb900n2mdQdYjIQOyefNLq7tf15odkh1hNUokd_SRRdFDpzhlBMzs0BVRFLh7VDjL5c" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
         <span class="font-body text-label-lg text-warm-brown hidden sm:inline">Sari Roti</span>
       </div>
     </div>
@@ -218,11 +218,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-3">
           <h2 class="font-headline text-title-md text-warm-brown">Pool yang diikuti</h2>
           <div class="flex items-center gap-4">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvhGwayzfCJ6u3yNPsYRmA0Ur9F0BiukFWV6NdrVaJ0RSF5mz0y4S2-bhOum-ng9b_yc7hcdvQcbgVuEHffCjcwUlV6RAzqFhJk8Fi8EYOMGycCEjV6x0--BlTneEC6_dhXP1IlQS_R7_1VqcSwj8zyWcmaWuCJxtMSHfg_sUVkoOeflZ-6V7DkAvCF3iXdkUzzjnFDx0ZLf3dY9ZdlRQLzlRMtu_0mmUBw7OeMiwcYOBHtMA2oFM2wF9F" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-20 h-20 rounded-md object-cover border border-card-border shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-20 h-20 rounded-md object-cover border border-card-border shrink-0">
             <div class="flex flex-col gap-1 flex-1 min-w-0">
               <h3 class="font-body text-title-md text-warm-brown">Pool Tepung Terigu Protein Tinggi 25 kg</h3>
               <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-                <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
                 <span class="font-body text-body-sm">CV Sumber Pangan Jaya</span>
               </div>
               <p class="font-body text-label-lg text-pool-red tabular-nums">Rp 25.000 / kg</p>
@@ -240,18 +240,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="inline-flex items-center border border-danger-red rounded bg-light-surface-container-lowest">
               <button id="co-minus" type="button" aria-label="Kurangi jumlah" class="w-10 h-10 flex items-center justify-center text-warm-brown hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
               </button>
               <input id="co-qty" type="number" min="1" value="50" aria-label="Jumlah pesanan dalam kg" class="w-16 text-center border-0 bg-transparent font-body text-title-md text-warm-brown tabular-nums focus:ring-0">
               <button id="co-plus" type="button" aria-label="Tambah jumlah" class="w-10 h-10 flex items-center justify-center text-warm-brown hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
               </button>
             </div>
           </div>
 
           <!-- Error state: quota no longer sufficient -->
           <div role="alert" class="bg-light-tertiary-container border border-danger-red/30 rounded-md p-3.5 flex items-center gap-2.5 text-danger-red">
-            <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
             <p class="font-body text-label-sm">Kuota tersisa 20 kg. Kurangi jumlah pesananmu.</p>
           </div>
         </section>
@@ -261,7 +261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-3">
             <h2 class="font-headline text-title-md text-warm-brown">Alamat Pengiriman</h2>
             <button id="open-address-modal" type="button" class="inline-flex items-center gap-1 font-body text-label-lg text-amber-hover hover:text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber rounded-sm">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
               <span>Tambah alamat baru</span>
             </button>
           </div>
@@ -302,7 +302,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-pale-cream border border-card-border rounded-md p-4 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+                <i data-lucide="truck" class="w-5 h-5" aria-hidden="true"></i>
               </span>
               <div>
                 <p class="font-body text-label-lg text-warm-brown">JNE Trucking (JTR) — Kargo UMKM</p>
@@ -334,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex items-center justify-between gap-3 text-savings-green">
               <span class="inline-flex items-center gap-1.5 font-body text-body-sm">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Ongkir ditanggung supplier (50%)</span>
               </span>
               <span class="font-body text-label-lg tabular-nums shrink-0">- Rp 40.000</span>
@@ -350,7 +350,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Warning Amber Info Box -->
           <div class="bg-pale-cream border border-warning-amber rounded-md p-3.5 flex items-start gap-2.5 text-warm-brown">
-            <span class="material-symbols-outlined text-title-md text-amber-hover shrink-0" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4 text-amber-hover shrink-0" aria-hidden="true"></i>
             <p class="font-body text-body-sm">
               Kuota akan direservasi untukmu selama 30 menit setelah kamu menekan tombol ini. Selesaikan pembayaran sebelum waktu habis.
             </p>
@@ -375,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center justify-between border-b border-card-border pb-3">
         <h2 id="modal-title" class="font-headline text-title-lg text-warm-brown">Tambah Alamat Baru</h2>
         <button id="close-address-modal" type="button" aria-label="Tutup modal" class="p-1 rounded text-warm-brown hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -437,6 +437,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('cancel-address-modal')?.addEventListener('click', () => modal?.classList.add('hidden'));
     document.getElementById('save-address-modal')?.addEventListener('click', () => modal?.classList.add('hidden'));
   </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

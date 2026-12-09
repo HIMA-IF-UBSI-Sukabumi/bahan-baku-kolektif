@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -170,7 +170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="px-5 py-5 border-b border-amber-hover/40 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+            <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
           </span>
           <div class="flex flex-col min-w-0">
             <span class="font-headline text-title-md text-on-warm-brown truncate" data-design-text-token="title-md">BahanBakuKolektif</span>
@@ -182,42 +182,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <nav aria-label="Navigasi Admin" class="py-4 flex flex-col gap-1">
         <a href="#dashboard" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Dashboard</span>
         </a>
         <a href="#verifikasi-supplier" aria-current="page" class="flex items-center justify-between gap-2 px-5 py-3 bg-amber-hover/40 border-l-4 border-amber-accent text-on-warm-brown font-body text-label-lg whitespace-nowrap">
           <span class="flex items-center gap-3 min-w-0">
-            <span class="material-symbols-outlined text-title-md text-amber-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-accent shrink-0" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Verifikasi Supplier</span>
           </span>
           <span class="px-2 py-0.5 rounded-full bg-savings-green text-light-on-primary font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">0</span>
         </a>
         <a href="#pool" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Pool</span>
         </a>
         <a href="#transaksi" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+          <i data-lucide="receipt" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Transaksi</span>
         </a>
         <a href="#pengiriman" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Pengiriman</span>
         </a>
         <a href="#refund" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+          <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Refund</span>
         </a>
         <a href="#payout" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+          <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Payout</span>
         </a>
         <a href="#kategori" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Kategori</span>
         </a>
         <a href="#pengguna" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
           <span data-design-text-token="label-lg">Pengguna</span>
         </a>
       </nav>
@@ -225,7 +225,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <div class="p-4 border-t border-amber-hover/40">
       <a href="#keluar" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
         <span data-design-text-token="label-lg">Keluar</span>
       </a>
     </div>
@@ -238,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="px-6 py-3.5 flex items-center justify-between gap-4">
         <h1 class="font-headline text-headline-md text-warm-brown" data-design-text-token="headline-md">Verifikasi Supplier (State Variants)</h1>
         <div class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border border-card-border">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9Xi0Myh6XaBr7R8Q0_HvfuQYOwWnXQT37Ld4xRbnqyJuwyJxJR0YTQLBl-Bac_cUpS_6p6iSxZtxCiG22QqCN8ED8tVo8A-0mN40dAradGs3kLbBgwZ_8LivbPHJzo_C0GRyaqviv82JBiTEmDTGcdqbkg6cM8tWz4-XBbHC4mgf4DBWGdTqLhRfR6_gICoA6-g6H_UOWfXNeRCZlmr8s9g8hAFVb4H-6qVFfbrT-HnfcOFc" alt="Admin" class="w-7 h-7 rounded-full object-cover border border-card-border shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeUvteyl0IEjvFya9pBr6rSQwzuNCeBviUk8LuUe_uwiy7qPiXuQnUzVOXV0XDef0ybM0m5tcb6A0XTul3-rf-X-1pYY9n430Ic-VDgBG-SdYVJrAuc4rGqVcz6R0IcwMftlywfXBANNSs9dOny8e74cULyynabP2YOdPzefGIIOvwpiNCzF6gdHHrNN7psjL1A7C0Jtf9R253OqA-p-WgPbkkHvo6YUqOvFxNFOK2mq6GJA" alt="Admin" class="w-7 h-7 rounded-full object-cover border border-card-border shrink-0">
           <span class="font-body text-label-lg text-warm-brown whitespace-nowrap" data-design-text-token="label-lg">Admin</span>
         </div>
       </div>
@@ -248,7 +248,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- State 1: Empty Queue -->
       <section aria-labelledby="empty-queue-heading" class="lg:col-span-6 bg-light-surface-container-lowest border border-card-border rounded-lg p-8 shadow-sm flex flex-col items-center text-center gap-4">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdrKqd-wVijR68YSu-ZeJGBXOk5qWy6whYNulgU0FXlquwQd80YYExK0eSU6F5f1N-CniomoWSh8JrAquMBiw5PoAh1C2cx1aUwUC7W7yLyrYDAwef-aRT312v8mcPUFfZfu7_rwmPNZOG2QI-9aBQjQBXmfOf69PD1jhJJas6FSArqaOgZLrjXxZe-p-HLYLhTuTtvDIbxievh0nR-7OqZ15DmOIKpZQSfrEuUXM3zkH682stH7dy522uLbMZ3uQ" alt="Tidak ada supplier yang menunggu verifikasi" class="w-24 h-24 rounded-lg object-cover border border-card-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD93TUXyfbgwmUifsy44xrYocXeWwKJj-82duWpEWKdFxu3gv_UFrokfFl5nJOWWlMDHwpV50XfG52Yd-mQpEHtobiW0PwI4cKKPStakLFNWcDd1DF4QgsYdEKT-RhbXLYPdDPq-0UR5f-tje0CJ8fjBavDYsT8RHyqpSdHQlcVjRI079ImNwiED0IFqRh4UpSQPP0-gJhg9KopnEH6lhfEQxYN15OPCSIIrrVYvNIBydIrJght9ZIYdrEDhiTX_a0" alt="Tidak ada supplier yang menunggu verifikasi" class="w-24 h-24 rounded-lg object-cover border border-card-border">
         <div class="flex flex-col gap-1">
           <h2 id="empty-queue-heading" class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Tidak ada supplier yang menunggu verifikasi</h2>
           <p class="font-body text-body-sm text-medium-brown text-balance" data-design-text-token="body-sm">
@@ -265,7 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Rizky Pratama • halo@panganmandiri.id</span>
           </div>
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-danger-red font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">cancel</span>
+            <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Ditolak</span>
           </span>
         </div>
@@ -288,7 +288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-label="Pratinjau Modal Konfirmasi" class="lg:col-span-6 bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-4">
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+            <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
           </span>
           <div class="flex flex-col">
             <h2 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Setujui supplier ini?</h2>
@@ -304,6 +304,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
   </div>
 
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

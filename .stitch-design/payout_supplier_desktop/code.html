@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payout (Supplier) — BahanBakuKolektif</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-brown': '#78350F',
+        'on-warm-brown': '#FFFBEB',
+        'medium-brown': '#92400E',
+        'pale-cream': '#FFFBEB',
+        'warm-cream': '#FEF3C7',
+        'harvest-amber': '#D97706',
+        'amber-hover': '#B45309',
+        'amber-accent': '#FBBF24',
+        'on-harvest-amber': '#2A2A2A',
+        'amber-gold': '#F59E0B',
+        'on-amber-gold': '#71320E',
+        'card-border': '#FDE68A',
+        'pool-red': '#B91C1C',
+        'savings-green': '#15803D',
+        'savings-bg': '#DCFCE7',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#991B1B',
+        'info-blue': '#1E40AF',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#78350F',
+        'light-secondary': '#78350F',
+        'light-on-secondary': '#FFFBEB',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEE2E2',
+        'light-on-tertiary-container': '#991B1B',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FEF3C7',
+        'light-on-background': '#78350F',
+        'light-surface': '#FFFBEB',
+        'light-surface-dim': '#FDE68A',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBEB',
+        'light-surface-container': '#FEF3C7',
+        'light-surface-container-high': '#FDE68A',
+        'light-surface-container-highest': '#FBBF24',
+        'light-on-surface': '#78350F',
+        'light-surface-variant': '#FFFBEB',
+        'light-on-surface-variant': '#92400E',
+        'light-outline': '#D97706',
+        'light-outline-variant': '#FDE68A',
+        'light-inverse-surface': '#78350F',
+        'light-inverse-on-surface': '#FFFBEB',
+        'light-inverse-primary': '#FBBF24',
+        'light-shadow': '#78350F',
+        'light-scrim': '#78350F',
+        'dark-primary': '#FFB77D',
+        'dark-on-primary': '#4D2600',
+        'dark-primary-container': '#D97707',
+        'dark-on-primary-container': '#432000',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#76330D',
+        'dark-on-secondary-container': '#FC9E6F',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-tertiary-container': '#FF5449',
+        'dark-on-tertiary-container': '#5B0004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A120B',
+        'dark-on-background': '#F2DFD3',
+        'dark-surface': '#1A120B',
+        'dark-surface-dim': '#1A120B',
+        'dark-surface-bright': '#42372F',
+        'dark-surface-container-lowest': '#150C06',
+        'dark-surface-container-low': '#231A13',
+        'dark-surface-container': '#271E16',
+        'dark-surface-container-high': '#322820',
+        'dark-surface-container-highest': '#3E332B',
+        'dark-on-surface': '#F2DFD3',
+        'dark-surface-variant': '#554336',
+        'dark-on-surface-variant': '#DBC2B0',
+        'dark-outline': '#A38C7C',
+        'dark-outline-variant': '#554336',
+        'dark-inverse-surface': '#F2DFD3',
+        'dark-inverse-on-surface': '#392E26',
+        'dark-inverse-primary': '#904D00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
+</head>
+<body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Sidebar (Dark Brown #78350F) -->
+  <aside class="hidden lg:flex w-72 shrink-0 bg-warm-brown text-on-warm-brown min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-5 py-5 border-b border-amber-hover/40 flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
+          <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-on-warm-brown" data-design-text-token="title-md">BahanBakuKolektif</span>
+          <span class="font-body text-label-sm text-amber-accent" data-design-text-token="label-sm">Portal Supplier</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Supplier" class="py-4 flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#produk-saya" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Produk Saya</span>
+        </a>
+        <a href="#pool-saya" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Pool Saya</span>
+        </a>
+        <a href="#pengiriman" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Pengiriman</span>
+        </a>
+        <a href="#keputusan-kirim-ulang" class="flex items-center justify-between gap-2 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg whitespace-nowrap">
+          <span class="flex items-center gap-3 min-w-0">
+            <i data-lucide="rotate-ccw" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Keputusan Kirim Ulang</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">2</span>
+        </a>
+        <a href="#kurir-saya" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Kurir Saya</span>
+        </a>
+        <a href="#payout" aria-current="page" class="flex items-center gap-3 px-5 py-3 bg-amber-hover/40 border-l-4 border-amber-accent text-on-warm-brown font-body text-label-lg">
+          <i data-lucide="wallet" class="w-4 h-4 text-amber-accent" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Payout</span>
+        </a>
+        <a href="#profil-usaha" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Profil Usaha</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-amber-hover/40">
+      <a href="#keluar" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+        <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg">Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
+      <div class="px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="font-headline text-headline-md text-warm-brown" data-design-text-token="headline-md">Payout</h1>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Mode simulasi</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button type="button" aria-label="Notifikasi (4 belum dibaca)" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">4</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border border-card-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1BYsiqcqjHfBepkr0mNXniuQXzb3A_DBRDAjaIzIJ4SJuHbz3TilxIm4uZJEAE_YZVcWMkoWj_chnBOVt6UvzTHS1E6YfVk-ylqd8Adq9f3X1-6kkMAiEPfEgY7U-85tsTSHETBMQ9DRM71ESnRWet39b-QupXi-zmNvtt6PIOulpHh1Yw2uPsW2cyKO_uBy7Alpleejt3_wJFcj0-5ydpYULQrnOb6PexXJiAp9knWbyd9E" alt="CV Sumber Pangan Jaya" class="w-7 h-7 rounded-full object-cover border border-card-border shrink-0">
+            <span class="font-body text-label-lg text-warm-brown whitespace-nowrap" data-design-text-token="label-lg">CV Sumber Pangan Jaya</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 flex flex-col gap-8">
+
+      <!-- 3-Tab Navigation -->
+      <nav aria-label="Tab Payout" class="bg-light-surface-container-lowest border border-card-border rounded-lg p-2 shadow-sm inline-flex flex-wrap gap-2 self-start">
+        <a href="#tab-ringkasan" class="px-4 py-2 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Ringkasan</a>
+        <a href="#tab-rekening" class="px-4 py-2 rounded bg-pale-cream text-warm-brown border border-card-border font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Rekening Payout</a>
+        <a href="#tab-riwayat" class="px-4 py-2 rounded bg-pale-cream text-warm-brown border border-card-border font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Riwayat Payout</a>
+      </nav>
+
+      <!-- TAB 1: RINGKASAN -->
+      <section id="tab-ringkasan" aria-labelledby="ringkasan-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="ringkasan-heading" class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Ringkasan Dana</h2>
+          <span class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Perhitungan otomatis dari pesanan terkirim</span>
+        </div>
+
+        <!-- 4 Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Dana Ditahan Platform</span>
+              <span class="w-8 h-8 rounded bg-light-primary-container border border-card-border flex items-center justify-center text-warm-brown shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">Rp 18.450.000</span>
+            <span class="font-body text-body-sm text-medium-brown tabular-nums" data-design-text-token="body-sm">Dari 2 pool dalam pengiriman</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Siap Dicairkan</span>
+              <span class="w-8 h-8 rounded bg-savings-bg flex items-center justify-center text-savings-green shrink-0">
+                <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <span class="font-headline text-title-lg text-savings-green tabular-nums" data-design-text-token="title-lg">Rp 12.600.000</span>
+            <span class="font-body text-body-sm text-medium-brown tabular-nums" data-design-text-token="body-sm">18 pesanan selesai diterima</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Sudah Dicairkan</span>
+              <span class="w-8 h-8 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
+                <i data-lucide="check-circle" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">Rp 46.200.000</span>
+            <span class="font-body text-body-sm text-medium-brown tabular-nums" data-design-text-token="body-sm">Total 4 pencairan berhasil</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Direfund ke Customer</span>
+              <span class="w-8 h-8 rounded bg-light-error-container flex items-center justify-center text-danger-red shrink-0">
+                <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <span class="font-headline text-title-lg text-danger-red tabular-nums" data-design-text-token="title-lg">Rp 1.800.000</span>
+            <span class="font-body text-body-sm text-medium-brown tabular-nums" data-design-text-token="body-sm">2 pesanan gagal kirim</span>
+          </article>
+        </div>
+
+        <!-- Info Card Rules -->
+        <div role="note" class="p-4 rounded-lg bg-pale-cream border border-info-blue flex items-center gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-info-blue shrink-0" aria-hidden="true"></i>
+          <p class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">
+            Dana ditahan sampai hasil pengiriman pool terselesaikan. Pesanan yang direfund tidak dihitung sebagai penjualan.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 2: REKENING PAYOUT -->
+      <section id="tab-rekening" aria-labelledby="rekening-heading" class="flex flex-col gap-4 pt-4 border-t border-card-border">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <h2 id="rekening-heading" class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Rekening Payout</h2>
+            <p class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Kelola tujuan pencairan dana (Bank, E-Wallet, atau QRIS)</p>
+          </div>
+          <button type="button" onclick="openRekeningModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg whitespace-nowrap inline-flex items-center gap-1.5" data-design-text-token="label-lg">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Tambah Rekening</span>
+          </button>
+        </div>
+
+        <!-- Account Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Card 1: Bank (Utama, Terverifikasi) -->
+          <article class="bg-light-surface-container-lowest border-2 border-harvest-amber rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-lg bg-light-primary-container border border-card-border flex items-center justify-center text-warm-brown shrink-0">
+                    <i data-lucide="landmark" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <h3 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Bank BCA</h3>
+                    <span class="font-mono text-mono-md text-medium-brown tabular-nums" data-design-text-token="mono-md">•••• •••• 4821</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Utama</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">a.n. CV Sumber Pangan Jaya</span>
+                <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Terverifikasi</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-card-border">
+              <button type="button" onclick="openRekeningModal()" class="px-3 py-1.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Ubah</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-danger-red text-danger-red font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Hapus</button>
+            </div>
+          </article>
+
+          <!-- Card 2: E-Wallet (Menunggu) -->
+          <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-lg bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
+                    <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <h3 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">OVO Bisnis</h3>
+                    <span class="font-mono text-mono-md text-medium-brown tabular-nums" data-design-text-token="mono-md">0812 •••• 9034</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">a.n. Budi Santoso</span>
+                <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Menunggu</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-card-border">
+              <button type="button" onclick="openRekeningModal()" class="px-3 py-1.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Ubah</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Jadikan Utama</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-danger-red text-danger-red font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Hapus</button>
+            </div>
+          </article>
+
+          <!-- Card 3: QRIS (Ditolak / Merchant ID + QR Thumbnail) -->
+          <article class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
+                    <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <h3 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">QRIS Merchant</h3>
+                    <span class="font-mono text-mono-md text-medium-brown tabular-nums" data-design-text-token="mono-md">ID10200394851</span>
+                  </div>
+                </div>
+                <div class="w-11 h-11 rounded border border-card-border bg-pale-cream flex items-center justify-center shrink-0" title="Thumbnail QRIS">
+                  <i data-lucide="qr-code" class="w-5 h-5 text-warm-brown" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-light-error-container text-danger-red font-body text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Ditolak</span>
+                </span>
+                <p class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">QRIS disimpan sebagai identitas merchant untuk simulasi.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-card-border">
+              <button type="button" onclick="openRekeningModal()" class="px-3 py-1.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Ubah</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Jadikan Utama</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-danger-red text-danger-red font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Hapus</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Info Note for Account Editing -->
+        <div role="note" class="p-3.5 rounded-lg bg-pale-cream border border-card-border flex items-center gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-warm-brown shrink-0" aria-hidden="true"></i>
+          <p class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">
+            Mengubah rekening tidak memengaruhi payout yang sudah dibuat.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 3: RIWAYAT PAYOUT + DETAIL DRAWER PREVIEW -->
+      <section id="tab-riwayat" aria-labelledby="riwayat-heading" class="flex flex-col gap-4 pt-4 border-t border-card-border">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="riwayat-heading" class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">Riwayat Payout</h2>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select aria-label="Filter status payout" class="rounded border border-card-border bg-light-surface-container-lowest pl-3 pr-8 py-2 font-body text-body-sm text-warm-brown">
+              <option>Semua Status</option>
+              <option>Menunggu</option>
+              <option>Diproses</option>
+              <option>Dibayar</option>
+              <option>Gagal</option>
+            </select>
+            <input type="text" aria-label="Rentang tanggal" value="01 Des - 08 Des 2026" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-warm-brown w-48">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Payout Table (8 cols) -->
+          <div class="lg:col-span-8 bg-light-surface-container-lowest border border-card-border rounded-lg shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-card-border bg-pale-cream">
+                  <th class="px-3 py-3 font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Kode &amp; Pool</th>
+                  <th class="px-3 py-3 font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Tujuan</th>
+                  <th class="px-3 py-3 font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Jumlah</th>
+                  <th class="px-3 py-3 font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-card-border">
+                <tr class="bg-light-primary-container/40">
+                  <td class="px-4 py-3.5 align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">PAY-20261206-01</span>
+                      <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">Tepung Terigu 25 kg</span>
+                      <span class="font-body text-body-sm text-medium-brown tabular-nums whitespace-nowrap" data-design-text-token="body-sm">6 Des • Ref SIM-88210</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-body text-body-sm text-warm-brown whitespace-nowrap" data-design-text-token="body-sm">Bank BCA •••• 4821</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-headline text-title-md text-warm-brown tabular-nums whitespace-nowrap" data-design-text-token="title-md">Rp 8.400.000</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                      <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Dibayar</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-3.5 align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">PAY-20261207-02</span>
+                      <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">Tepung Terigu 25 kg</span>
+                      <span class="font-body text-body-sm text-medium-brown tabular-nums whitespace-nowrap" data-design-text-token="body-sm">7 Des • Diproses</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-body text-body-sm text-warm-brown whitespace-nowrap" data-design-text-token="body-sm">Bank BCA •••• 4821</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-headline text-title-md text-warm-brown tabular-nums whitespace-nowrap" data-design-text-token="title-md">Rp 4.200.000</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Diproses</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-3.5 align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">PAY-20261208-03</span>
+                      <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">Minyak Goreng 18L</span>
+                      <span class="font-body text-body-sm text-medium-brown tabular-nums whitespace-nowrap" data-design-text-token="body-sm">8 Des • Menunggu</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-body text-body-sm text-warm-brown whitespace-nowrap" data-design-text-token="body-sm">OVO •••• 9034</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-headline text-title-md text-warm-brown tabular-nums whitespace-nowrap" data-design-text-token="title-md">Rp 6.150.000</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pale-cream border border-card-border text-medium-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                      <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Menunggu</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-3.5 align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">PAY-20261204-09</span>
+                      <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">Gula Pasir 50 kg</span>
+                      <span class="font-body text-body-sm text-medium-brown tabular-nums whitespace-nowrap" data-design-text-token="body-sm">4 Des • Gagal</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-body text-body-sm text-warm-brown whitespace-nowrap" data-design-text-token="body-sm">QRIS ID10200394851</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="font-headline text-title-md text-warm-brown tabular-nums whitespace-nowrap" data-design-text-token="title-md">Rp 3.500.000</span>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-danger-red font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                      <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Gagal</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Detail Drawer Preview (4 cols) -->
+          <aside aria-label="Detail Payout" class="lg:col-span-4 bg-light-surface-container-lowest border border-card-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">PAY-20261206-01</span>
+                <h3 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Detail Payout</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">Payout 1 dari 2</span>
+            </div>
+
+            <!-- Breakdown -->
+            <div class="flex flex-col gap-2 text-body-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Total nilai pesanan terkirim</span>
+                <span class="font-body text-label-lg text-warm-brown tabular-nums whitespace-nowrap shrink-0" data-design-text-token="label-lg">Rp 9.600.000</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-danger-red" data-design-text-token="body-sm">Dikurangi pesanan refund</span>
+                <span class="font-body text-label-lg text-danger-red tabular-nums whitespace-nowrap shrink-0" data-design-text-token="label-lg">- Rp 1.200.000</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Biaya platform</span>
+                <span class="font-body text-body-sm text-medium-brown whitespace-nowrap shrink-0" data-design-text-token="body-sm">Belum diterapkan</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-card-border">
+                <span class="font-headline text-title-md text-warm-brown whitespace-nowrap" data-design-text-token="title-md">Jumlah Payout</span>
+                <span class="font-headline text-title-md text-savings-green tabular-nums whitespace-nowrap shrink-0" data-design-text-token="title-md">Rp 8.400.000</span>
+              </div>
+            </div>
+
+            <!-- Included Orders -->
+            <div class="flex flex-col gap-2 pt-2 border-t border-card-border">
+              <span class="font-body text-label-sm text-warm-brown" data-design-text-token="label-sm">Pesanan Termasuk (3)</span>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between px-3 py-2 rounded bg-pale-cream border border-card-border">
+                  <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">ORD-20261203-01</span>
+                  <span class="font-body text-body-sm text-warm-brown tabular-nums" data-design-text-token="body-sm">Rp 3.600.000</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded bg-pale-cream border border-card-border">
+                  <span class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">ORD-20261203-04</span>
+                  <span class="font-body text-body-sm text-warm-brown tabular-nums" data-design-text-token="body-sm">Rp 4.800.000</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded bg-light-error-container border border-card-border">
+                  <span class="font-mono text-mono-md text-danger-red tabular-nums" data-design-text-token="mono-md">ORD-20261204-02 (Refund)</span>
+                  <span class="font-body text-body-sm text-danger-red tabular-nums" data-design-text-token="body-sm">Rp 1.200.000</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MODAL PREVIEW + EMPTY STATE PREVIEW -->
+      <section aria-label="Pratinjau Modal Rekening dan Empty State" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-card-border">
+
+        <!-- Add/Edit Rekening Modal Card -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3">
+            <h2 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Tambah / Ubah Rekening Payout</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-pale-cream border border-card-border text-medium-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Modal Form</span>
+          </div>
+
+          <!-- Segmented Selector -->
+          <div class="grid grid-cols-3 gap-2 p-1 rounded-lg bg-pale-cream border border-card-border">
+            <button type="button" onclick="switchAccountType(&#39;bank&#39;)" id="seg-bank" class="py-2 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg" data-design-text-token="label-lg">Bank</button>
+            <button type="button" onclick="switchAccountType(&#39;ewallet&#39;)" id="seg-ewallet" class="py-2 rounded text-warm-brown font-body text-label-lg" data-design-text-token="label-lg">E-Wallet</button>
+            <button type="button" onclick="switchAccountType(&#39;qris&#39;)" id="seg-qris" class="py-2 rounded text-warm-brown font-body text-label-lg" data-design-text-token="label-lg">QRIS</button>
+          </div>
+
+          <!-- Bank / E-Wallet Fields -->
+          <div id="fields-bank-ewallet" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="rek-provider" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nama Bank / Provider</label>
+              <input id="rek-provider" type="text" value="Bank BCA" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="rek-nomor" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nomor Rekening / Akun</label>
+              <input id="rek-nomor" type="text" value="5420914821" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-mono text-mono-md text-warm-brown">
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-1.5">
+              <label for="rek-pemilik" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nama Pemilik</label>
+              <input id="rek-pemilik" type="text" value="CV Sumber Pangan Jaya" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown">
+            </div>
+          </div>
+
+          <!-- QRIS Fields (shown when QRIS selected) -->
+          <div id="fields-qris" class="hidden flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="rek-merchant-id" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Merchant ID</label>
+              <input id="rek-merchant-id" type="text" value="ID10200394851" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-mono text-mono-md text-warm-brown">
+            </div>
+            <div class="border border-dashed border-harvest-amber rounded-lg p-3.5 bg-pale-cream flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">Unggah gambar QRIS merchant</span>
+              <button type="button" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Pilih Gambar QR</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-card-border">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-card-border text-harvest-amber">
+              <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Jadikan rekening utama</span>
+            </label>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" class="px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Batal</button>
+              <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Simpan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State Preview -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col items-center text-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVCFiGGHBUSYFXVBH5xZ1jbx_3WuLwtNWpz5mp3AOiw-MPXmISwSKidAti-GP5pjg3DbOTZVsQInsLTHTPfJNnv-TBgk6r5ThTG0rJ-CocQ5krYX1CF8dsg1WNZfZ8DMpUzmZmuNWxijBkeU3WUB5QprNGrLbPQkDPWq-R6Buaqjz23g7TEOy_QopfD8YGjUuDqoD8-6ENtmFoMt_1TRlygcjxxv9HxP62UwLUwVQ-KjyU-Ya1oOn5SRn9dZRKDL0" alt="Belum ada payout" class="w-20 h-20 rounded-lg object-cover border border-card-border">
+          <h2 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Belum ada payout</h2>
+          <p class="font-body text-body-sm text-medium-brown text-balance" data-design-text-token="body-sm">
+            Payout akan dibuat otomatis setelah pengiriman pool selesai dan tidak ada sengketa aktif.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Modal Overlay -->
+  <div id="rekening-modal" role="dialog" aria-modal="true" aria-labelledby="rekening-modal-title" class="hidden fixed inset-0 z-50 bg-warm-brown/60 items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-6 w-full max-w-lg shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3 border-b border-card-border pb-3">
+        <h2 id="rekening-modal-title" class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Tambah Rekening Payout</h2>
+        <button type="button" onclick="closeRekeningModal()" aria-label="Tutup modal" class="w-8 h-8 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label for="modal-rek-provider" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nama Bank / Provider</label>
+          <input id="modal-rek-provider" type="text" placeholder="Contoh: Bank Mandiri" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="modal-rek-nomor" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nomor Rekening / Akun</label>
+          <input id="modal-rek-nomor" type="text" placeholder="Contoh: 13200099182" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-mono text-mono-md text-warm-brown">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="modal-rek-pemilik" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Nama Pemilik</label>
+          <input id="modal-rek-pemilik" type="text" placeholder="CV Sumber Pangan Jaya" class="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown">
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-card-border">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" class="rounded border-card-border text-harvest-amber">
+          <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Jadikan rekening utama</span>
+        </label>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeRekeningModal()" class="px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Batal</button>
+          <button type="button" onclick="closeRekeningModal()" class="px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openRekeningModal() {
+      var modal = document.getElementById('rekening-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+    function closeRekeningModal() {
+      var modal = document.getElementById('rekening-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+    function switchAccountType(type) {
+      var be = document.getElementById('fields-bank-ewallet');
+      var qris = document.getElementById('fields-qris');
+      var segs = ['bank', 'ewallet', 'qris'];
+      segs.forEach(function (s) {
+        var btn = document.getElementById('seg-' + s);
+        if (!btn) return;
+        if (s === type) {
+          btn.className = 'py-2 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg';
+        } else {
+          btn.className = 'py-2 rounded text-warm-brown font-body text-label-lg';
+        }
+      });
+      if (type === 'qris') {
+        be.classList.add('hidden');
+        qris.classList.remove('hidden');
+        qris.classList.add('flex');
+      } else {
+        be.classList.remove('hidden');
+        qris.classList.add('hidden');
+        qris.classList.remove('flex');
+      }
+    }
+  </script>
+
+  <script>if (window.lucide) lucide.createIcons();</script>
+
+
+</body></html>

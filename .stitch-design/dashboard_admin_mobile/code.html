@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -169,24 +169,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="px-gutter-md py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <button type="button" onclick="toggleAdminDrawer()" aria-label="Buka menu admin" class="w-9 h-9 rounded bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
         <h1 class="font-headline text-title-md text-warm-brown truncate" data-design-text-token="title-md">Dashboard</h1>
         <span class="px-2 py-0.5 rounded-full bg-amber-accent text-on-harvest-amber font-body text-label-sm shrink-0" data-design-text-token="label-sm">Admin</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" aria-label="Notifikasi (8 belum dibaca)" class="relative w-9 h-9 rounded-full bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
           <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">8</span>
         </button>
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9Xi0Myh6XaBr7R8Q0_HvfuQYOwWnXQT37Ld4xRbnqyJuwyJxJR0YTQLBl-Bac_cUpS_6p6iSxZtxCiG22QqCN8ED8tVo8A-0mN40dAradGs3kLbBgwZ_8LivbPHJzo_C0GRyaqviv82JBiTEmDTGcdqbkg6cM8tWz4-XBbHC4mgf4DBWGdTqLhRfR6_gICoA6-g6H_UOWfXNeRCZlmr8s9g8hAFVb4H-6qVFfbrT-HnfcOFc" alt="Admin" class="w-8 h-8 rounded-full object-cover border border-card-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeUvteyl0IEjvFya9pBr6rSQwzuNCeBviUk8LuUe_uwiy7qPiXuQnUzVOXV0XDef0ybM0m5tcb6A0XTul3-rf-X-1pYY9n430Ic-VDgBG-SdYVJrAuc4rGqVcz6R0IcwMftlywfXBANNSs9dOny8e74cULyynabP2YOdPzefGIIOvwpiNCzF6gdHHrNN7psjL1A7C0Jtf9R253OqA-p-WgPbkkHvo6YUqOvFxNFOK2mq6GJA" alt="Admin" class="w-8 h-8 rounded-full object-cover border border-card-border">
       </div>
     </div>
 
     <!-- Mobile Global Search -->
     <div class="px-gutter-md pb-3">
       <div class="relative">
-        <span class="material-symbols-outlined text-title-md text-medium-brown absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <i data-lucide="search" class="w-4 h-4 text-medium-brown absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
         <input type="search" aria-label="Pencarian global" placeholder="Cari pool, transaksi, pengguna..." class="w-full rounded-full border border-card-border bg-light-surface-container-lowest pl-9 pr-4 py-2 font-body text-body-sm text-warm-brown">
       </div>
     </div>
@@ -207,7 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Total Pengguna</span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">1.284</span>
         <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_upward</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>+12,4%</span>
         </span>
       </article>
@@ -216,7 +216,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Supplier Aktif</span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">86</span>
         <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_upward</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>+5,2%</span>
         </span>
       </article>
@@ -225,7 +225,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Pool Aktif</span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">34</span>
         <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_upward</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>+8,1%</span>
         </span>
       </article>
@@ -234,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Nilai Transaksi</span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">Rp 248,5 jt</span>
         <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_upward</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>+18,3%</span>
         </span>
       </article>
@@ -243,7 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Refund Diproses</span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">14</span>
         <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-error-container text-danger-red font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_downward</span>
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>-4,0%</span>
         </span>
       </article>
@@ -252,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm text-medium-brown" data-design-text-token="label-sm">Payout Menunggu</span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums" data-design-text-token="title-lg">9</span>
         <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-primary-container border border-card-border text-warm-brown font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_upward</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>+2,5%</span>
         </span>
       </article>
@@ -340,7 +340,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center justify-between border-b border-amber-hover/40 pb-3">
           <span class="font-headline text-title-md text-on-warm-brown">BahanBakuKolektif • Admin</span>
           <button type="button" onclick="toggleAdminDrawer()" aria-label="Tutup menu" class="text-on-warm-brown">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
           </button>
         </div>
         <nav class="flex flex-col gap-1">
@@ -366,6 +366,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </script>
 
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>
