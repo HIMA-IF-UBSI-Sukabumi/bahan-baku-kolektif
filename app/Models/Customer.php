@@ -24,6 +24,11 @@ class Customer extends Model
         return $this->hasMany(CustomerAddress::class);
     }
 
+    public function poolParticipants(): HasMany
+    {
+        return $this->hasMany(PoolParticipant::class);
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(ProductReview::class);

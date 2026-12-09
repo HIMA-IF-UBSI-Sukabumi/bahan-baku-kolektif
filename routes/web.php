@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OperationalMonitoringController;
 use App\Http\Controllers\Admin\SupplierVerificationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -59,6 +60,8 @@ Route::prefix('admin')
             ->name('supplier-verification.approve');
         Route::post('/supplier-verification/{supplier}/reject', [SupplierVerificationController::class, 'reject'])
             ->name('supplier-verification.reject');
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users.index');
     });
 
 Route::post('/logout', LogoutController::class)
