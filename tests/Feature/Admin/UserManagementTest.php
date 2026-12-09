@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Admin;
 
+use App\Models\Customer;
+use App\Models\CustomerAddress;
+use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -150,5 +153,82 @@ class UserManagementTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->has('users.data', 0));
+    }
+
+    public function test_customer_detail_includes_profile_address_and_pool_counts(): void
+    {
+        $admin = $this->admin();
+        $customerUser = User::factory()->create(['name' => 'Sari Dewi', 'role' => 'CUSTOMER']);
+        $customer = Customer::query()->create([
+            'user_id' => $customerUser->id,
+            'full_name' => 'Sari Dewi',
+            'phone' => '081234567890',
+        ]);
+        CustomerAddress::query()->create([
+            'customer_id' => $customer->id,
+            'label' => 'Rumah',
+            'contact_name' => 'Sari Dewi',
+            'phone' => '081234567890',
+            'province' => 'DKI Jakarta',
+            'city' => 'Jakarta Selatan',
+            'district' => 'Kemang',
+            'full_address' => 'Jl. Kemang Raya No. 18',
+            'is_default' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/users?role=customer')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('users.data.0.detail.full_name', 'Sari Dewi')
+                ->where('users.data.0.detail.phone', '081234567890')
+                ->where('users.data.0.detail.address_count', 1)
+                ->where('users.data.0.detail.joined_pool_count', 0));
+    }
+
+    public function test_supplier_detail_includes_business_and_verification(): void
+    {
+        $admin = $this->admin();
+        $supplierUser = User::factory()->create(['name' => 'Budi Santoso', 'role' => 'SUPPLIER']);
+        Supplier::query()->create([
+            'user_id' => $supplierUser->id,
+            'business_name' => 'CV Sumber Pangan',
+            'contact_name' => 'Budi Santoso',
+            'business_email' => 'budi@sbp.id',
+            'phone' => '081298765432',
+            'address' => 'Jl. Industri No. 4, Bandung',
+            'verification_status' => 'VERIFIED',
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/users?role=supplier')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('users.data.0.detail.business_name', 'CV Sumber Pangan')
+                ->where('users.data.0.detail.contact_name', 'Budi Santoso')
+                ->where('users.data.0.detail.verification_status', 'VERIFIED')
+                ->where('users.data.0.detail.product_count', 0));
+    }
+
+    public function test_admin_detail_carries_no_extra_profile(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->get('/admin/users?role=admin')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('users.data.0.detail', []));
+    }
+
+    public function test_supplier_role_without_supplier_row_degrades_to_nulls(): void
+    {
+        $admin = $this->admin();
+        User::factory()->create(['name' => 'Tanpa Profil', 'role' => 'SUPPLIER']);
+
+        $this->actingAs($admin)
+            ->get('/admin/users?role=supplier')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('users.data.0.detail.business_name', null)
+                ->where('users.data.0.detail.verification_status', null)
+                ->where('users.data.0.detail.product_count', 0));
     }
 }
