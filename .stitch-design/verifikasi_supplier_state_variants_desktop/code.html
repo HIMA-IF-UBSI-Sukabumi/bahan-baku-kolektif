@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Supplier (State Variants) — Desktop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-brown': '#78350F',
+        'on-warm-brown': '#FFFBEB',
+        'medium-brown': '#92400E',
+        'pale-cream': '#FFFBEB',
+        'warm-cream': '#FEF3C7',
+        'harvest-amber': '#D97706',
+        'amber-hover': '#B45309',
+        'amber-accent': '#FBBF24',
+        'on-harvest-amber': '#2A2A2A',
+        'amber-gold': '#F59E0B',
+        'on-amber-gold': '#71320E',
+        'card-border': '#FDE68A',
+        'pool-red': '#B91C1C',
+        'savings-green': '#15803D',
+        'savings-bg': '#DCFCE7',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#991B1B',
+        'info-blue': '#1E40AF',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#78350F',
+        'light-secondary': '#78350F',
+        'light-on-secondary': '#FFFBEB',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEE2E2',
+        'light-on-tertiary-container': '#991B1B',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FEF3C7',
+        'light-on-background': '#78350F',
+        'light-surface': '#FFFBEB',
+        'light-surface-dim': '#FDE68A',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBEB',
+        'light-surface-container': '#FEF3C7',
+        'light-surface-container-high': '#FDE68A',
+        'light-surface-container-highest': '#FBBF24',
+        'light-on-surface': '#78350F',
+        'light-surface-variant': '#FFFBEB',
+        'light-on-surface-variant': '#92400E',
+        'light-outline': '#D97706',
+        'light-outline-variant': '#FDE68A',
+        'light-inverse-surface': '#78350F',
+        'light-inverse-on-surface': '#FFFBEB',
+        'light-inverse-primary': '#FBBF24',
+        'light-shadow': '#78350F',
+        'light-scrim': '#78350F',
+        'dark-primary': '#FFB77D',
+        'dark-on-primary': '#4D2600',
+        'dark-primary-container': '#D97707',
+        'dark-on-primary-container': '#432000',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#76330D',
+        'dark-on-secondary-container': '#FC9E6F',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-tertiary-container': '#FF5449',
+        'dark-on-tertiary-container': '#5B0004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A120B',
+        'dark-on-background': '#F2DFD3',
+        'dark-surface': '#1A120B',
+        'dark-surface-dim': '#1A120B',
+        'dark-surface-bright': '#42372F',
+        'dark-surface-container-lowest': '#150C06',
+        'dark-surface-container-low': '#231A13',
+        'dark-surface-container': '#271E16',
+        'dark-surface-container-high': '#322820',
+        'dark-surface-container-highest': '#3E332B',
+        'dark-on-surface': '#F2DFD3',
+        'dark-surface-variant': '#554336',
+        'dark-on-surface-variant': '#DBC2B0',
+        'dark-outline': '#A38C7C',
+        'dark-outline-variant': '#554336',
+        'dark-inverse-surface': '#F2DFD3',
+        'dark-inverse-on-surface': '#392E26',
+        'dark-inverse-primary': '#904D00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Sidebar (Admin Dark Brown #78350F) -->
+  <aside class="hidden lg:flex w-72 shrink-0 bg-warm-brown text-on-warm-brown min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-5 py-5 border-b border-amber-hover/40 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-warm-brown truncate" data-design-text-token="title-md">BahanBakuKolektif</span>
+            <span class="font-body text-label-sm text-amber-accent" data-design-text-token="label-sm">Platform Ops</span>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-amber-accent text-on-harvest-amber font-body text-label-sm shrink-0" data-design-text-token="label-sm">Admin</span>
+      </div>
+
+      <nav aria-label="Navigasi Admin" class="py-4 flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#verifikasi-supplier" aria-current="page" class="flex items-center justify-between gap-2 px-5 py-3 bg-amber-hover/40 border-l-4 border-amber-accent text-on-warm-brown font-body text-label-lg whitespace-nowrap">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-title-md text-amber-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg">Verifikasi Supplier</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-savings-green text-light-on-primary font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">0</span>
+        </a>
+        <a href="#pool" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+          <span data-design-text-token="label-lg">Pool</span>
+        </a>
+        <a href="#transaksi" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-lg">Transaksi</span>
+        </a>
+        <a href="#pengiriman" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-lg">Pengiriman</span>
+        </a>
+        <a href="#refund" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+          <span data-design-text-token="label-lg">Refund</span>
+        </a>
+        <a href="#payout" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="label-lg">Payout</span>
+        </a>
+        <a href="#kategori" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+          <span data-design-text-token="label-lg">Kategori</span>
+        </a>
+        <a href="#pengguna" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-amber-hover/40">
+      <a href="#keluar" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
+      <div class="px-6 py-3.5 flex items-center justify-between gap-4">
+        <h1 class="font-headline text-headline-md text-warm-brown" data-design-text-token="headline-md">Verifikasi Supplier (State Variants)</h1>
+        <div class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border border-card-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9Xi0Myh6XaBr7R8Q0_HvfuQYOwWnXQT37Ld4xRbnqyJuwyJxJR0YTQLBl-Bac_cUpS_6p6iSxZtxCiG22QqCN8ED8tVo8A-0mN40dAradGs3kLbBgwZ_8LivbPHJzo_C0GRyaqviv82JBiTEmDTGcdqbkg6cM8tWz4-XBbHC4mgf4DBWGdTqLhRfR6_gICoA6-g6H_UOWfXNeRCZlmr8s9g8hAFVb4H-6qVFfbrT-HnfcOFc" alt="Admin" class="w-7 h-7 rounded-full object-cover border border-card-border shrink-0">
+          <span class="font-body text-label-lg text-warm-brown whitespace-nowrap" data-design-text-token="label-lg">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- State 1: Empty Queue -->
+      <section aria-labelledby="empty-queue-heading" class="lg:col-span-6 bg-light-surface-container-lowest border border-card-border rounded-lg p-8 shadow-sm flex flex-col items-center text-center gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdrKqd-wVijR68YSu-ZeJGBXOk5qWy6whYNulgU0FXlquwQd80YYExK0eSU6F5f1N-CniomoWSh8JrAquMBiw5PoAh1C2cx1aUwUC7W7yLyrYDAwef-aRT312v8mcPUFfZfu7_rwmPNZOG2QI-9aBQjQBXmfOf69PD1jhJJas6FSArqaOgZLrjXxZe-p-HLYLhTuTtvDIbxievh0nR-7OqZ15DmOIKpZQSfrEuUXM3zkH682stH7dy522uLbMZ3uQ" alt="Tidak ada supplier yang menunggu verifikasi" class="w-24 h-24 rounded-lg object-cover border border-card-border">
+        <div class="flex flex-col gap-1">
+          <h2 id="empty-queue-heading" class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Tidak ada supplier yang menunggu verifikasi</h2>
+          <p class="font-body text-body-sm text-medium-brown text-balance" data-design-text-token="body-sm">
+            Semua pengajuan pendaftaran supplier telah ditinjau. Pengajuan baru akan muncul di antrean ini.
+          </p>
+        </div>
+      </section>
+
+      <!-- State 2: Rejected Supplier Detail + Tinjau Ulang -->
+      <section aria-labelledby="rejected-detail-heading" class="lg:col-span-6 bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3">
+          <div class="flex flex-col">
+            <h2 id="rejected-detail-heading" class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">PT Pangan Mandiri</h2>
+            <span class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Rizky Pratama • halo@panganmandiri.id</span>
+          </div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-danger-red font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">cancel</span>
+            <span>Ditolak</span>
+          </span>
+        </div>
+
+        <div class="p-4 rounded-lg bg-light-error-container border border-danger-red/30 flex flex-col gap-1">
+          <span class="font-body text-label-sm text-danger-red" data-design-text-token="label-sm">Alasan Penolakan</span>
+          <p class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">
+            Nomor rekening payout atas nama pribadi tidak sesuai dengan badan usaha PT Pangan Mandiri.
+          </p>
+          <span class="font-body text-label-sm text-medium-brown mt-1" data-design-text-token="label-sm">Ditolak oleh Admin Dian • 5 Des 2026, 16:40</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-card-border">
+          <span class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Supplier telah memperbarui data rekening</span>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Tinjau Ulang</button>
+        </div>
+      </section>
+
+      <!-- State 3: Confirmation Modal Preview -->
+      <section aria-label="Pratinjau Modal Konfirmasi" class="lg:col-span-6 bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-savings-bg text-savings-green flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col">
+            <h2 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Setujui supplier ini?</h2>
+            <p class="font-body text-body-sm text-medium-brown" data-design-text-token="body-sm">Supplier dapat membuka pool setelah disetujui.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-card-border">
+          <button type="button" class="px-4 py-2.5 rounded bg-pale-cream border border-card-border text-warm-brown font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Batal</button>
+          <button type="button" class="px-5 py-2.5 rounded bg-savings-green text-light-on-primary font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Ya, Setujui</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>
