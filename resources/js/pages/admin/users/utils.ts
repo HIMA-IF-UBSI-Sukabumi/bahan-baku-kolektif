@@ -1,4 +1,4 @@
-import type { UserRole, UserRoleFilter } from './types';
+import type { KnownUserRole, UserRole, UserRoleFilter } from './types';
 
 export const roleFilterLabels: Record<UserRoleFilter, string> = {
     all: 'Semua',
@@ -7,7 +7,7 @@ export const roleFilterLabels: Record<UserRoleFilter, string> = {
     admin: 'Admin',
 };
 
-export const roleLabels: Record<UserRole, string> = {
+export const roleLabels: Record<KnownUserRole, string> = {
     CUSTOMER: 'Customer',
     SUPPLIER: 'Supplier',
     ADMIN: 'Admin',
@@ -15,7 +15,7 @@ export const roleLabels: Record<UserRole, string> = {
 
 export type RoleBadgeTone = 'neutral' | 'warning' | 'admin';
 
-export const roleBadgeTone: Record<UserRole, RoleBadgeTone> = {
+export const roleBadgeTone: Record<KnownUserRole, RoleBadgeTone> = {
     CUSTOMER: 'neutral',
     SUPPLIER: 'warning',
     ADMIN: 'admin',

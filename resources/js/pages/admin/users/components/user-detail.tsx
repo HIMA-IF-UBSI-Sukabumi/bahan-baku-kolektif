@@ -78,7 +78,7 @@ export function UserDetail({ user }: UserDetailProps) {
                         {user.name}
                     </h2>
                     <span className="font-body text-body-sm text-medium-brown">
-                        @{user.username} • {roleLabels[user.role]}
+                        @{user.username} • {roleLabels[user.role as keyof typeof roleLabels] ?? user.role}
                     </span>
                 </div>
             </div>

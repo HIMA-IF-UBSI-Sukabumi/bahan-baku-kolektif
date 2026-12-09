@@ -14,14 +14,22 @@ const toneClasses = {
 } as const;
 
 export function RoleBadge({ role }: RoleBadgeProps) {
+    const knownRole = role in roleBadgeTone;
+    const tone = knownRole
+        ? roleBadgeTone[role as keyof typeof roleBadgeTone]
+        : 'neutral';
+    const label = knownRole
+        ? roleLabels[role as keyof typeof roleLabels]
+        : role;
+
     return (
         <span
             className={cn(
                 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-body text-label-sm whitespace-nowrap',
-                toneClasses[roleBadgeTone[role]],
+                toneClasses[tone],
             )}
         >
-            {roleLabels[role]}
+            {label}
         </span>
     );
 }

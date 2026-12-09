@@ -3,7 +3,8 @@ import type { ComponentType, ReactNode } from 'react';
 
 export type UserRoleFilter = 'all' | 'customer' | 'supplier' | 'admin';
 
-export type UserRole = 'CUSTOMER' | 'SUPPLIER' | 'ADMIN';
+export type KnownUserRole = 'CUSTOMER' | 'SUPPLIER' | 'ADMIN';
+export type UserRole = KnownUserRole | (string & {});
 
 export type RoleCounts = Record<UserRoleFilter, number>;
 
