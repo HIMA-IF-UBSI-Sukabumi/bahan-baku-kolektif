@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Http\Controllers;
 
 use App\Enums\PoolStatus;
@@ -12,11 +10,11 @@ use App\Models\Supplier;
 use Inertia\Inertia;
 use Inertia\Response;
 
-final class LandingPageController extends Controller
+class LandingPageController extends Controller
 {
     public function __invoke(): Response
     {
-        return Inertia::render('landing/Index', [
+        return Inertia::render('landing/index', [
             'appName' => config('app.name'),
             'summary' => [
                 'activePoolsCount' => Pool::query()
