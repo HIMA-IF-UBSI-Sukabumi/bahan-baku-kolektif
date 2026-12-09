@@ -33,13 +33,15 @@ it('renders the login page', function (): void {
         ->assertInertia(fn (Assert $page) => $page->component('login/index'));
 });
 
-it('renders the dashboard for authenticated users', function (): void {
-    $user = User::factory()->create();
+it('renders the dashboard for admin users', function (): void {
+    $user = User::factory()->create([
+        'role' => UserRole::Admin,
+    ]);
 
     $this->actingAs($user)
         ->get(route('dashboard'))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('dashboard'));
+        ->assertInertia(fn (Assert $page) => $page->component('dashboard/index'));
 });
 
 it('redirects guests away from the dashboard', function (): void {

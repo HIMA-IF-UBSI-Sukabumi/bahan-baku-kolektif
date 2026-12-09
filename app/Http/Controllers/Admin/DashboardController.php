@@ -19,7 +19,7 @@ class DashboardController extends Controller
             abort(401);
         }
 
-        return Inertia::render('dashboard', $service->build(
+        return Inertia::render('dashboard/index', $service->build(
             (string) $request->validated('range'),
             $admin,
         ));

@@ -191,7 +191,7 @@ test('admin can view the admin dashboard', function () {
         ->get(route('dashboard'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('dashboard')
+            ->component('dashboard/index')
             ->where('range', '30d')
             ->has('statCards', 6));
 });
