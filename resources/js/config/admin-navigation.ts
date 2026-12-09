@@ -7,6 +7,7 @@ import {
     Users,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
+import { index as categoriesIndex } from '@/routes/admin/categories';
 import { index as operationalMonitoringIndex } from '@/routes/admin/operational-monitoring';
 import { index as supplierVerificationIndex } from '@/routes/admin/supplier-verification';
 
@@ -41,7 +42,7 @@ export const adminNavigation: AdminNavItem[] = [
     },
     {
         label: 'Kategori',
-        href: '#kategori',
+        href: categoriesIndex.url(),
         icon: Tags,
     },
     {
