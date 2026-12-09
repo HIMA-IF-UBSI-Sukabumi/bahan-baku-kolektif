@@ -1,6 +1,6 @@
-import { BasketIcon } from '@/components/icons';
+import { ShoppingBasket } from 'lucide-react';
 
-const backgroundImage = '/images/auth-sidebar-backgroud.jpg';
+const backgroundImage = '/images/auth-sidebar-background.jpg';
 
 export function BrandPanel({ isSupplier }: { isSupplier: boolean }) {
     return (
@@ -17,7 +17,7 @@ export function BrandPanel({ isSupplier }: { isSupplier: boolean }) {
 
             <div className="relative z-10 flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-card-border bg-pale-cream text-harvest-amber">
-                    <BasketIcon className="text-title-lg" />
+                    <ShoppingBasket className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="font-headline text-title-lg text-light-on-primary">
                     BahanBakuKolektif

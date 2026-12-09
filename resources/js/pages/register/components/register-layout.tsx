@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
-import { BrandPanel } from "./brand-panel";
-import { MobileBrand } from "./mobile-brand";
+import type { ReactNode } from 'react';
+import { BrandPanel } from './brand-panel';
+import { MobileBrand } from './mobile-brand';
 
 interface RegisterLayoutProps {
     isSupplier: boolean;

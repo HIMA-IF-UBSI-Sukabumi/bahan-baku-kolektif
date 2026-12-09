@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -169,43 +169,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="px-gutter-md py-3 flex items-center justify-between gap-3">
       <a href="#jelajah-pool" class="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber rounded-sm">
         <span class="w-8 h-8 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+          <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
         </span>
         <span class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">BahanBakuKolektif</span>
       </a>
 
       <div class="flex items-center gap-2">
         <button type="button" aria-label="Notifikasi (3 belum dibaca)" class="relative w-9 h-9 rounded-full bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
           <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm flex items-center justify-center tabular-nums">3</span>
         </button>
 
         <div class="relative">
           <button id="mobile-avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Menu Akun Sari Roti" class="flex items-center gap-1 p-1 rounded-full bg-light-surface-container-lowest border border-card-border focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-7 h-7 rounded-full object-cover">
-            <span class="material-symbols-outlined text-body-md text-warm-brown" aria-hidden="true">expand_more</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDZznyqxdW6LnUOH3nLiDNwpZN1cAVC_xIZgPSMptmQGza_gzTfPApXITui5tt84rVtiblcKRlEnwTuf83XkPLOC1SOkNxHny5-IQS5pzFfmq7iNSzobufAEWNX4N-gg82atyhT4D0tb5NocNVJV8W_LlamcRdbhIAaYeA7OK-7xegRb900n2mdQdYjIQOyefNLq7tf15odkh1hNUokd_SRRdFDpzhlBMzs0BVRFLh7VDjL5c" alt="Sari Wulandari" class="w-7 h-7 rounded-full object-cover">
+            <i data-lucide="chevron-down" class="w-4 h-4 text-warm-brown" aria-hidden="true"></i>
           </button>
 
           <div id="mobile-avatar-menu" role="menu" aria-label="Menu Akun Customer" class="hidden absolute right-0 mt-2 w-52 bg-light-surface-container-lowest border border-card-border rounded-lg shadow-md py-1.5 flex flex-col z-40">
             <a href="#jelajah-pool" role="menuitem" class="flex items-center gap-2 px-4 py-2 font-body text-label-lg text-warm-brown bg-pale-cream">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
               <span>Jelajah Pool</span>
             </a>
             <a href="#pesanan-saya" role="menuitem" class="flex items-center gap-2 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <i data-lucide="receipt" class="w-4 h-4" aria-hidden="true"></i>
               <span>Pesanan Saya</span>
             </a>
             <a href="#profil" role="menuitem" class="flex items-center gap-2 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
               <span>Profil</span>
             </a>
             <a href="#alamat-saya" role="menuitem" class="flex items-center gap-2 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+              <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
               <span>Alamat Saya</span>
             </a>
             <div class="my-1 border-t border-card-border"></div>
             <button type="button" role="menuitem" class="flex items-center gap-2 px-4 py-2 font-body text-body-sm text-danger-red hover:bg-light-tertiary-container text-left w-full">
-              <span class="material-symbols-outlined text-title-md text-danger-red" aria-hidden="true">logout</span>
+              <i data-lucide="log-out" class="w-4 h-4 text-danger-red" aria-hidden="true"></i>
               <span>Keluar</span>
             </button>
           </div>
@@ -227,13 +227,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- 3. Search Bar + Mobile Filter Trigger + Sort -->
     <section class="flex flex-col gap-2.5">
       <div class="relative">
-        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
         <input type="search" placeholder="Cari bahan baku, misalnya tepung terigu, minyak goreng" aria-label="Cari bahan baku" class="w-full pl-10 pr-4 py-3 rounded bg-light-surface-container-lowest border border-card-border font-body text-body-sm text-warm-brown placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber">
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
         <button id="open-filter-sheet" type="button" aria-expanded="false" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded bg-light-surface-container-lowest border border-card-border font-body text-label-lg text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <i data-lucide="sliders-horizontal" class="w-4 h-4" aria-hidden="true"></i>
           <span>Filter</span>
           <span class="px-1.5 py-0.5 rounded-full bg-harvest-amber text-on-harvest-amber font-body text-label-sm tabular-nums">1</span>
         </button>
@@ -252,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center justify-between border-b border-card-border pb-3">
         <h2 class="font-headline text-title-md text-warm-brown">Filter Pool</h2>
         <button id="close-filter-sheet" type="button" aria-label="Tutup filter" class="p-1 rounded text-warm-brown focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -312,16 +312,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 1: MOQ Tercapai -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvhGwayzfCJ6u3yNPsYRmA0Ur9F0BiukFWV6NdrVaJ0RSF5mz0y4S2-bhOum-ng9b_yc7hcdvQcbgVuEHffCjcwUlV6RAzqFhJk8Fi8EYOMGycCEjV6x0--BlTneEC6_dhXP1IlQS_R7_1VqcSwj8zyWcmaWuCJxtMSHfg_sUVkoOeflZ-6V7DkAvCF3iXdkUzzjnFDx0ZLf3dY9ZdlRQLzlRMtu_0mmUBw7OeMiwcYOBHtMA2oFM2wF9F" alt="Tepung Terigu Cakra 25kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Cakra 25kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 20%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Tepung Terigu Cakra 25kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">CV Sumber Pangan Jaya</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -335,12 +335,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-mono-md text-warm-brown tabular-nums">64 / 100 kg, MOQ 50</span>
             <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
               <span>MOQ Tercapai</span>
             </span>
           </div>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 2 hari</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -350,16 +350,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 2: Urgent Countdown -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM9cj4YUZq-2WNGX-XgYJi2tP1-HsMCmjKtGD6c_mbPn3ZdZYxwVueJCxU-fIkcGjqYjTQITU4lpz5nthfHE737qDvzQ9EZDTQoXJqkZZX4KXynUUv5d4PzT2i4zMTsAs-ZxSVxV8Ko6G67VYo60KyGQ863BFkNXyHdpZR0RkzK0jrz-2aG-Sy9HXVylzNdtZCR_ggtKEpN6goq0631YoqwlOAVjrIh4S6iATRc5chbbqghlDutRfQ6sbKZQ" alt="Minyak Goreng Sawit 18L" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMY2YvezizFCPkMDd5AzYBef3TdsN9pFOWr8KLCN-icxv2JOHE6umqgGq7TULCG-13zXm5RXEEBkj6r065M6ixK3ikDp6LY1c-Uk42_UjDioT-XWViOXp-U_rfMDtepAiF0Pjkw4bK1OLhyLpk2ei3Kvpr0OpUABmh86wFk_eZZgDJQ7KcXYzGrYs6Xd_5yoFD7jeQyswsdQM_eMF8WmR4VI0B40EtlRnunh13a6_jGZseUTRIrugruBXZ" alt="Minyak Goreng Sawit 18L" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 18%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Minyak Goreng Sawit 18L</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">PT Agro Nabati Sejahtera</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -373,13 +373,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-mono-md text-warm-brown tabular-nums">82 / 100 jerigen, MOQ 50</span>
             <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
               <span>MOQ Tercapai</span>
             </span>
           </div>
           <div>
             <span role="timer" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-tertiary-container border border-danger-red/25 text-danger-red font-body text-label-sm tabular-nums">
-              <span class="material-symbols-outlined text-label-sm text-danger-red" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-danger-red" aria-hidden="true"></i>
               <span>Berakhir dalam 42m 18d</span>
             </span>
           </div>
@@ -390,20 +390,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 3: Ongkir Gratis -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4REMa4EQh1vKTMlaVGqo7xjfdNum4IHzTncl6ZtaXTY2VB1K4AgFqDHVooLAAhyQ2Dp9FZPAlN4Uk5W8MbrWiPLSo5cYHIEdVRzxovhXwd3CVKv4P13FpvN-n1GcIZd_ILLGEDwRRVvl1QGlazRisMs6FwXzN1tZFKBcJJQI5UTbv4uUX7Q3zZc62SbT0KWFeILl6fLFqw77-OLTNsg06PsaMFIsmgMp6AT0wPmgoZ0Ntqwylb445JA" alt="Gula Pasir Kristal 50kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA80Hr4Z6KDcBFh3sK5tr2JwbwKZbTdDtP9g4kpT9rmlPvlG6Me1eRa9OEcKhhK2V7tclp4RgyZNhDZ4tBVctwuv9JnGFu3ArPm61P6yMzepAafNj_GgB08iWegmfdQIlUfU_8Ny1YSAxcMK66Ur_id0ZLtDK_G8BtKCG2QHBqG8kHBrqgK9njnFa8ZpQWgzJ5u-puGgkwwyOZFqI99dVRQFlgYFeHmlt7rtdbtGvELXS6Zeb8OIAjorQ" alt="Gula Pasir Kristal 50kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 22%</span>
           </span>
           <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pale-cream border border-card-border text-warm-brown font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm text-savings-green" aria-hidden="true">local_shipping</span>
+            <i data-lucide="truck" class="w-3.5 h-3.5 text-savings-green" aria-hidden="true"></i>
             <span>Ongkir gratis</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Gula Pasir Kristal 50kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">UD Manis Nusantara</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -416,7 +416,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <span class="font-mono text-mono-md text-warm-brown tabular-nums">18 / 50 karung, MOQ 25</span>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 3 hari</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -426,16 +426,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 4 -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQPU3R1lsW_CZcFZ2hwka9IlKd7j9Z1mhiVFsXN6GRGTBetCMP3OHOfewBTipyMttOxopI8jqA8Sac3Dtq7OuYhdkAa5YWZ-_cQuTPPoMdH-8fqjOcEAL7VcpL747W7OffHgYTB2wZWTgHadZEDiI7ty8L6Xc4_3x0hjWXO-Zcg8R5R80FtH79ORp26F36BQZEOhxIoqW2iRHbdfM3a2Ds75npcjjRu7azx1f8hNJIwn9jW2tg30gwopIf" alt="Bawang Merah Brebes 10kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT5JkzAQw1ZmwMiXeCwxddWRZ5qC7QcjTAX_VsPQEgMEszb99gdxXyYAjFmAoCX4xCDapG7mUd4j7PF0hrPRlbMb41zINKVMlUbIoCdGPevX7Gh3n0ftO9LmLeXgINgrUpccwY_goQLWruwp3sdp6BjRcfeBwejl17fgOck2AjSqTT2tPnn0WLt-70pdRwa2Zzlw3H2eejOKL2wx5e153cg55HQkeCMk7tNEHFxDPM7j_phe6yNv-uSBrK" alt="Bawang Merah Brebes 10kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 25%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Bawang Merah Brebes 10kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">Koperasi Tani Brebes</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -448,7 +448,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <span class="font-mono text-mono-md text-warm-brown tabular-nums">44 / 100 kg, MOQ 50</span>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 1 hari</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -458,16 +458,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 5 -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCn2AtNDoG2Wit1pr16tJ6w_Ew2UlT6Cmkea3Qa4mJV1jPfV82WafDA9DeoWzcsG3wrvqjRPdI5p8Cb4FSwA_4aRsnX80LtBE2Dvc1dMIfmHORGdgJe99EUmH6R9haVQiD2f42OYnsEr1jXxQWAYMXXEfZj2i9G7eJp1HySwd4G7v49JToPd59ppb6befWa_BrPQgOdnu1SyICYPiPzoFr3W8UXo1kCAz-mkyui1Hki46jvBCM88Eo7KU" alt="Cabai Merah Keriting 10kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRt8553w4zXxxWYEjGDMZ5FxRVH6lQPaCoDfA9KYcYlYOItpTD4POn2dHS63HCb6mTkJPfl4enoqEZbRxrp0-SN1zIKvKPb0GUfImEyQD8djpAjren5UyXmz3zZDdLsBoFAoV0vkyBbXoLqsKYAAtX2j6PlRNX1GgN-AhcZBjDw52drg8BTQVWU5cPEU2ycNn-YTzZ9R54-K9xATOc217JFM_XFJCPJMsz3AXrD6T4v-0U3z6nqzf3PBQ" alt="Cabai Merah Keriting 10kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 24%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Cabai Merah Keriting 10kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">Sentra Sayur Lembang</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -481,12 +481,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-mono-md text-warm-brown tabular-nums">72 / 100 kg, MOQ 50</span>
             <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
               <span>MOQ Tercapai</span>
             </span>
           </div>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 16 jam</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -496,20 +496,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 6 -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXFwUF2MTO330yNr11D6_xXDdhFjVwPk4A0bxMIFEZQLFb-b8c4rp5eTJTPjtqx36cIrLVWj-8nwYUysO8K6N9URDEjBR4svdOpMMxZCTM9gy9w_J1MslEymvjP00CH30CfbxKgtduNrxx6xlJdzzP6tRXqNGjxGwpY6dZxNi02UQkZjwTACjuNPBSiMLVkVleYR6ugqOq8tYS8XkIQz5xuiNSVZPY_lsiUfvar5APUoV-CcWMfa6a_j0" alt="Beras Pandan Wangi 25kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXi-Cy7Zg1v30aUBn9fy_YAySAGdJUZz8cpeNEZxNEv9IwbnRzfnuOXtN7f3XYdMHYfvGcEVmtRikm6BumJVxOoiD3FoQMnJIhPhCSGRtMwQr9WtNzD0B6hJFQ5fh6r0QTFbCyk-oLItVwjv2i0FDGnNEslq7xCjeGsWeRdWLwel6Cr-ljM5ZBuKZKnJ4qBL2x42Q-s0idcYhhlnpkh_jN51mRFQt6Oh2MJWooUFvUk2WdnAoCEcJomL4C" alt="Beras Pandan Wangi 25kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 19%</span>
           </span>
           <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pale-cream border border-card-border text-warm-brown font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm text-savings-green" aria-hidden="true">local_shipping</span>
+            <i data-lucide="truck" class="w-3.5 h-3.5 text-savings-green" aria-hidden="true"></i>
             <span>Ongkir gratis</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Beras Pandan Wangi 25kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">Penggilingan Padi Cianjur</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -523,12 +523,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-mono-md text-warm-brown tabular-nums">58 / 100 sak, MOQ 50</span>
             <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
               <span>MOQ Tercapai</span>
             </span>
           </div>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 4 hari</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -538,16 +538,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 7 -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtMkjNdtKeNLAnNK0A3o8lRcXZ2-Nao6FYtFkKwxdOQUE0PQ7K5vCcz1FC_HqOodgw4o9tr3tOHj-Dai3Yn0peH_tPPOoRDEt49ZN_CxVdE7EDINfpe-ZIFhP6fFOJkQD_eVL5AVA3Etkgg8PNENpmEXRF2qPsRDuYuTw5IfCfDOVJOMiRKVhZ7F1QEaoWzLIZqzFFWXL8Q8FUFCSjH8JNNESaOa1Ht-Ls_0cod2AdMwxyqiOqSmOP5Wd00g" alt="Margarin Serbaguna 15kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEcLPoElGBElt1oRJ6rzVeK9s9pWfN6iIneMYbL4owlRHc3ai2PZpgW4l4__Ozdt40MyVME1u9H4DgWUGglV9UIWlmYDI8ZxQ0x4H_eaadRt_GP-6IRSG_CKR0aQ0gQWfLrMTN6FdbT2BMhRea3NXPvyKky8JlIRp4S7ySOMdBnT42ddp_cv-r4l_Gfi7whPrKigVGrPEddOL5jB9rghsGaCnFwg0tANIUhY05sLM_lRppybmcUxP3pQYJdw" alt="Margarin Serbaguna 15kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 21%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Margarin Serbaguna 15kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">PT Roti Mitra Grosir</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -560,7 +560,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <span class="font-mono text-mono-md text-warm-brown tabular-nums">28 / 100 karton, MOQ 50</span>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 5 hari</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -570,16 +570,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 8 -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDq2DOEUrsmL1obVNogQW4MX2_QOHVXNkprD31Y15rUKia028hI329q3640KDKPjtOsjUTWyKJT2nTGK6DeuRn1afcreGTq475-lZyKcsZwq2Qofx95ruHl2VVbIJuOxJuDktixVoJHPcVYvq-2IHMVGWMF25LQXmTViCZI5PH4IaHf5q2XJAVMfHPDiGH8Gdyjlh7ZFPAddjrEp6yNMCpZ7hg4Wra-SPNk8t_56e8f7J8e6v2WjG4" alt="Fillet Dada Ayam Beku 10kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCowFBfb2WD-cuFYQCn_YewqL4KNcHRrL6-l-iYvT3DynJRVhfpaIZ1FAp2NmSagvA-JAa2hxe8p14nZaFteFFuj7WGTF59emqClXvGeKahbmp_cgpkwPld0DtdnCfVggZsCftBVDznNlQr_PpnOFvYBU5XF3oLex0lb3JtSQPdq2SaYwJUCxD8swIr3zuD09_yKhU74m6jAXvgKmpP4qHvahExCt5cs4xqQzuhh2R1C2A9hJpl8rWh" alt="Fillet Dada Ayam Beku 10kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 17%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Fillet Dada Ayam Beku 10kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">CV Ternak Segar Mandiri</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -593,13 +593,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-mono-md text-warm-brown tabular-nums">90 / 100 kg, MOQ 50</span>
             <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
               <span>MOQ Tercapai</span>
             </span>
           </div>
           <div>
             <span role="timer" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-tertiary-container border border-danger-red/25 text-danger-red font-body text-label-sm tabular-nums">
-              <span class="material-symbols-outlined text-label-sm text-danger-red" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-danger-red" aria-hidden="true"></i>
               <span>Berakhir dalam 28m 05d</span>
             </span>
           </div>
@@ -610,16 +610,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Card 9 -->
       <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div class="relative h-40 bg-pale-cream">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCraBqnHooHST-OzAJ0t6QgjVxVoTfVOvCuR4KOAWkJyMP14-HIwFGhsK_IrdOFIRVLT2Yb-rURaYCxg_sj9z-ZSMW2BmYC9SRZGz0JU47ZCUDW_wlUZKu_uUU5qMgOkuIfjEjDr1AiAfUrypoLvxUTzmG4di7sKE-49vGSiR3OsfmhWxsElln-mXQKJ6RYguaeRcEoATmBzOT1Pi26e4xMza7ingvX3eLY03S6WjDUwXjYjWGLodE0YlU" alt="Paket Tomat &amp; Sayur 15kg" class="w-full h-full object-cover">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCls6MEBaUrBP6mG-NLS28MId5ejEhiRwdUDIq1BRLFYuwR6HYVrCjt25TP4Lh_W3ddo8l_MGP1tm5EYTHhFvQ_lR-yJAGtSFKTLdkzFezBVrFKpxjJZLkISbUDLkod9NEUiGTOzGgQHNKp2wPODBOrl13asDaKexgKEDgsXhcrGCgpk2yn8VgAv-oF4inEdKRk4zHOua5_Qni8KaEmon8quUEJGgc8cD1l3iM-OfVhqio1adFegm2DzQk" alt="Paket Tomat &amp; Sayur 15kg" class="w-full h-full object-cover">
           <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+            <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Hemat 28%</span>
           </span>
         </div>
         <div class="p-4 flex flex-col gap-2.5">
           <h3 class="font-body text-title-md text-warm-brown">Paket Tomat &amp; Sayur 15kg</h3>
           <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
             <p class="font-body text-body-sm">Kebun Panen Dieng</p>
           </div>
           <div class="flex items-baseline gap-2">
@@ -633,12 +633,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-mono-md text-warm-brown tabular-nums">54 / 100 peti, MOQ 50</span>
             <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
               <span>MOQ Tercapai</span>
             </span>
           </div>
           <div class="inline-flex items-center gap-1.5 text-warm-brown">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
             <span class="font-body text-body-sm tabular-nums">Berakhir dalam 2 hari</span>
           </div>
           <button type="button" class="w-full py-2.5 px-4 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">Gabung Pool</button>
@@ -651,17 +651,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="pt-1">
       <button type="button" class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded border-2 border-warm-brown bg-light-surface-container-lowest text-warm-brown font-body text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
         <span>Muat lebih banyak</span>
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+        <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
       </button>
     </div>
 
     <!-- 7. Empty State Example -->
     <section class="bg-pale-cream border border-card-border rounded-lg p-6 flex flex-col items-center text-center gap-3">
       <span class="font-body text-label-sm text-light-on-surface-variant">Contoh Tampilan Kosong</span>
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrALGnB8SbqYjdDAUzwnmb5FCth5b5-g5Q02a-I6b7II1IDXddzO-JufMq3HGSobQp_6gR9Vx008r0d6k1rQOHwsjNcX6zde_0yLll3sp0zGyuswByta2t1FsW2SOW-xiSGmTA5DBT03Dv2CxDhN4fmWEEYGYw5F-fobrZAifp-EjMaIeQxePWdLvL5pAMcDgVrpn7WVHHtRVwzf4P7_TBU9oQ-2qUqlBgUu22q6HvXuFJlO-vHMUHIb1CU6Zj7tpUk" alt="Ilustrasi keranjang belanja kosong" class="w-36 h-28 object-cover rounded-md border border-card-border">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD93TUXyfbgwmUifsy44xrYocXeWwKJj-82duWpEWKdFxu3gv_UFrokfFl5nJOWWlMDHwpV50XfG52Yd-mQpEHtobiW0PwI4cKKPStakLFNWcDd1DF4QgsYdEKT-RhbXLYPdDPq-0UR5f-tje0CJ8fjBavDYsT8RHyqpSdHQlcVjRI079ImNwiED0IFqRh4UpSQPP0-gJhg9KopnEH6lhfEQxYN15OPCSIIrrVYvNIBydIrJght9ZIYdrEDhiTX_a0" alt="Ilustrasi keranjang belanja kosong" class="w-36 h-28 object-cover rounded-md border border-card-border">
       <h3 class="font-headline text-title-md text-warm-brown">Belum ada pool yang cocok</h3>
       <button type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+        <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
         <span>Reset filter</span>
       </button>
     </section>
@@ -690,6 +690,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       openSheetBtn.setAttribute('aria-expanded', 'false');
     });
   </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

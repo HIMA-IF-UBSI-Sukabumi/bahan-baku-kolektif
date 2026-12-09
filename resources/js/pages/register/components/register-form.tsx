@@ -1,7 +1,7 @@
 import { CheckboxField } from '@/components/form/checkbox-field';
 import { FormField } from '@/components/form/form-field';
 import { PasswordField } from '@/components/form/password-field';
-import { InfoIcon } from '@/components/icons';
+import { Info } from 'lucide-react';
 import type { RegisterFormApi } from '../use-register-form';
 
 interface RegisterFormProps {
@@ -105,7 +105,7 @@ export function RegisterForm({ form, submit }: RegisterFormProps) {
                     </div>
 
                     <div className="flex items-start gap-2.5 rounded border border-info-blue bg-light-surface-container-lowest p-3.5 text-info-blue">
-                        <InfoIcon className="shrink-0 text-title-md" />
+                        <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <p className="font-body text-body-sm">
                             Akun supplier akan diverifikasi terlebih dahulu
                             sebelum bisa membuka pool.

@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -168,11 +168,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
     <div class="px-gutter-md py-3 flex items-center justify-between gap-3">
       <a href="#detail-pool" class="inline-flex items-center gap-1 font-body text-label-lg text-warm-brown">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
         <span>Kembali</span>
       </a>
       <span class="font-headline text-title-md text-warm-brown">Checkout</span>
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDZznyqxdW6LnUOH3nLiDNwpZN1cAVC_xIZgPSMptmQGza_gzTfPApXITui5tt84rVtiblcKRlEnwTuf83XkPLOC1SOkNxHny5-IQS5pzFfmq7iNSzobufAEWNX4N-gg82atyhT4D0tb5NocNVJV8W_LlamcRdbhIAaYeA7OK-7xegRb900n2mdQdYjIQOyefNLq7tf15odkh1hNUokd_SRRdFDpzhlBMzs0BVRFLh7VDjL5c" alt="Sari Wulandari" class="w-8 h-8 rounded-full object-cover border border-card-border">
     </div>
   </header>
 
@@ -200,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section class="bg-light-surface-container-lowest border border-card-border rounded-lg p-4 shadow-sm flex flex-col gap-3">
       <h2 class="font-headline text-title-md text-warm-brown">Pool yang diikuti</h2>
       <div class="flex items-center gap-3">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvhGwayzfCJ6u3yNPsYRmA0Ur9F0BiukFWV6NdrVaJ0RSF5mz0y4S2-bhOum-ng9b_yc7hcdvQcbgVuEHffCjcwUlV6RAzqFhJk8Fi8EYOMGycCEjV6x0--BlTneEC6_dhXP1IlQS_R7_1VqcSwj8zyWcmaWuCJxtMSHfg_sUVkoOeflZ-6V7DkAvCF3iXdkUzzjnFDx0ZLf3dY9ZdlRQLzlRMtu_0mmUBw7OeMiwcYOBHtMA2oFM2wF9F" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-16 h-16 rounded object-cover border border-card-border shrink-0">
         <div class="flex flex-col gap-0.5 min-w-0">
           <h3 class="font-body text-label-lg text-warm-brown">Pool Tepung Terigu 25 kg</h3>
           <p class="font-body text-body-sm text-light-on-surface-variant">CV Sumber Pangan Jaya</p>
@@ -218,17 +218,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="inline-flex items-center border border-danger-red rounded bg-light-surface-container-lowest">
           <button type="button" aria-label="Kurangi jumlah" class="w-9 h-9 flex items-center justify-center text-warm-brown">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
           </button>
           <span class="w-10 text-center font-body text-title-md text-warm-brown tabular-nums">50</span>
           <button type="button" aria-label="Tambah jumlah" class="w-9 h-9 flex items-center justify-center text-warm-brown">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
           </button>
         </div>
       </div>
 
       <div role="alert" class="bg-light-tertiary-container border border-danger-red/30 rounded-md p-3 flex items-center gap-2 text-danger-red">
-        <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         <p class="font-body text-label-sm">Kuota tersisa 20 kg. Kurangi jumlah pesananmu.</p>
       </div>
     </section>
@@ -238,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center justify-between gap-2">
         <h2 class="font-headline text-title-md text-warm-brown">Alamat Pengiriman</h2>
         <button type="button" class="inline-flex items-center gap-1 font-body text-label-sm text-amber-hover">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
           <span>Tambah alamat</span>
         </button>
       </div>
@@ -270,7 +270,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <h2 class="font-headline text-title-md text-warm-brown">Kurir</h2>
       <div class="bg-pale-cream border border-card-border rounded-md p-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-title-lg text-warm-brown" aria-hidden="true">local_shipping</span>
+          <i data-lucide="truck" class="w-5 h-5 text-warm-brown" aria-hidden="true"></i>
           <span class="font-body text-label-sm text-warm-brown">JNE Trucking (JTR)</span>
         </div>
         <span class="font-body text-label-lg text-warm-brown tabular-nums">Rp 80.000</span>
@@ -280,7 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Warning Amber Info Box -->
     <div class="bg-pale-cream border border-warning-amber rounded-md p-3.5 flex items-start gap-2 text-warm-brown">
-      <span class="material-symbols-outlined text-title-md text-amber-hover shrink-0" aria-hidden="true">schedule</span>
+      <i data-lucide="clock" class="w-4 h-4 text-amber-hover shrink-0" aria-hidden="true"></i>
       <p class="font-body text-body-sm">
         Kuota akan direservasi untukmu selama 30 menit setelah kamu menekan tombol ini. Selesaikan pembayaran sebelum waktu habis.
       </p>
@@ -310,7 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button id="toggle-mobile-summary" type="button" class="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber rounded-sm">
         <span class="font-body text-label-sm text-light-on-surface-variant inline-flex items-center gap-1">
           <span>Total bayar</span>
-          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">expand_less</span>
+          <i data-lucide="chevron-up" class="w-4 h-4" aria-hidden="true"></i>
         </span>
         <span class="font-headline text-title-lg text-warm-brown tabular-nums block">Rp 1.290.000</span>
       </button>
@@ -328,6 +328,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       summaryDetails?.classList.toggle('hidden');
     });
   </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

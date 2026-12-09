@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowLeftIcon, CheckCircleIcon, ErrorCircleIcon } from '@/components/icons';
+import { AlertCircle, ArrowLeft, CheckCircle } from 'lucide-react';
 import { home, register } from '@/routes';
 import type { LoginFormApi } from '../use-login-form';
 import { LoginForm } from './login-form';
@@ -31,7 +31,7 @@ export function LoginCard({
                     processing ? 'pointer-events-none opacity-50' : ''
                 }`}
             >
-                <ArrowLeftIcon className="text-title-md" />
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Kembali ke beranda
             </Link>
 
@@ -49,7 +49,10 @@ export function LoginCard({
                     role="status"
                     className="flex items-start gap-2.5 rounded bg-savings-bg p-3 text-savings-green lg:p-3.5"
                 >
-                    <CheckCircleIcon className="shrink-0 text-title-md" />
+                    <CheckCircle
+                        className="h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                    />
                     <p className="font-body text-label-lg">{flash.success}</p>
                 </div>
             )}
@@ -59,7 +62,10 @@ export function LoginCard({
                     role="alert"
                     className="flex items-center gap-2.5 rounded bg-danger-red p-3 text-light-on-error lg:p-3.5"
                 >
-                    <ErrorCircleIcon className="shrink-0 text-title-md" />
+                    <AlertCircle
+                        className="h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                    />
                     <p className="font-body text-label-lg">{credentialError}</p>
                 </div>
             )}

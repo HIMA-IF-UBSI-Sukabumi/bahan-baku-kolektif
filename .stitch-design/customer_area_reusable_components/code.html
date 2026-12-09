@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased p-6">
   <div class="flex flex-col gap-8">
@@ -177,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center gap-8">
             <a href="#jelajah-pool" class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber rounded-sm">
               <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+                <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <span class="font-headline text-title-md text-warm-brown">BahanBakuKolektif</span>
             </a>
@@ -194,7 +194,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex items-center gap-3">
             <button type="button" aria-label="Notifikasi (3 belum dibaca)" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown hover:bg-warm-cream transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
               <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm flex items-center justify-center tabular-nums">
                 3
               </span>
@@ -202,9 +202,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="relative">
               <button id="avatar-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border border-card-border hover:bg-warm-cream transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-7 h-7 rounded-full object-cover border border-card-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx9KA0OFJNts_i_sFCr8ayRse7voXH8qRTce1Gu6MxwU5vuYdUNiRjxNGDMxjVUDZUw3O92LJChtSeiUEi4b-xE-IOFGQdXM9MO9pDrpsrwgHrMiUzWlC0OX-f8yRpdIyDMUJRddhudD35_9G_5fOsJ2uM-O38A2TtsAFyqhYvrJCpHlFynQXKyl8cYNtTQdcaFvwAPLPsf6grGEiz5zA1FBqEd1I6t9du2R3MBlo5Ryi5P1Q" alt="Sari Wulandari" class="w-7 h-7 rounded-full object-cover border border-card-border">
                 <span class="font-body text-label-lg text-warm-brown">Sari Roti</span>
-                <span class="material-symbols-outlined text-body-md text-warm-brown" aria-hidden="true">expand_more</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-warm-brown" aria-hidden="true"></i>
               </button>
 
               <div id="avatar-menu" role="menu" aria-label="Menu Akun Customer" class="hidden absolute right-0 mt-2 w-56 bg-light-surface-container-lowest border border-card-border rounded-lg shadow-md py-1.5 flex flex-col z-20">
@@ -213,16 +213,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <p class="font-body text-body-sm text-light-on-surface-variant truncate">sari@dapurroti.id</p>
                 </div>
                 <a href="#profil" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream">
-                  <span class="material-symbols-outlined text-title-md text-warm-brown" aria-hidden="true">person</span>
+                  <i data-lucide="user" class="w-4 h-4 text-warm-brown" aria-hidden="true"></i>
                   <span>Profil</span>
                 </a>
                 <a href="#alamat-saya" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-warm-brown hover:bg-pale-cream">
-                  <span class="material-symbols-outlined text-title-md text-warm-brown" aria-hidden="true">location_on</span>
+                  <i data-lucide="map-pin" class="w-4 h-4 text-warm-brown" aria-hidden="true"></i>
                   <span>Alamat Saya</span>
                 </a>
                 <div class="my-1 border-t border-card-border"></div>
                 <button type="button" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-danger-red hover:bg-light-tertiary-container text-left w-full">
-                  <span class="material-symbols-outlined text-title-md text-danger-red" aria-hidden="true">logout</span>
+                  <i data-lucide="log-out" class="w-4 h-4 text-danger-red" aria-hidden="true"></i>
                   <span>Keluar</span>
                 </button>
               </div>
@@ -239,9 +239,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col justify-between shadow-sm">
           <div>
             <div class="relative h-44 bg-pale-cream overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvhGwayzfCJ6u3yNPsYRmA0Ur9F0BiukFWV6NdrVaJ0RSF5mz0y4S2-bhOum-ng9b_yc7hcdvQcbgVuEHffCjcwUlV6RAzqFhJk8Fi8EYOMGycCEjV6x0--BlTneEC6_dhXP1IlQS_R7_1VqcSwj8zyWcmaWuCJxtMSHfg_sUVkoOeflZ-6V7DkAvCF3iXdkUzzjnFDx0ZLf3dY9ZdlRQLzlRMtu_0mmUBw7OeMiwcYOBHtMA2oFM2wF9F" alt="Tepung Terigu Cakra Kembar 25kg" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Cakra Kembar 25kg" class="w-full h-full object-cover">
               <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm" role="status">
-                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sell</span>
+                <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
                 <span>Hemat 20%</span>
               </span>
             </div>
@@ -250,7 +250,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-1">
                 <h3 class="font-body text-title-md text-warm-brown">Tepung Terigu Cakra Kembar 25kg</h3>
                 <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-                  <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
                   <p class="font-body text-body-sm">CV Sumber Pangan Jaya</p>
                 </div>
               </header>
@@ -268,14 +268,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-mono-md text-warm-brown tabular-nums">64 / 100 kg, MOQ 50</span>
                   <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-                    <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
                     <span>MOQ Tercapai</span>
                   </span>
                 </div>
               </div>
 
               <div class="inline-flex items-center gap-1.5 text-warm-brown">
-                <span class="material-symbols-outlined text-body-md text-warm-brown" aria-hidden="true">schedule</span>
+                <i data-lucide="clock" class="w-4 h-4 text-warm-brown" aria-hidden="true"></i>
                 <span class="font-body text-body-sm tabular-nums">Berakhir dalam 2 hari</span>
               </div>
             </div>
@@ -303,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-mono-md text-warm-brown tabular-nums">32 / 100 kg, MOQ 50</span>
                 <span class="inline-flex items-center gap-1 font-body text-label-sm text-light-on-surface-variant">
-                  <span class="material-symbols-outlined text-label-sm text-amber-gold" aria-hidden="true">hourglass_top</span>
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-gold" aria-hidden="true"></i>
                   <span>Butuh 18 kg lagi</span>
                 </span>
               </div>
@@ -318,7 +318,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-mono-md text-warm-brown tabular-nums">64 / 100 kg, MOQ 50</span>
                 <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-                  <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
                   <span>MOQ Tercapai</span>
                 </span>
               </div>
@@ -333,7 +333,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-mono-md text-warm-brown tabular-nums">100 / 100 kg, MOQ 50</span>
                 <span class="inline-flex items-center gap-1 font-body text-label-sm text-savings-green">
-                  <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
                   <span>Kuota Penuh</span>
                 </span>
               </div>
@@ -348,14 +348,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-1.5">
               <span class="font-body text-label-sm text-light-on-surface-variant">Normal</span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pale-cream border border-card-border text-warm-brown font-body text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-label-sm text-warm-brown" aria-hidden="true">schedule</span>
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-warm-brown" aria-hidden="true"></i>
                 <span>Berakhir dalam 2 hari</span>
               </span>
             </div>
             <div class="flex flex-col gap-1.5">
               <span class="font-body text-label-sm text-light-on-surface-variant">Urgent (&lt; 1 jam)</span>
               <span role="timer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container border border-danger-red/25 text-danger-red font-body text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-label-sm text-danger-red" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-danger-red" aria-hidden="true"></i>
                 <span>Berakhir dalam 42m 18d</span>
               </span>
             </div>
@@ -370,31 +370,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h2 class="font-headline text-title-lg text-warm-brown">5. Pool Status Badges</h2>
         <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 flex flex-wrap items-center gap-2.5 shadow-sm">
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+            <i data-lucide="play-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Aktif</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>MOQ Tercapai</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-warm-brown font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+            <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Ditutup</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pale-cream border border-info-blue/30 text-info-blue font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">inventory_2</span>
+            <i data-lucide="package" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Diproses</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+            <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Selesai</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container border border-card-border text-light-on-surface-variant font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">event_busy</span>
+            <i data-lucide="calendar-x" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Berakhir</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-danger-red font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cancel</span>
+            <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Dibatalkan</span>
           </span>
         </div>
@@ -404,35 +404,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h2 class="font-headline text-title-lg text-warm-brown">6. Order Status Badges</h2>
         <div class="bg-light-surface-container-lowest border border-card-border rounded-lg p-5 flex flex-wrap items-center gap-2.5 shadow-sm">
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-gold text-on-amber-gold font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">hourglass_top</span>
+            <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Menunggu Bayar</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
+            <i data-lucide="wallet" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Dibayar</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pale-cream border border-info-blue/30 text-info-blue font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_shipping</span>
+            <i data-lucide="truck" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Sedang Dikirim</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-danger-red font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">report_problem</span>
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Kendala Pengiriman</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Selesai</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-warm-brown font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">autorenew</span>
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Refund Diproses</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-brown text-on-warm-brown font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">assignment_return</span>
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Refunded</span>
           </span>
           <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-danger-red font-body text-label-sm">
-            <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cancel</span>
+            <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Dibatalkan</span>
           </span>
         </div>
@@ -450,6 +450,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       btn.setAttribute('aria-expanded', String(!isOpen));
     });
   </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>
