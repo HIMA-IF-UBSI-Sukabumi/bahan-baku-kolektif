@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { FormField } from './form-field';
 import { EyeIcon, EyeOffIcon } from '@/components/icons';
 import { PasswordStrength } from './password-strength';
@@ -16,6 +16,7 @@ interface PasswordFieldProps {
     showStrength?: boolean;
     showLabel?: string;
     hideLabel?: string;
+    leadingAdornment?: ReactNode;
 }
 
 export function PasswordField({

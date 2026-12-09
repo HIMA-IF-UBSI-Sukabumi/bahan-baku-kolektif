@@ -103,3 +103,21 @@ export function LockIcon(props: IconProps) {
         </Icon>
     );
 }
+
+export function UserIcon(props: IconProps) {
+    return (
+        <Icon {...props}>
+            <path d="M20 21a8 8 0 0 0-16 0" />
+            <circle cx="12" cy="8" r="4" />
+        </Icon>
+    );
+}
+
+export function ArrowLeftIcon(props: IconProps) {
+    return (
+        <Icon {...props}>
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+        </Icon>
+    );
+}
