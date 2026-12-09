@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -25,8 +26,9 @@ Route::inertia('/forgot-password', 'login/forgot-password')
     ->middleware('guest')
     ->name('password.request');
 
-Route::inertia('/dashboard', 'dashboard')
-    ->middleware('auth')
+// Admin-only for now. Customer/Supplier dashboards will get their own route.
+Route::get('/dashboard', DashboardController::class)
+    ->middleware(['auth', 'role:ADMIN'])
     ->name('dashboard');
 
 Route::post('/logout', LogoutController::class)
