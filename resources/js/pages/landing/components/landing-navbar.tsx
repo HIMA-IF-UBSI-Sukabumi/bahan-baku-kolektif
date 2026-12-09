@@ -1,12 +1,18 @@
+import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { Menu, ShoppingBasket, X } from 'lucide-react';
-import { useState } from 'react';
 import { dashboard, home, login, register } from '@/routes';
 
 interface LandingNavbarProps {
     appName: string;
     isAuthenticated: boolean;
 }
+
+const NAV_LINKS = [
+    { href: '#cara-kerja', label: 'Cara Kerja' },
+    { href: '#pool-aktif', label: 'Pool Aktif' },
+    { href: '#untuk-supplier', label: 'Untuk Supplier' },
+] as const;
 
 export function LandingNavbar({
     appName,
@@ -16,10 +22,10 @@ export function LandingNavbar({
 
     return (
         <header className="sticky top-0 z-40 border-b border-card-border bg-warm-cream">
-            <div className="px-gutter-md lg:px-gutter-lg mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 lg:gap-4">
+            <div className="mx-auto flex h-16 items-center justify-between gap-2 px-4 lg:max-w-7xl lg:gap-4 lg:px-6">
                 <Link
                     href={home.url()}
-                    className="flex min-w-0 shrink-0 items-center gap-2 text-warm-brown lg:gap-2.5"
+                    className="flex min-w-0 items-center gap-2 text-warm-brown lg:gap-2.5"
                 >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-card-border bg-pale-cream text-harvest-amber lg:h-9 lg:w-9">
                         <ShoppingBasket
@@ -36,24 +42,15 @@ export function LandingNavbar({
                     className="hidden items-center gap-8 md:flex"
                     aria-label="Navigasi utama"
                 >
-                    <a
-                        href="#cara-kerja"
-                        className="duration-state-change font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:text-amber-hover"
-                    >
-                        Cara Kerja
-                    </a>
-                    <a
-                        href="#pool-aktif"
-                        className="duration-state-change font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:text-amber-hover"
-                    >
-                        Pool Aktif
-                    </a>
-                    <a
-                        href="#untuk-supplier"
-                        className="duration-state-change font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:text-amber-hover"
-                    >
-                        Untuk Supplier
-                    </a>
+                    {NAV_LINKS.map(({ href, label }) => (
+                        <a
+                            key={href}
+                            href={href}
+                            className="duration-state-change font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:text-amber-hover"
+                        >
+                            {label}
+                        </a>
+                    ))}
                 </nav>
 
                 <div className="flex shrink-0 items-center gap-2 lg:gap-3">
@@ -99,33 +96,23 @@ export function LandingNavbar({
 
             {mobileMenuOpen && (
                 <nav
-                    className="px-gutter-md flex flex-col gap-3 border-t border-card-border bg-pale-cream pt-2 pb-4 md:hidden"
+                    className="flex flex-col gap-3 border-t border-card-border bg-pale-cream px-4 pt-2 pb-4 md:hidden"
                     aria-label="Navigasi mobile"
                 >
-                    <a
-                        href="#cara-kerja"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="py-1.5 font-body text-label-lg text-warm-brown"
-                    >
-                        Cara Kerja
-                    </a>
-                    <a
-                        href="#pool-aktif"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="py-1.5 font-body text-label-lg text-warm-brown"
-                    >
-                        Pool Aktif
-                    </a>
-                    <a
-                        href="#untuk-supplier"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="py-1.5 font-body text-label-lg text-warm-brown"
-                    >
-                        Untuk Supplier
-                    </a>
+                    {NAV_LINKS.map(({ href, label }) => (
+                        <a
+                            key={href}
+                            href={href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="py-1.5 font-body text-label-lg text-warm-brown"
+                        >
+                            {label}
+                        </a>
+                    ))}
                     {!isAuthenticated && (
                         <Link
                             href={login.url()}
+                            onClick={() => setMobileMenuOpen(false)}
                             className="duration-state-change inline-flex w-full items-center justify-center rounded border border-warm-brown bg-transparent px-4 py-2 font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:bg-warm-cream"
                         >
                             Masuk

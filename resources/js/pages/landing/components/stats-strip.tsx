@@ -12,10 +12,10 @@ interface StatsStripProps {
 
 export function StatsStrip({ summary }: StatsStripProps) {
     return (
-        <section className="px-gutter-md border-y border-card-border bg-pale-cream py-6 lg:px-0 lg:py-8">
-            <div className="lg:gap-gutter-lg lg:px-gutter-lg mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-3">
-                <div className="flex items-center gap-3.5 lg:gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-card-border bg-light-surface-container-lowest text-warm-brown lg:h-12 lg:w-12">
+        <section className="flex flex-col gap-4 border-y border-card-border bg-pale-cream px-4 py-6 lg:block lg:px-6 lg:py-8">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6">
+                <div className="flex items-center gap-3 lg:gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest text-warm-brown lg:h-12 lg:w-12 lg:rounded-md">
                         <Wallet
                             className="h-5 w-5 lg:h-6 lg:w-6"
                             aria-hidden="true"
@@ -31,8 +31,8 @@ export function StatsStrip({ summary }: StatsStripProps) {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-3.5 lg:gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-card-border bg-light-surface-container-lowest text-warm-brown lg:h-12 lg:w-12">
+                <div className="flex items-center gap-3 lg:gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest text-warm-brown lg:h-12 lg:w-12 lg:rounded-md">
                         <Users
                             className="h-5 w-5 lg:h-6 lg:w-6"
                             aria-hidden="true"
@@ -48,8 +48,8 @@ export function StatsStrip({ summary }: StatsStripProps) {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-3.5 lg:gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-card-border bg-light-surface-container-lowest text-savings-green lg:h-12 lg:w-12">
+                <div className="flex items-center gap-3 lg:gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest text-savings-green lg:h-12 lg:w-12 lg:rounded-md">
                         <BadgeCheck
                             className="h-5 w-5 lg:h-6 lg:w-6"
                             aria-hidden="true"

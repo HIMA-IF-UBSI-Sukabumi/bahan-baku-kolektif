@@ -33,8 +33,8 @@ const BENEFITS = [
 
 export function BenefitsSection() {
     return (
-        <section className="px-gutter-md bg-warm-cream py-10 lg:px-0 lg:py-16">
-            <div className="lg:gap-gutter-xl lg:px-gutter-lg mx-auto flex max-w-7xl flex-col gap-6">
+        <section className="flex flex-col gap-6 bg-warm-cream px-4 py-10 md:py-12 lg:block lg:px-6 lg:py-16">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:gap-8">
                 <div className="flex max-w-2xl flex-col gap-1.5 lg:gap-2">
                     <h2 className="font-headline text-headline-lg-mobile text-warm-brown lg:text-headline-lg">
                         Kenapa BahanBakuKolektif
@@ -45,14 +45,14 @@ export function BenefitsSection() {
                     </p>
                 </div>
 
-                <div className="lg:gap-gutter-lg grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
                     {BENEFITS.map(({ title, description, Icon, accent }) => (
                         <article
                             key={title}
-                            className="flex h-full flex-col gap-2.5 rounded-md border border-card-border bg-light-surface-container-lowest p-5 lg:gap-3 lg:p-6"
+                            className="flex items-start gap-3 rounded-md border border-card-border bg-light-surface-container-lowest p-4 lg:h-full lg:flex-col lg:gap-3 lg:p-6"
                         >
                             <div
-                                className={`flex h-9 w-9 items-center justify-center rounded border border-card-border bg-pale-cream lg:h-10 lg:w-10 ${
+                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded border border-card-border bg-pale-cream lg:h-10 lg:w-10 ${
                                     accent
                                         ? 'text-savings-green'
                                         : 'text-warm-brown'
@@ -63,12 +63,14 @@ export function BenefitsSection() {
                                     aria-hidden="true"
                                 />
                             </div>
-                            <h3 className="font-body text-label-lg text-warm-brown">
-                                {title}
-                            </h3>
-                            <p className="font-body text-body-sm text-light-on-surface">
-                                {description}
-                            </p>
+                            <div className="flex flex-col gap-1 lg:gap-3">
+                                <h3 className="font-body text-title-md text-warm-brown lg:text-label-lg">
+                                    {title}
+                                </h3>
+                                <p className="font-body text-body-sm text-light-on-surface">
+                                    {description}
+                                </p>
+                            </div>
                         </article>
                     ))}
                 </div>

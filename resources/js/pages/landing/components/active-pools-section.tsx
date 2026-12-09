@@ -57,10 +57,10 @@ export function ActivePoolsSection({
     return (
         <section
             id="pool-aktif"
-            className="px-gutter-md border-y border-card-border bg-pale-cream py-10 lg:px-0 lg:py-16"
+            className="flex flex-col gap-6 border-y border-card-border bg-pale-cream px-4 py-10 md:py-12 lg:block lg:px-6 lg:py-16"
         >
-            <div className="lg:gap-gutter-xl lg:px-gutter-lg mx-auto flex max-w-7xl flex-col gap-6">
-                <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:gap-8">
+                <div className="flex flex-col gap-1.5 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-4 lg:gap-2">
                     <div className="flex flex-col gap-1.5 lg:gap-2">
                         <h2 className="font-headline text-headline-lg-mobile text-warm-brown lg:text-headline-lg">
                             Pool Aktif
@@ -79,14 +79,14 @@ export function ActivePoolsSection({
                     </Link>
                 </div>
 
-                <div className="lg:gap-gutter-lg grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
                     {SAMPLE_POOLS.map((pool) => (
                         <article
                             key={pool.title}
                             className="flex h-full flex-col justify-between overflow-hidden rounded-md border border-card-border bg-light-surface-container-lowest"
                         >
                             <div>
-                                <div className="relative h-44 overflow-hidden bg-pale-cream">
+                                <div className="relative h-40 overflow-hidden bg-pale-cream lg:h-44">
                                     <img
                                         src="/images/auth-sidebar-background.jpg"
                                         alt={pool.title}
@@ -99,9 +99,9 @@ export function ActivePoolsSection({
                                         {pool.savings}
                                     </span>
                                 </div>
-                                <div className="flex flex-col gap-3 p-5">
+                                <div className="flex flex-col gap-3 p-4 pb-0 lg:p-5">
                                     <header className="flex flex-col gap-1">
-                                        <h3 className="font-body text-label-lg text-warm-brown">
+                                        <h3 className="font-body text-title-md text-warm-brown lg:text-label-lg">
                                             {pool.title}
                                         </h3>
                                         <div className="flex items-center gap-1.5 text-light-on-surface-variant">
@@ -131,16 +131,18 @@ export function ActivePoolsSection({
                                                 }}
                                             />
                                         </div>
-                                        <span className="font-mono text-mono-md text-warm-brown tabular-nums">
-                                            {pool.progressLabel}
-                                        </span>
-                                        <span className="font-body text-label-sm text-warm-brown">
-                                            {pool.deadlineLabel}
-                                        </span>
+                                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 lg:flex-col lg:items-start">
+                                            <span className="font-mono text-mono-md text-warm-brown tabular-nums">
+                                                {pool.progressLabel}
+                                            </span>
+                                            <span className="font-body text-label-sm text-warm-brown">
+                                                {pool.deadlineLabel}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <footer className="px-5 pb-5">
+                            <footer className="px-4 pt-3 pb-4 lg:px-5 lg:pt-0 lg:pb-5">
                                 <Link
                                     href={targetUrl}
                                     className="duration-state-change inline-flex w-full items-center justify-center gap-2 rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors ease-state-change hover:bg-warm-brown hover:text-on-warm-brown focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harvest-amber"
