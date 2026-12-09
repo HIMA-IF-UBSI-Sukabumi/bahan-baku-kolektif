@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OperationalMonitoringController;
 use App\Http\Controllers\Admin\SupplierVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
@@ -36,6 +37,11 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])
     ->group(function () {
+        Route::get('/operational-monitoring', [OperationalMonitoringController::class, 'index'])
+            ->name('operational-monitoring.index');
+        Route::get('/operational-monitoring/{section}/export', [OperationalMonitoringController::class, 'export'])
+            ->whereIn('section', ['pools', 'transactions', 'deliveries', 'refunds', 'payouts'])
+            ->name('operational-monitoring.export');
         Route::get('/supplier-verification', [SupplierVerificationController::class, 'index'])
             ->name('supplier-verification.index');
         Route::post('/supplier-verification/{supplier}/approve', [SupplierVerificationController::class, 'approve'])

@@ -1,16 +1,13 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+    Activity,
     LayoutDashboard,
-    Layers,
-    ReceiptText,
-    RefreshCcw,
     ShieldCheck,
     Tags,
-    Truck,
     Users,
-    Wallet,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
+import { index as operationalMonitoringIndex } from '@/routes/admin/operational-monitoring';
 import { index as supplierVerificationIndex } from '@/routes/admin/supplier-verification';
 
 export interface AdminNavItem {
@@ -33,34 +30,14 @@ export const adminNavigation: AdminNavItem[] = [
         icon: LayoutDashboard,
     },
     {
+        label: 'Monitoring Operasional',
+        href: operationalMonitoringIndex.url(),
+        icon: Activity,
+    },
+    {
         label: 'Verifikasi Supplier',
         href: supplierVerificationIndex.url(),
         icon: ShieldCheck,
-    },
-    {
-        label: 'Pool',
-        href: '#pool',
-        icon: Layers,
-    },
-    {
-        label: 'Transaksi',
-        href: '#transaksi',
-        icon: ReceiptText,
-    },
-    {
-        label: 'Pengiriman',
-        href: '#pengiriman',
-        icon: Truck,
-    },
-    {
-        label: 'Refund',
-        href: '#refund',
-        icon: RefreshCcw,
-    },
-    {
-        label: 'Payout',
-        href: '#payout',
-        icon: Wallet,
     },
     {
         label: 'Kategori',
