@@ -29,6 +29,9 @@ Route::inertia('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
 
+Route::inertia('/customer/layout-preview', 'customer/layout-preview')
+    ->name('customer.layout-preview');
+
 Route::post('/logout', LogoutController::class)
     ->middleware('auth')
     ->name('logout');
