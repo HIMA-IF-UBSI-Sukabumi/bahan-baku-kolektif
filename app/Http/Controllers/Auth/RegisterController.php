@@ -62,8 +62,12 @@ class RegisterController extends Controller
 
         Auth::login($user);
 
+        $redirectRoute = $user->role === UserRole::Customer
+            ? 'customer.pools.index'
+            : 'dashboard';
+
         return redirect()
-            ->route('dashboard')
+            ->route($redirectRoute)
             ->with('success', 'Akun berhasil dibuat.');
     }
 }

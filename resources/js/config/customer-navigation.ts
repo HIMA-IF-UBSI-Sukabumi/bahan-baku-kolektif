@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Compass, MapPin, Receipt, User } from 'lucide-react';
+import { index as poolsIndex } from '@/routes/customer/pools';
 
 export interface CustomerNavItem {
     label: string;
@@ -15,7 +16,7 @@ export interface CustomerNavItem {
 export const customerNavigation: CustomerNavItem[] = [
     {
         label: 'Jelajah Pool',
-        href: '#jelajah-pool',
+        href: poolsIndex.url(),
         icon: Compass,
     },
     {

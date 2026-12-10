@@ -5,12 +5,16 @@ import { LandingNavbar } from './landing-navbar';
 interface LandingLayoutProps {
     appName: string;
     isAuthenticated: boolean;
+    authenticatedHref: string;
+    authenticatedLabel: string;
     children: ReactNode;
 }
 
 export function LandingLayout({
     appName,
     isAuthenticated,
+    authenticatedHref,
+    authenticatedLabel,
     children,
 }: LandingLayoutProps) {
     return (
@@ -18,6 +22,8 @@ export function LandingLayout({
             <LandingNavbar
                 appName={appName}
                 isAuthenticated={isAuthenticated}
+                authenticatedHref={authenticatedHref}
+                authenticatedLabel={authenticatedLabel}
             />
 
             <main className="flex-1">{children}</main>

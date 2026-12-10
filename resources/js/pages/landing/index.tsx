@@ -1,4 +1,6 @@
 import { Head } from '@inertiajs/react';
+import { dashboard } from '@/routes';
+import { index as poolsIndex } from '@/routes/customer/pools';
 import type { Auth } from '@/types';
 import { ActivePoolsSection } from './components/active-pools-section';
 import { BenefitsSection } from './components/benefits-section';
@@ -18,20 +20,38 @@ interface LandingProps {
 
 export default function Landing({ appName, summary, auth }: LandingProps) {
     const isAuthenticated = Boolean(auth?.user);
+    const authenticatedHref =
+        auth?.user?.role === 'CUSTOMER' ? poolsIndex.url() : dashboard.url();
+    const authenticatedLabel =
+        auth?.user?.role === 'CUSTOMER' ? 'Jelajah Pool' : 'Dashboard';
 
     return (
         <>
             <Head title="Belanja Bahan Baku Bareng, Harga Jadi Lebih Hemat" />
 
-            <LandingLayout appName={appName} isAuthenticated={isAuthenticated}>
+            <LandingLayout
+                appName={appName}
+                isAuthenticated={isAuthenticated}
+                authenticatedHref={authenticatedHref}
+                authenticatedLabel={authenticatedLabel}
+            >
                 <HeroSection />
                 <StatsStrip summary={summary} />
                 <HowItWorksSection />
-                <ActivePoolsSection isAuthenticated={isAuthenticated} />
+                <ActivePoolsSection
+                    isAuthenticated={isAuthenticated}
+                    authenticatedHref={authenticatedHref}
+                />
                 <BenefitsSection />
-                <SupplierSection isAuthenticated={isAuthenticated} />
+                <SupplierSection
+                    isAuthenticated={isAuthenticated}
+                    authenticatedHref={authenticatedHref}
+                />
                 <TestimonialsFaqSection />
-                <CtaBanner isAuthenticated={isAuthenticated} />
+                <CtaBanner
+                    isAuthenticated={isAuthenticated}
+                    authenticatedHref={authenticatedHref}
+                />
             </LandingLayout>
         </>
     );

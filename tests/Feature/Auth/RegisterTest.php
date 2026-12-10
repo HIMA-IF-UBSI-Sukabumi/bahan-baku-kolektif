@@ -50,7 +50,7 @@ it('redirects guests away from the dashboard', function (): void {
 
 it('registers a customer account', function (): void {
     $this->post(route('register.store'), validCustomerPayload())
-        ->assertRedirect(route('dashboard'))
+        ->assertRedirect(route('customer.pools.index'))
         ->assertSessionHas('success');
 
     $user = User::query()->where('username', 'dapur_roti_sari')->firstOrFail();
@@ -94,7 +94,7 @@ it('registers a supplier account pending verification', function (): void {
 
 it('stores empty optional fields as null', function (): void {
     $this->post(route('register.store'), validCustomerPayload(['phone' => '']))
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('customer.pools.index'));
 
     $user = User::query()->where('username', 'dapur_roti_sari')->firstOrFail();
     $customer = Customer::query()->where('user_id', $user->id)->firstOrFail();
