@@ -145,7 +145,7 @@ system-design.md              # Design system otoritatif
    - Subkomponen di `./components/` dan custom hook menggunakan **named export** (`export function NamaKomponen(...)`) dengan interface props lokal yang eksplisit.
    - Ikon menggunakan `lucide-react` sesuai standar `Iconography` di `system-design.md` (`strokeWidth={2}` / default Lucide).
 10. File index.tsx harus clean dan tidak berisi logic, hanya render halaman. Jika ada component reusable maka pisahkan ke components folder pada root folder index.tsx yang sama.
-11. Styling tailwind harus selalu mobile-first. 
+11. Styling tailwind harus selalu mobile-first.
 
 ---
 
