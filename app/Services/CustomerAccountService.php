@@ -114,6 +114,11 @@ class CustomerAccountService
         }
     }
 
+    public function updatePassword(User $user, string $password): void
+    {
+        $user->update(['password' => $password]);
+    }
+
     public function notificationCount(User $user): int
     {
         return Notification::query()

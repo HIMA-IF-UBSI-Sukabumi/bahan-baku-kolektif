@@ -5,6 +5,7 @@ import { index as accountIndex } from '@/routes/customer/account';
 import { AccountEmptyState } from './components/account-empty-state';
 import { AccountTabs } from './components/account-tabs';
 import { AddressCard } from './components/address-card';
+import { PasswordForm } from './components/password-form';
 import { ProfilePanel } from './components/profile-panel';
 import type { AccountPageProps, AccountTab } from './types';
 
@@ -49,7 +50,10 @@ export default function Account({
 
                 <div className="flex flex-col gap-4 sm:gap-6 lg:col-span-9">
                     {tab === 'profil' ? (
-                        <ProfilePanel profile={profile} />
+                        <div className="flex flex-col gap-4 sm:gap-6">
+                            <ProfilePanel profile={profile} />
+                            <PasswordForm />
+                        </div>
                     ) : (
                         <div className="flex flex-col gap-4">
                             <div className="flex flex-wrap items-center justify-between gap-3">

@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
+use App\Http\Controllers\Customer\CustomerAddressController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
 use App\Http\Controllers\LandingPageController;
@@ -58,6 +59,18 @@ Route::put('/customer/account/profile', [CustomerAccountController::class, 'upda
 Route::post('/customer/account/photo', [CustomerAccountController::class, 'updatePhoto'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.account.photo.update');
+
+Route::put('/customer/account/password', [CustomerAccountController::class, 'updatePassword'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.password.update');
+
+Route::post('/customer/account/addresses', [CustomerAddressController::class, 'store'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.store');
+
+Route::put('/customer/account/addresses/{address}', [CustomerAddressController::class, 'update'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.update');
 
 Route::prefix('admin')
     ->name('admin.')

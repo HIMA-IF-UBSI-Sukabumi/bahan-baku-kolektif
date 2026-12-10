@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Customer\UpdateCustomerPasswordRequest;
 use App\Http\Requests\Customer\UpdateCustomerProfilePhotoRequest;
 use App\Http\Requests\Customer\UpdateCustomerProfileRequest;
 use App\Models\Customer;
@@ -64,5 +65,19 @@ class AccountController extends Controller
         $this->account->updatePhoto($user, $photo);
 
         return back()->with('success', 'Foto profil berhasil diperbarui.');
+    }
+
+    public function updatePassword(UpdateCustomerPasswordRequest $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        abort_unless($user instanceof User, 403);
+
+        $this->account->updatePassword(
+            $user,
+            (string) $request->validated('password'),
+        );
+
+        return back()->with('success', 'Password berhasil diperbarui.');
     }
 }

@@ -7,6 +7,7 @@ use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -213,4 +214,43 @@ test('account page exposes avatar url after upload', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->where('auth.user.avatar_url', Storage::disk('public')->url($path))
             ->where('profile.avatarUrl', Storage::disk('public')->url($path)));
+});
+
+test('password update requires the current password', function () {
+    [$user] = createAccountCustomer();
+
+    $this->actingAs($user)
+        ->put(route('customer.account.password.update'), [
+            'current_password' => 'password-salah',
+            'password' => 'passwordBaru123',
+            'password_confirmation' => 'passwordBaru123',
+        ])
+        ->assertSessionHasErrors('current_password');
+});
+
+test('password update validates minimum length and confirmation', function () {
+    [$user] = createAccountCustomer();
+
+    $this->actingAs($user)
+        ->put(route('customer.account.password.update'), [
+            'current_password' => 'password',
+            'password' => 'pendek',
+            'password_confirmation' => 'beda',
+        ])
+        ->assertSessionHasErrors('password');
+});
+
+test('customer can change password with the correct current password', function () {
+    [$user] = createAccountCustomer();
+
+    $this->actingAs($user)
+        ->put(route('customer.account.password.update'), [
+            'current_password' => 'password',
+            'password' => 'passwordBaru123',
+            'password_confirmation' => 'passwordBaru123',
+        ])
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    expect(Hash::check('passwordBaru123', $user->fresh()->password))->toBeTrue();
 });
