@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Customer;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class CustomerAccountService
@@ -70,6 +71,25 @@ class CustomerAccountService
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * @param  array{full_name: string, phone: string}  $data
+     */
+    public function updateProfile(User $user, array $data): void
+    {
+        $customer = $user->customer;
+
+        abort_unless($customer instanceof Customer, 403);
+
+        DB::transaction(function () use ($user, $customer, $data): void {
+            $customer->update([
+                'full_name' => $data['full_name'],
+                'phone' => $data['phone'],
+            ]);
+
+            $user->update(['name' => $data['full_name']]);
+        });
     }
 
     public function notificationCount(User $user): int

@@ -51,6 +51,10 @@ Route::get('/customer/account', [CustomerAccountController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.account.index');
 
+Route::put('/customer/account/profile', [CustomerAccountController::class, 'updateProfile'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.profile.update');
+
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])

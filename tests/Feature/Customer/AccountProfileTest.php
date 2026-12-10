@@ -126,3 +126,36 @@ test('customer can deep link to alamat tab', function () {
             ->component('customer/account/index')
             ->where('tab', 'alamat'));
 });
+
+test('customer can update full name and phone and the user name stays in sync', function () {
+    [$user, $customer] = createAccountCustomer();
+
+    $this->actingAs($user)
+        ->put(route('customer.account.profile.update'), [
+            'full_name' => 'Sari Wulandari Baru',
+            'phone' => '0812-3456-7890',
+            'email' => 'pengubah@example.com',
+            'username' => 'pengubah',
+        ])
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    expect($customer->fresh()->full_name)->toBe('Sari Wulandari Baru')
+        ->and($customer->fresh()->phone)->toBe('081234567890')
+        ->and($user->fresh()->name)->toBe('Sari Wulandari Baru')
+        ->and($user->fresh()->email)->toBe('sari@dapurrotisari.id')
+        ->and($user->fresh()->username)->toBe('sariroti_umkm');
+});
+
+test('profile update rejects phone numbers shorter than ten digits', function () {
+    [$user, $customer] = createAccountCustomer();
+
+    $this->actingAs($user)
+        ->put(route('customer.account.profile.update'), [
+            'full_name' => 'Sari Wulandari',
+            'phone' => '0812-345',
+        ])
+        ->assertSessionHasErrors('phone');
+
+    expect($customer->fresh()->phone)->toBe('081234567890');
+});

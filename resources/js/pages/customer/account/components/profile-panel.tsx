@@ -1,4 +1,5 @@
-import { Camera, Lock } from 'lucide-react';
+import { Camera } from 'lucide-react';
+import { ProfileForm } from './profile-form';
 import type { AccountProfile } from '../types';
 
 interface ProfilePanelProps {
@@ -30,9 +31,6 @@ function getInitials(name: string): string {
         .map((part) => part.charAt(0).toUpperCase())
         .join('');
 }
-
-const readOnlyInputClass =
-    'w-full rounded border border-card-border bg-pale-cream px-3 py-2.5 font-body text-body-md text-light-on-surface-variant';
 
 export function ProfilePanel({ profile }: ProfilePanelProps) {
     const joinedAt = formatJoinedAt(profile.joinedAt);
@@ -75,64 +73,7 @@ export function ProfilePanel({ profile }: ProfilePanelProps) {
                     </button>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                        <label className="font-body text-label-lg text-warm-brown">
-                            Nama Lengkap
-                        </label>
-                        <input
-                            type="text"
-                            value={profile.fullName}
-                            readOnly
-                            className={readOnlyInputClass}
-                        />
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                        <label className="font-body text-label-lg text-warm-brown">
-                            Nomor Telepon
-                        </label>
-                        <input
-                            type="tel"
-                            value={profile.phone ?? ''}
-                            readOnly
-                            className={`${readOnlyInputClass} tabular-nums`}
-                        />
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                        <label className="font-body text-label-lg text-warm-brown">
-                            Email
-                        </label>
-                        <div className="relative flex items-center">
-                            <input
-                                type="email"
-                                value={profile.email}
-                                readOnly
-                                className={`${readOnlyInputClass} pr-10`}
-                            />
-                            <Lock
-                                className="absolute right-3 size-4 text-light-on-surface-variant"
-                                aria-hidden="true"
-                            />
-                        </div>
-                        <p className="font-body text-body-sm text-light-on-surface-variant">
-                            Email akun tidak dapat diubah di sini
-                        </p>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                        <label className="font-body text-label-lg text-warm-brown">
-                            Username
-                        </label>
-                        <input
-                            type="text"
-                            value={profile.username}
-                            readOnly
-                            className={readOnlyInputClass}
-                        />
-                    </div>
-                </div>
+                <ProfileForm profile={profile} />
             </section>
         </div>
     );
