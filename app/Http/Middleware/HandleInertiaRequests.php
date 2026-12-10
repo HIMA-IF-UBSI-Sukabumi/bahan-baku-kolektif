@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -58,8 +59,6 @@ class HandleInertiaRequests extends Middleware
      */
     private function userData(User $user): array
     {
-        $user->loadMissing(['customer', 'supplier']);
-
         return [
             'id' => $user->id,
             'name' => $user->name,
@@ -74,7 +73,11 @@ class HandleInertiaRequests extends Middleware
 
     private function avatarUrl(User $user): ?string
     {
-        $path = $user->customer?->profile_img ?? $user->supplier?->profile_img;
+        $path = match ($user->role) {
+            UserRole::Customer => $user->customer?->profile_img,
+            UserRole::Supplier => $user->supplier?->profile_img,
+            default => null,
+        };
 
         if ($path === null || $path === '') {
             return null;
