@@ -1,11 +1,6 @@
 import { router } from '@inertiajs/react';
 import { Camera } from 'lucide-react';
-import {
-    type ChangeEvent,
-    useEffect,
-    useRef,
-    useState,
-} from 'react';
+import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 import { update as updatePhotoRoute } from '@/routes/customer/account/photo';
 
 interface AvatarUploadProps {

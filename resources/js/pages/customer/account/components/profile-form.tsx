@@ -35,11 +35,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         !form.errors.full_name && form.data.full_name.trim().length > 0;
 
     return (
-        <form
-            onSubmit={submit}
-            className="flex flex-col gap-4"
-            noValidate
-        >
+        <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <FormField
                     id="account-full-name"

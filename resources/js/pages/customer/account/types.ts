@@ -30,3 +30,17 @@ export interface AccountPageProps {
     notificationCount: number;
     [key: string]: unknown;
 }
+
+export interface AddressFormValues {
+    label: string;
+    contact_name: string;
+    phone: string;
+    province: string;
+    city: string;
+    district: string;
+    postal_code: string;
+    full_address: string;
+    note: string;
+    is_default: boolean;
+    [key: string]: string | boolean;
+}
