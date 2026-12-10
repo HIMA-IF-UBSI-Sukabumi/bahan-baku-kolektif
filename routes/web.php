@@ -36,6 +36,9 @@ Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'role:ADMIN'])
     ->name('dashboard');
 
+Route::inertia('/customer/layout-preview', 'customer/layout-preview')
+    ->name('customer.layout-preview');
+
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])
