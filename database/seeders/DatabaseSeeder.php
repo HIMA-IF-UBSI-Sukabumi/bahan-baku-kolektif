@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -11,15 +12,32 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Seed aplikasi dengan dua supplier dan tiga produk untuk masing-masing.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            UserSeeder::class,
+            SupplierSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
+            ProductImageSeeder::class,
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            // Seeder tabel berikut sengaja kosong (tanpa data dummy transaksi/finansial).
+            CustomerSeeder::class,
+            CustomerAddressSeeder::class,
+            ProductReviewSeeder::class,
+            ReviewImageSeeder::class,
+            PoolSeeder::class,
+            PoolParticipantSeeder::class,
+            PoolParticipantTransactionSeeder::class,
+            SupplierPayoutAccountSeeder::class,
+            SupplierPayoutSeeder::class,
+            ShippingCourierSeeder::class,
+            DeliverySeeder::class,
+            DeliveryTrackingHistorySeeder::class,
+            RefundSeeder::class,
+            NotificationSeeder::class,
         ]);
     }
 }
