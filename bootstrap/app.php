@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
@@ -18,6 +19,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
         ]);
+
+        $middleware->redirectUsersTo(
+            fn (Request $request): string => $request->user()?->role === UserRole::Customer
+                ? route('customer.pools.index')
+                : route('dashboard'),
+        );
 
         $middleware->web(append: [
             HandleInertiaRequests::class,

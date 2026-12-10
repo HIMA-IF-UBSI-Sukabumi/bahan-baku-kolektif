@@ -22,7 +22,7 @@ test('users can authenticate with valid credentials', function () {
     ]);
 
     $this->assertAuthenticatedAs($user);
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(route('customer.pools.index', absolute: false));
 });
 
 test('users are redirected to intended page after login', function () {
@@ -101,7 +101,7 @@ test('authenticated users are redirected away from login page', function () {
 
     $response = $this->actingAs($user)->get(route('login'));
 
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(route('customer.pools.index', absolute: false));
 });
 
 test('users can logout', function () {

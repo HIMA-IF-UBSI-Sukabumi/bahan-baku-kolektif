@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
 use App\Http\Controllers\LandingPageController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,8 +37,9 @@ Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'role:ADMIN'])
     ->name('dashboard');
 
-Route::inertia('/customer/layout-preview', 'customer/layout-preview')
-    ->name('customer.layout-preview');
+Route::get('/jelajah-pool', [CustomerPoolController::class, 'index'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.pools.index');
 
 Route::prefix('admin')
     ->name('admin.')

@@ -1,9 +1,10 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRight, BadgeCheck } from 'lucide-react';
-import { dashboard, register } from '@/routes';
+import { register } from '@/routes';
 
 interface ActivePoolsSectionProps {
     isAuthenticated: boolean;
+    authenticatedHref: string;
 }
 
 const SAMPLE_POOLS = [
@@ -51,8 +52,9 @@ const SAMPLE_POOLS = [
 
 export function ActivePoolsSection({
     isAuthenticated,
+    authenticatedHref,
 }: ActivePoolsSectionProps) {
-    const targetUrl = isAuthenticated ? dashboard.url() : register.url();
+    const targetUrl = isAuthenticated ? authenticatedHref : register.url();
 
     return (
         <section
