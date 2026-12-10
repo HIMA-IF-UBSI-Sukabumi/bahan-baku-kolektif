@@ -56,4 +56,41 @@ class CustomerAddressService
             return $address->refresh();
         });
     }
+
+    public function setDefault(CustomerAddress $address): void
+    {
+        DB::transaction(function () use ($address): void {
+            Customer::query()->whereKey($address->customer_id)->lockForUpdate()->firstOrFail();
+
+            CustomerAddress::query()
+                ->where('customer_id', $address->customer_id)
+                ->whereKeyNot($address->id)
+                ->update(['is_default' => false]);
+
+            $address->update(['is_default' => true]);
+        });
+    }
+
+    public function delete(CustomerAddress $address): void
+    {
+        DB::transaction(function () use ($address): void {
+            Customer::query()->whereKey($address->customer_id)->lockForUpdate()->firstOrFail();
+
+            $wasDefault = (bool) $address->is_default;
+            $customerId = $address->customer_id;
+
+            $address->delete();
+
+            if (! $wasDefault) {
+                return;
+            }
+
+            $replacement = CustomerAddress::query()
+                ->where('customer_id', $customerId)
+                ->orderByDesc('updated_at')
+                ->first();
+
+            $replacement?->update(['is_default' => true]);
+        });
+    }
 }

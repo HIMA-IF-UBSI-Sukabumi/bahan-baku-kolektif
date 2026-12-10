@@ -72,6 +72,14 @@ Route::put('/customer/account/addresses/{address}', [CustomerAddressController::
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.account.addresses.update');
 
+Route::patch('/customer/account/addresses/{address}/make-default', [CustomerAddressController::class, 'setDefault'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.make-default');
+
+Route::delete('/customer/account/addresses/{address}', [CustomerAddressController::class, 'destroy'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.destroy');
+
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])

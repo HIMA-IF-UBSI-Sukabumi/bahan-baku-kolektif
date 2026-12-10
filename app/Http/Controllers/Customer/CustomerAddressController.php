@@ -39,6 +39,28 @@ class CustomerAddressController extends Controller
         return back()->with('success', 'Alamat berhasil disimpan.');
     }
 
+    public function setDefault(
+        Request $request,
+        CustomerAddress $address,
+    ): RedirectResponse {
+        $this->ensureOwnership($request, $address);
+
+        $this->addresses->setDefault($address);
+
+        return back()->with('success', 'Alamat utama diperbarui.');
+    }
+
+    public function destroy(
+        Request $request,
+        CustomerAddress $address,
+    ): RedirectResponse {
+        $this->ensureOwnership($request, $address);
+
+        $this->addresses->delete($address);
+
+        return back()->with('success', 'Alamat dihapus.');
+    }
+
     private function customer(Request $request): Customer
     {
         $user = $request->user();

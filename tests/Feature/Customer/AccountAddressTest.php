@@ -162,3 +162,94 @@ test('addresses appear on the account page for the owning customer', function ()
             ->where('addresses.0.label', 'Rumah')
             ->where('addresses.0.isDefault', true));
 });
+
+test('customer can mark another address as the default', function () {
+    [$user, $customer] = createAddressCustomer();
+    $first = CustomerAddress::query()->create([
+        ...addressPayload(),
+        'customer_id' => $customer->id,
+        'is_default' => true,
+    ]);
+    $second = CustomerAddress::query()->create([
+        ...addressPayload(['label' => 'Kantor']),
+        'customer_id' => $customer->id,
+        'is_default' => false,
+    ]);
+
+    $this->actingAs($user)
+        ->patch(route('customer.account.addresses.make-default', $second))
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    expect($first->fresh()->is_default)->toBeFalse()
+        ->and($second->fresh()->is_default)->toBeTrue()
+        ->and($customer->addresses()->where('is_default', true)->count())->toBe(1);
+});
+
+test('deleting the default address promotes another address to default', function () {
+    [$user, $customer] = createAddressCustomer();
+    $first = CustomerAddress::query()->create([
+        ...addressPayload(),
+        'customer_id' => $customer->id,
+        'is_default' => true,
+    ]);
+    $second = CustomerAddress::query()->create([
+        ...addressPayload(['label' => 'Kantor']),
+        'customer_id' => $customer->id,
+        'is_default' => false,
+    ]);
+
+    $this->actingAs($user)
+        ->delete(route('customer.account.addresses.destroy', $first))
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    expect($first->fresh())->toBeNull()
+        ->and($second->fresh()->is_default)->toBeTrue();
+});
+
+test('deleting the last address leaves the customer with an empty address list', function () {
+    [$user, $customer] = createAddressCustomer();
+    $address = CustomerAddress::query()->create([
+        ...addressPayload(),
+        'customer_id' => $customer->id,
+        'is_default' => true,
+    ]);
+
+    $this->actingAs($user)
+        ->delete(route('customer.account.addresses.destroy', $address))
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    expect($customer->addresses()->count())->toBe(0);
+
+    $this->actingAs($user)
+        ->get(route('customer.account.index', ['tab' => 'alamat']))
+        ->assertInertia(fn (Assert $page) => $page->has('addresses', 0));
+});
+
+test('customer cannot modify another customer address', function () {
+    [$user] = createAddressCustomer('Sari Wulandari', 'sariroti_umkm');
+    [, $otherCustomer] = createAddressCustomer('Orang Lain', 'oranglain');
+    $otherAddress = CustomerAddress::query()->create([
+        ...addressPayload(),
+        'customer_id' => $otherCustomer->id,
+        'is_default' => true,
+    ]);
+
+    $this->actingAs($user)
+        ->put(route('customer.account.addresses.update', $otherAddress), addressPayload(['label' => 'Bajakan']))
+        ->assertNotFound();
+
+    $this->actingAs($user)
+        ->patch(route('customer.account.addresses.make-default', $otherAddress))
+        ->assertNotFound();
+
+    $this->actingAs($user)
+        ->delete(route('customer.account.addresses.destroy', $otherAddress))
+        ->assertNotFound();
+
+    expect($otherAddress->fresh())
+        ->label->toBe('Rumah')
+        ->is_default->toBeTrue();
+});
