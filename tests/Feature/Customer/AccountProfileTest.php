@@ -6,6 +6,8 @@ use App\Models\CustomerAddress;
 use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -158,4 +160,57 @@ test('profile update rejects phone numbers shorter than ten digits', function ()
         ->assertSessionHasErrors('phone');
 
     expect($customer->fresh()->phone)->toBe('081234567890');
+});
+
+test('customer can upload a profile photo and the old file is removed', function () {
+    Storage::fake('public');
+    [$user, $customer] = createAccountCustomer();
+
+    Storage::disk('public')->put('customer/avatars/old.jpg', 'old');
+    $customer->update(['profile_img' => 'customer/avatars/old.jpg']);
+
+    $this->actingAs($user)
+        ->post(route('customer.account.photo.update'), [
+            'photo' => UploadedFile::fake()->image('avatar.jpg', 400, 400),
+        ])
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    $newPath = $customer->fresh()->profile_img;
+
+    expect($newPath)->not->toBeNull()
+        ->and($newPath)->not->toBe('customer/avatars/old.jpg');
+
+    Storage::disk('public')->assertExists($newPath);
+    Storage::disk('public')->assertMissing('customer/avatars/old.jpg');
+});
+
+test('profile photo upload rejects non-image files', function () {
+    Storage::fake('public');
+    [$user, $customer] = createAccountCustomer();
+
+    $this->actingAs($user)
+        ->post(route('customer.account.photo.update'), [
+            'photo' => UploadedFile::fake()->create('dokumen.pdf', 100, 'application/pdf'),
+        ])
+        ->assertSessionHasErrors('photo');
+
+    expect($customer->fresh()->profile_img)->toBeNull();
+});
+
+test('account page exposes avatar url after upload', function () {
+    Storage::fake('public');
+    [$user, $customer] = createAccountCustomer();
+
+    $this->actingAs($user)->post(route('customer.account.photo.update'), [
+        'photo' => UploadedFile::fake()->image('avatar.jpg', 400, 400),
+    ]);
+
+    $path = $customer->fresh()->profile_img;
+
+    $this->actingAs($user)
+        ->get(route('customer.account.index'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('auth.user.avatar_url', Storage::disk('public')->url($path))
+            ->where('profile.avatarUrl', Storage::disk('public')->url($path)));
 });

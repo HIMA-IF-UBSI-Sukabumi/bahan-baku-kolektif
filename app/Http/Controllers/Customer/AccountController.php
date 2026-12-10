@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Customer\UpdateCustomerProfilePhotoRequest;
 use App\Http\Requests\Customer\UpdateCustomerProfileRequest;
 use App\Models\Customer;
 use App\Models\User;
 use App\Services\CustomerAccountService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -47,5 +49,20 @@ class AccountController extends Controller
         ]);
 
         return back()->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    public function updatePhoto(UpdateCustomerProfilePhotoRequest $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        abort_unless($user instanceof User, 403);
+
+        $photo = $request->file('photo');
+
+        abort_unless($photo instanceof UploadedFile, 422);
+
+        $this->account->updatePhoto($user, $photo);
+
+        return back()->with('success', 'Foto profil berhasil diperbarui.');
     }
 }

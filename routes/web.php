@@ -55,6 +55,10 @@ Route::put('/customer/account/profile', [CustomerAccountController::class, 'upda
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.account.profile.update');
 
+Route::post('/customer/account/photo', [CustomerAccountController::class, 'updatePhoto'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.photo.update');
+
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Customer;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -90,6 +91,27 @@ class CustomerAccountService
 
             $user->update(['name' => $data['full_name']]);
         });
+    }
+
+    public function updatePhoto(User $user, UploadedFile $photo): void
+    {
+        $customer = $user->customer;
+
+        abort_unless($customer instanceof Customer, 403);
+
+        $oldPath = $customer->profile_img;
+        $newPath = $photo->store('customer/avatars', 'public');
+
+        $customer->update(['profile_img' => $newPath]);
+
+        if (
+            $oldPath !== null
+            && $oldPath !== ''
+            && $oldPath !== $newPath
+            && filter_var($oldPath, FILTER_VALIDATE_URL) === false
+        ) {
+            Storage::disk('public')->delete($oldPath);
+        }
     }
 
     public function notificationCount(User $user): int
