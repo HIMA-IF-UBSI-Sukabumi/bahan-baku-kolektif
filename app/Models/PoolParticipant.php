@@ -69,13 +69,28 @@ class PoolParticipant extends Model
         return $this->hasMany(PoolParticipantTransaction::class);
     }
 
+    public function latestTransaction(): HasOne
+    {
+        return $this->hasOne(PoolParticipantTransaction::class)->latestOfMany('attempt_number');
+    }
+
     public function deliveries(): HasMany
     {
         return $this->hasMany(Delivery::class);
     }
 
+    public function latestDelivery(): HasOne
+    {
+        return $this->hasOne(Delivery::class)->latestOfMany('attempt_number');
+    }
+
     public function refund(): HasOne
     {
         return $this->hasOne(Refund::class);
+    }
+
+    public function latestRefund(): HasOne
+    {
+        return $this->hasOne(Refund::class)->latestOfMany('requested_at');
     }
 }

@@ -11,7 +11,7 @@ use App\Models\User;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
-function createPoolFixture(array $overrides = []): Pool
+function createExplorePoolFixture(array $overrides = []): Pool
 {
     $supplierUser = User::factory()->create(['role' => UserRole::Supplier]);
     $supplier = Supplier::query()->create([
@@ -71,11 +71,11 @@ test('non-customer users receive forbidden on jelajah pool', function (UserRole 
 test('customer can view active pools from verified suppliers and active products only', function () {
     $customer = User::factory()->create(['role' => UserRole::Customer]);
 
-    $visibleOpen = createPoolFixture(['title' => 'Pool Tepung Terlihat', 'status' => PoolStatus::Open]);
-    $visibleMoq = createPoolFixture(['title' => 'Pool Minyak MOQ', 'status' => PoolStatus::MoqReached]);
-    createPoolFixture(['title' => 'Pool Locked Tersembunyi', 'status' => PoolStatus::Locked]);
-    createPoolFixture(['title' => 'Pool Supplier Pending', 'verification_status' => VerificationStatus::Pending]);
-    createPoolFixture(['title' => 'Pool Produk Nonaktif', 'product_active' => false]);
+    $visibleOpen = createExplorePoolFixture(['title' => 'Pool Tepung Terlihat', 'status' => PoolStatus::Open]);
+    $visibleMoq = createExplorePoolFixture(['title' => 'Pool Minyak MOQ', 'status' => PoolStatus::MoqReached]);
+    createExplorePoolFixture(['title' => 'Pool Locked Tersembunyi', 'status' => PoolStatus::Locked]);
+    createExplorePoolFixture(['title' => 'Pool Supplier Pending', 'verification_status' => VerificationStatus::Pending]);
+    createExplorePoolFixture(['title' => 'Pool Produk Nonaktif', 'product_active' => false]);
 
     $this->actingAs($customer)
         ->get(route('customer.pools.index'))
@@ -108,7 +108,7 @@ test('customer can search and filter pools by category tree, price range, shippi
         'is_active' => true,
     ]);
 
-    $matchingPool = createPoolFixture([
+    $matchingPool = createExplorePoolFixture([
         'title' => 'Tepung Segitiga Biru 25kg',
         'product_name' => 'Tepung Segitiga Biru 25kg',
         'category' => $childCategory,
@@ -118,7 +118,7 @@ test('customer can search and filter pools by category tree, price range, shippi
         'shipping_share' => 100,
     ]);
 
-    createPoolFixture([
+    createExplorePoolFixture([
         'title' => 'Tepung Belum MOQ',
         'product_name' => 'Tepung Belum MOQ',
         'category' => $childCategory,
@@ -128,7 +128,7 @@ test('customer can search and filter pools by category tree, price range, shippi
         'shipping_share' => 100,
     ]);
 
-    createPoolFixture([
+    createExplorePoolFixture([
         'title' => 'Tomat Segar 10kg',
         'product_name' => 'Tomat Segar 10kg',
         'category' => $otherCategory,
@@ -157,7 +157,7 @@ test('customer can search and filter pools by category tree, price range, shippi
 test('customer can sort pools by savings and progress', function () {
     $customer = User::factory()->create(['role' => UserRole::Customer]);
 
-    $lowSavingsHighProgress = createPoolFixture([
+    $lowSavingsHighProgress = createExplorePoolFixture([
         'title' => 'Pool Progres Tinggi',
         'retail_price' => 100000,
         'pool_price' => 90000,
@@ -165,7 +165,7 @@ test('customer can sort pools by savings and progress', function () {
         'current_quantity' => 80,
     ]);
 
-    $highSavingsLowProgress = createPoolFixture([
+    $highSavingsLowProgress = createExplorePoolFixture([
         'title' => 'Pool Hemat Tinggi',
         'retail_price' => 100000,
         'pool_price' => 60000,
