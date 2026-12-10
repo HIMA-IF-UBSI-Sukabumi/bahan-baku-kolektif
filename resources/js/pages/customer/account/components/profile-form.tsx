@@ -100,13 +100,22 @@ export function ProfileForm({ profile }: ProfileFormProps) {
                     >
                         Username
                     </label>
-                    <input
-                        id="account-username"
-                        type="text"
-                        value={profile.username}
-                        readOnly
-                        className={readOnlyInputClass}
-                    />
+                    <div className="relative flex items-center">
+                        <input
+                            id="account-username"
+                            type="text"
+                            value={profile.username}
+                            readOnly
+                            className={`${readOnlyInputClass} pr-10`}
+                        />
+                        <Lock
+                            className="absolute right-3 size-4 text-light-on-surface-variant"
+                            aria-hidden="true"
+                        />
+                    </div>
+                    <p className="font-body text-body-sm text-light-on-surface-variant">
+                        Username akun tidak dapat diubah di sini
+                    </p>
                 </div>
             </div>
 
