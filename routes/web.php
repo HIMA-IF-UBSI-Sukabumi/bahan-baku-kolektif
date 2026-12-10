@@ -1,11 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OperationalMonitoringController;
+use App\Http\Controllers\Admin\SupplierVerificationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\LandingPageController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', LandingPageController::class)->name('home');
 
 Route::get('/register', [RegisterController::class, 'create'])
     ->middleware('guest')
@@ -25,12 +31,42 @@ Route::inertia('/forgot-password', 'login/forgot-password')
     ->middleware('guest')
     ->name('password.request');
 
-Route::inertia('/dashboard', 'dashboard')
-    ->middleware('auth')
+// Admin-only for now. Customer/Supplier dashboards will get their own route.
+Route::get('/dashboard', DashboardController::class)
+    ->middleware(['auth', 'role:ADMIN'])
     ->name('dashboard');
 
 Route::inertia('/customer/layout-preview', 'customer/layout-preview')
     ->name('customer.layout-preview');
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:ADMIN'])
+    ->group(function () {
+        Route::get('/categories', [CategoryController::class, 'index'])
+            ->name('categories.index');
+        Route::post('/categories', [CategoryController::class, 'store'])
+            ->name('categories.store');
+        Route::put('/categories/{category}', [CategoryController::class, 'update'])
+            ->name('categories.update');
+        Route::patch('/categories/{category}/status', [CategoryController::class, 'toggleActive'])
+            ->name('categories.status');
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+            ->name('categories.destroy');
+        Route::get('/operational-monitoring', [OperationalMonitoringController::class, 'index'])
+            ->name('operational-monitoring.index');
+        Route::get('/operational-monitoring/{section}/export', [OperationalMonitoringController::class, 'export'])
+            ->whereIn('section', ['pools', 'transactions', 'deliveries', 'refunds', 'payouts'])
+            ->name('operational-monitoring.export');
+        Route::get('/supplier-verification', [SupplierVerificationController::class, 'index'])
+            ->name('supplier-verification.index');
+        Route::post('/supplier-verification/{supplier}/approve', [SupplierVerificationController::class, 'approve'])
+            ->name('supplier-verification.approve');
+        Route::post('/supplier-verification/{supplier}/reject', [SupplierVerificationController::class, 'reject'])
+            ->name('supplier-verification.reject');
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users.index');
+    });
 
 Route::post('/logout', LogoutController::class)
     ->middleware('auth')

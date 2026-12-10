@@ -99,7 +99,7 @@ database/
 resources/
 ├── css/app.css               # Token Tailwind v4 @theme + Inter (Autumn Harvest)
 ├── js/
-│   ├── pages/                # Inertia page components (lowercase, cth: pools/Index.tsx)
+│   ├── pages/                # Inertia page components (lowercase, cth: pools/index.tsx)
 │   ├── components/           # Komponen UI reusable hasil ekstraksi sticker sheet
 │   ├── layouts/              # Persistent layouts (AppLayout, GuestLayout)
 │   ├── types/                # PageProps, model types, global.d.ts
@@ -139,6 +139,13 @@ system-design.md              # Design system otoritatif
 6. Flash message: baca dari props yang memang di-share (saat ini belum ada `flash` — tambahkan di middleware bila diperlukan). Tipe `unknown` harus dicek sebelum dirender.
 7. Route: gunakan hasil Wayfinder (`resources/js/wayfinder/`), bukan URL hardcode dan bukan Ziggy.
 8. Ikuti token Autumn Harvest: `rounded-xl` (12px) untuk button/input/pool card, `rounded-2xl` (16px) untuk panel, `150ms ease-out` untuk state change, border `#FDE68A`, shadow halus. Hormati `prefers-reduced-motion`.
+9. **Gaya penulisan & struktur folder halaman (`resources/js/pages/`)**:
+   - Gunakan huruf kecil penuh (`index.tsx`) untuk entry page di dalam folder fitur (contoh: `login/index.tsx`, `register/index.tsx`, `landing/index.tsx`), serta kebab-case untuk semua file subkomponen dan custom hook di dalamnya (`components/login-card.tsx`, `use-login-form.ts`).
+   - File `index.tsx` bertindak sebagai orchestrator tipis yang hanya merangkai `<Head>`, layout/section, dan props ke komponen di `./components/`, dengan `export default function NamaHalaman(...)`.
+   - Subkomponen di `./components/` dan custom hook menggunakan **named export** (`export function NamaKomponen(...)`) dengan interface props lokal yang eksplisit.
+   - Ikon menggunakan `lucide-react` sesuai standar `Iconography` di `system-design.md` (`strokeWidth={2}` / default Lucide).
+10. File index.tsx harus clean dan tidak berisi logic, hanya render halaman. Jika ada component reusable maka pisahkan ke components folder pada root folder index.tsx yang sama.
+11. Styling tailwind harus selalu mobile-first.
 
 ---
 

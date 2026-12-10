@@ -159,8 +159,8 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
 </head>
 <body class="bg-warm-cream text-warm-brown font-body antialiased">
   <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -170,7 +170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="px-gutter-md h-16 flex items-center justify-between gap-2">
         <a href="#" class="flex items-center gap-2 text-warm-brown min-w-0">
           <span class="w-8 h-8 rounded bg-pale-cream border border-card-border flex items-center justify-center text-harvest-amber shrink-0">
-            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+            <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
           </span>
           <span class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">BahanBakuKolektif</span>
         </a>
@@ -183,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- COMPONENT: button-icon -->
           <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown hover:bg-pale-cream transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -210,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-3 pt-1">
             <a href="#pool-aktif" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg hover:bg-warm-brown transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_basket</span>
+              <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
               <span data-design-text-token="label-lg">Mulai Gabung Pool</span>
             </a>
 
@@ -222,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col gap-3">
           <div class="rounded-lg overflow-hidden border border-card-border bg-pale-cream">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSwmGcO-F7Bx28cBpdHBoPGmD7xcoJA3XW41SFUr4YYVlIKPlRRylhDkdi-mZJrQ71fa-bIOgn6mLIfk8Ax3q-lD9Ikr7XscPKzxCIpZykHKUhKh5qc0Rs9KNYVXPZZwFCsa_hxuzLvnjrCKSJGyhE_HyoZn_uiYKI2wBvCQqO2zAxzXLzle3C6_8FkocJio01j9G_lVayfOfcSTH-bNiEVS-JI48oVFJT7bPJX-4l_KVIc4WWAicUar88d8zdMicq" alt="Kolase bahan baku kuliner segar: tepung terigu, minyak goreng, rempah, dan sayuran" class="w-full h-56 object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfenhv7nO7NhFgZHkJTw1wK-5w-xjxKYExVMavkRKEjm0AX76JSwHh-9HWl7iZgaScxam6eAFhtzK4sM_yP_AYsfqLJMkGlhP33qLYAgutMlmWHTu9y3wi8d6LPYCFFDizqdLrBLYTmqbR1OBlsQmcwAoqXtLcJWVcZrhePuc1pY2FkZLMe_Mj_yMx7rqwujHVkvONYHVR92qvxPrlTylF-alJX2cdkmDZXgiOH3NiPEJ6kHkdK7EeIWPnLMXvD7d3-g" alt="Kolase bahan baku kuliner segar: tepung terigu, minyak goreng, rempah, dan sayuran" class="w-full h-56 object-cover">
           </div>
 
           <!-- Pool Preview Card -->
@@ -252,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-pale-cream border-y border-card-border px-gutter-md py-6 flex flex-col gap-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">savings</span>
+            <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
           </div>
           <div>
             <p class="font-body text-title-md text-warm-brown tabular-nums" data-design-text-token="title-md">Hemat hingga 30%</p>
@@ -262,7 +262,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
           </div>
           <div>
             <p class="font-body text-title-md text-warm-brown tabular-nums" data-design-text-token="title-md">124 Pool Aktif</p>
@@ -272,7 +272,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-card-border flex items-center justify-center text-savings-green shrink-0">
-            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <i data-lucide="badge-check" class="w-5 h-5" aria-hidden="true"></i>
           </div>
           <div>
             <p class="font-body text-title-md text-warm-brown tabular-nums" data-design-text-token="title-md">85+ Supplier Terverifikasi</p>
@@ -291,7 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-3">
           <div class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_search</span>
+              <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div class="flex flex-col gap-1">
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">1. Pilih pool produk</h3>
@@ -301,7 +301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div class="flex flex-col gap-1">
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">2. Bayar &amp; amankan kuota</h3>
@@ -311,7 +311,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory</span>
+              <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div class="flex flex-col gap-1">
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">3. Pool tercapai MOQ lalu ditutup supplier</h3>
@@ -321,7 +321,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div class="flex flex-col gap-1">
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">4. Bahan baku dikirim ke alamatmu</h3>
@@ -331,7 +331,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex items-center gap-2 px-3.5 py-2.5 rounded bg-pale-cream border border-card-border">
-          <span class="material-symbols-outlined text-savings-green text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-savings-green shrink-0" aria-hidden="true"></i>
           <p class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">Jika pengiriman gagal, dana dikembalikan otomatis.</p>
         </div>
       </section>
@@ -347,7 +347,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 1 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-card-border rounded-md overflow-hidden flex flex-col">
             <div class="relative h-40 bg-pale-cream overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvhGwayzfCJ6u3yNPsYRmA0Ur9F0BiukFWV6NdrVaJ0RSF5mz0y4S2-bhOum-ng9b_yc7hcdvQcbgVuEHffCjcwUlV6RAzqFhJk8Fi8EYOMGycCEjV6x0--BlTneEC6_dhXP1IlQS_R7_1VqcSwj8zyWcmaWuCJxtMSHfg_sUVkoOeflZ-6V7DkAvCF3iXdkUzzjnFDx0ZLf3dY9ZdlRQLzlRMtu_0mmUBw7OeMiwcYOBHtMA2oFM2wF9F" alt="Tepung Terigu Protein Tinggi 25kg" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Protein Tinggi 25kg" class="w-full h-full object-cover">
               <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums">
                 <span data-design-text-token="label-sm">Hemat 20%</span>
               </span>
@@ -356,7 +356,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-1">
                 <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Tepung Terigu Protein Tinggi 25kg</h3>
                 <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-                  <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
                   <p class="font-body text-body-sm" data-design-text-token="body-sm">CV Sumber Pangan Jaya</p>
                 </div>
               </header>
@@ -382,7 +382,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 2 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-card-border rounded-md overflow-hidden flex flex-col">
             <div class="relative h-40 bg-pale-cream overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM9cj4YUZq-2WNGX-XgYJi2tP1-HsMCmjKtGD6c_mbPn3ZdZYxwVueJCxU-fIkcGjqYjTQITU4lpz5nthfHE737qDvzQ9EZDTQoXJqkZZX4KXynUUv5d4PzT2i4zMTsAs-ZxSVxV8Ko6G67VYo60KyGQ863BFkNXyHdpZR0RkzK0jrz-2aG-Sy9HXVylzNdtZCR_ggtKEpN6goq0631YoqwlOAVjrIh4S6iATRc5chbbqghlDutRfQ6sbKZQ" alt="Minyak Goreng Sawit Jerigen 18L" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMY2YvezizFCPkMDd5AzYBef3TdsN9pFOWr8KLCN-icxv2JOHE6umqgGq7TULCG-13zXm5RXEEBkj6r065M6ixK3ikDp6LY1c-Uk42_UjDioT-XWViOXp-U_rfMDtepAiF0Pjkw4bK1OLhyLpk2ei3Kvpr0OpUABmh86wFk_eZZgDJQ7KcXYzGrYs6Xd_5yoFD7jeQyswsdQM_eMF8WmR4VI0B40EtlRnunh13a6_jGZseUTRIrugruBXZ" alt="Minyak Goreng Sawit Jerigen 18L" class="w-full h-full object-cover">
               <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums">
                 <span data-design-text-token="label-sm">Hemat 18%</span>
               </span>
@@ -391,7 +391,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-1">
                 <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Minyak Goreng Sawit Jerigen 18L</h3>
                 <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-                  <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
                   <p class="font-body text-body-sm" data-design-text-token="body-sm">PT Sawit Makmur Sentosa</p>
                 </div>
               </header>
@@ -417,7 +417,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 3 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-card-border rounded-md overflow-hidden flex flex-col">
             <div class="relative h-40 bg-pale-cream overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQPU3R1lsW_CZcFZ2hwka9IlKd7j9Z1mhiVFsXN6GRGTBetCMP3OHOfewBTipyMttOxopI8jqA8Sac3Dtq7OuYhdkAa5YWZ-_cQuTPPoMdH-8fqjOcEAL7VcpL747W7OffHgYTB2wZWTgHadZEDiI7ty8L6Xc4_3x0hjWXO-Zcg8R5R80FtH79ORp26F36BQZEOhxIoqW2iRHbdfM3a2Ds75npcjjRu7azx1f8hNJIwn9jW2tg30gwopIf" alt="Bawang Merah Brebes Grade A" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3QaHnOAFmQDVFy7s4tihIm98FuSgFE6SPpMputviW__ac-Iw6DUOLfmFzuPpZUvnDYDbybli0fZuWejERD01b3C4xTrZ_DIWDEmON6aiBSOZIRm_z4Lo8U2KnPF-4FyQEduRVxtWz2UW0l_vrNgYKjSmnIC4vbn53qwmfvbByq7cCRtOT_pGo11NV83Ls2Jugdxo4LxgH0dZT-WN__xj5wxPuoqf-GLOWiEgE3gA8bhnQFSTjlF-y3dw2" alt="Bawang Merah Brebes Grade A" class="w-full h-full object-cover">
               <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums">
                 <span data-design-text-token="label-sm">Hemat 24%</span>
               </span>
@@ -426,7 +426,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-1">
                 <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Bawang Merah Brebes Grade A</h3>
                 <div class="flex items-center gap-1.5 text-light-on-surface-variant">
-                  <span class="material-symbols-outlined text-body-sm text-savings-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
                   <p class="font-body text-body-sm" data-design-text-token="body-sm">Koperasi Tani Brebes</p>
                 </div>
               </header>
@@ -461,7 +461,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 gap-3">
           <article class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+              <i data-lucide="tag" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div>
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Harga lebih murah</h3>
@@ -471,7 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div>
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Ongkir dibagi</h3>
@@ -481,7 +481,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-warm-brown shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div>
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Pembayaran aman</h3>
@@ -491,7 +491,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-container-lowest border border-card-border rounded-md p-4 flex items-start gap-3">
             <span class="w-9 h-9 rounded bg-pale-cream border border-card-border flex items-center justify-center text-savings-green shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+              <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
             </span>
             <div>
               <h3 class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">Refund otomatis jika gagal kirim</h3>
@@ -509,7 +509,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Buat produk dan buka pool kolektif dengan MOQ pilihan Anda. Jangkau puluhan UMKM kuliner dalam satu pengiriman terjadwal.
           </p>
           <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg hover:bg-amber-hover transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Daftar Sebagai Supplier</span>
           </button>
         </div>
@@ -524,7 +524,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               &#34;Sejak gabung pool tepung dan gula tiap minggu, HPP roti kami turun hampir 18%. Tidak perlu sewa gudang besar.&#34;
             </p>
             <div class="flex items-center gap-3">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvMXpPM0388Hrp4pSGg3QaHUZeZf9sAoI9xxc1fLOIiGka8xZV4T9tVmpU2-gHl96sgktRtQW2j_FYFsJgU9UKXt0lqR1ZstAbIcRDj1mT8kl5bS_YxhP7ylor_4CbhrrDnNjYFVTsNw4u43CjWXfTS3Nrx89t6WLzO7GZ-unTI0_3yrB-umtN4l8f0xyZjXSc-uKMD2Cj724FoOnqKJH2c3w4z8cY7OIE4R2SsNkkOdknEB0" alt="Sari Wulandari" class="w-9 h-9 rounded-full object-cover border border-card-border">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx9KA0OFJNts_i_sFCr8ayRse7voXH8qRTce1Gu6MxwU5vuYdUNiRjxNGDMxjVUDZUw3O92LJChtSeiUEi4b-xE-IOFGQdXM9MO9pDrpsrwgHrMiUzWlC0OX-f8yRpdIyDMUJRddhudD35_9G_5fOsJ2uM-O38A2TtsAFyqhYvrJCpHlFynQXKyl8cYNtTQdcaFvwAPLPsf6grGEiz5zA1FBqEd1I6t9du2R3MBlo5Ryi5P1Q" alt="Sari Wulandari" class="w-9 h-9 rounded-full object-cover border border-card-border">
               <div>
                 <p class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Sari Wulandari</p>
                 <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dapur Roti Sari, Bandung</p>
@@ -537,7 +537,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               &#34;Minyak goreng dan bawang merah datang serentak sesuai jadwal. Ongkirnya jauh lebih ringan karena patungan.&#34;
             </p>
             <div class="flex items-center gap-3">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIlYEUVqILB8Y05YrnA8rbLFejkolIXS1Ivo87klT5NBUjNlcq6C5A0qZ9-J1vedEVu2MMdtE5ydtvJSoLl3x1HzSw7BSBmiLheopfbzbyhml3Cd_qpDftg9YCMKdxA8vThsm4_FvQuHgxcOyTIvQHGx2H4zEUqcqWdw8hBw2d1Vt-Oocvf7zZ_ipVAP9D0chZLRVYlllWxC2VBiBqk8W7-k0Bc8YLFmbOERU00wyEcMJ_9A" alt="Budi Santoso" class="w-9 h-9 rounded-full object-cover border border-card-border">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1BYsiqcqjHfBepkr0mNXniuQXzb3A_DBRDAjaIzIJ4SJuHbz3TilxIm4uZJEAE_YZVcWMkoWj_chnBOVt6UvzTHS1E6YfVk-ylqd8Adq9f3X1-6kkMAiEPfEgY7U-85tsTSHETBMQ9DRM71ESnRWet39b-QupXi-zmNvtt6PIOulpHh1Yw2uPsW2cyKO_uBy7Alpleejt3_wJFcj0-5ydpYULQrnOb6PexXJiAp9knWbyd9E" alt="Budi Santoso" class="w-9 h-9 rounded-full object-cover border border-card-border">
               <div>
                 <p class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Budi Santoso</p>
                 <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Katering Nusantara, Bekasi</p>
@@ -553,7 +553,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <details class="group bg-light-surface-container-lowest border border-card-border rounded-md" open>
               <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer list-none font-body text-title-md text-warm-brown">
                 <span data-design-text-token="title-md">Bagaimana jika MOQ tidak tercapai?</span>
-                <span class="material-symbols-outlined text-warm-brown group-open:rotate-180 transition-transform duration-state-change ease-state-change shrink-0" aria-hidden="true">expand_more</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-warm-brown group-open:rotate-180 transition-transform duration-state-change ease-state-change shrink-0" aria-hidden="true"></i>
               </summary>
               <div class="px-4 pb-4 pt-2 border-t border-card-border">
                 <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
@@ -565,7 +565,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <details class="group bg-light-surface-container-lowest border border-card-border rounded-md">
               <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer list-none font-body text-title-md text-warm-brown">
                 <span data-design-text-token="title-md">Bagaimana pembagian ongkirnya?</span>
-                <span class="material-symbols-outlined text-warm-brown group-open:rotate-180 transition-transform duration-state-change ease-state-change shrink-0" aria-hidden="true">expand_more</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-warm-brown group-open:rotate-180 transition-transform duration-state-change ease-state-change shrink-0" aria-hidden="true"></i>
               </summary>
               <div class="px-4 pb-4 pt-2 border-t border-card-border">
                 <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
@@ -593,7 +593,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
           <span class="w-7 h-7 rounded bg-harvest-amber flex items-center justify-center text-on-harvest-amber">
-            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+            <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
           </span>
           <span class="font-headline text-title-md text-on-warm-brown" data-design-text-token="title-md">BahanBakuKolektif</span>
         </div>
@@ -638,6 +638,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     })();
   </script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 
 
 </body></html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Pool (Supplier) — BahanBakuKolektif</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-brown': '#78350F',
+        'on-warm-brown': '#FFFBEB',
+        'medium-brown': '#92400E',
+        'pale-cream': '#FFFBEB',
+        'warm-cream': '#FEF3C7',
+        'harvest-amber': '#D97706',
+        'amber-hover': '#B45309',
+        'amber-accent': '#FBBF24',
+        'on-harvest-amber': '#2A2A2A',
+        'amber-gold': '#F59E0B',
+        'on-amber-gold': '#71320E',
+        'card-border': '#FDE68A',
+        'pool-red': '#B91C1C',
+        'savings-green': '#15803D',
+        'savings-bg': '#DCFCE7',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#991B1B',
+        'info-blue': '#1E40AF',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#78350F',
+        'light-secondary': '#78350F',
+        'light-on-secondary': '#FFFBEB',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEE2E2',
+        'light-on-tertiary-container': '#991B1B',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FEF3C7',
+        'light-on-background': '#78350F',
+        'light-surface': '#FFFBEB',
+        'light-surface-dim': '#FDE68A',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBEB',
+        'light-surface-container': '#FEF3C7',
+        'light-surface-container-high': '#FDE68A',
+        'light-surface-container-highest': '#FBBF24',
+        'light-on-surface': '#78350F',
+        'light-surface-variant': '#FFFBEB',
+        'light-on-surface-variant': '#92400E',
+        'light-outline': '#D97706',
+        'light-outline-variant': '#FDE68A',
+        'light-inverse-surface': '#78350F',
+        'light-inverse-on-surface': '#FFFBEB',
+        'light-inverse-primary': '#FBBF24',
+        'light-shadow': '#78350F',
+        'light-scrim': '#78350F',
+        'dark-primary': '#FFB77D',
+        'dark-on-primary': '#4D2600',
+        'dark-primary-container': '#D97707',
+        'dark-on-primary-container': '#432000',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#76330D',
+        'dark-on-secondary-container': '#FC9E6F',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-tertiary-container': '#FF5449',
+        'dark-on-tertiary-container': '#5B0004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A120B',
+        'dark-on-background': '#F2DFD3',
+        'dark-surface': '#1A120B',
+        'dark-surface-dim': '#1A120B',
+        'dark-surface-bright': '#42372F',
+        'dark-surface-container-lowest': '#150C06',
+        'dark-surface-container-low': '#231A13',
+        'dark-surface-container': '#271E16',
+        'dark-surface-container-high': '#322820',
+        'dark-surface-container-highest': '#3E332B',
+        'dark-on-surface': '#F2DFD3',
+        'dark-surface-variant': '#554336',
+        'dark-on-surface-variant': '#DBC2B0',
+        'dark-outline': '#A38C7C',
+        'dark-outline-variant': '#554336',
+        'dark-inverse-surface': '#F2DFD3',
+        'dark-inverse-on-surface': '#392E26',
+        'dark-inverse-primary': '#904D00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }</style>
+</head>
+<body class="bg-warm-cream text-warm-brown font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Sidebar (Dark Brown #78350F) -->
+  <aside class="hidden lg:flex w-72 shrink-0 bg-warm-brown text-on-warm-brown min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-5 py-5 border-b border-amber-hover/40 flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded bg-harvest-amber text-on-harvest-amber flex items-center justify-center shrink-0">
+          <i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-on-warm-brown" data-design-text-token="title-md">BahanBakuKolektif</span>
+          <span class="font-body text-label-sm text-amber-accent" data-design-text-token="label-sm">Portal Supplier</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Supplier" class="py-4 flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#produk-saya" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Produk Saya</span>
+        </a>
+        <a href="#pool-saya" aria-current="page" class="flex items-center gap-3 px-5 py-3 bg-amber-hover/40 border-l-4 border-amber-accent text-on-warm-brown font-body text-label-lg">
+          <i data-lucide="layers" class="w-4 h-4 text-amber-accent" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Pool Saya</span>
+        </a>
+        <a href="#pengiriman" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Pengiriman</span>
+        </a>
+        <a href="#keputusan-kirim-ulang" class="flex items-center justify-between gap-2 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg whitespace-nowrap">
+          <span class="flex items-center gap-3 min-w-0">
+            <i data-lucide="rotate-ccw" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Keputusan Kirim Ulang</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-pool-red text-light-on-tertiary font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">2</span>
+        </a>
+        <a href="#kurir-saya" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Kurir Saya</span>
+        </a>
+        <a href="#payout" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Payout</span>
+        </a>
+        <a href="#profil-usaha" class="flex items-center gap-3 px-5 py-3 border-l-4 border-transparent text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+          <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Profil Usaha</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-amber-hover/40">
+      <a href="#keluar" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-warm-brown hover:bg-amber-hover/30 font-body text-label-lg">
+        <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg">Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-pale-cream border-b border-card-border">
+      <div class="px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="#pool-saya" class="inline-flex items-center gap-1 font-body text-label-lg text-light-on-surface-variant hover:text-warm-brown whitespace-nowrap">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Pool Saya</span>
+          </a>
+          <span class="text-light-on-surface-variant">/</span>
+          <h1 class="font-headline text-title-lg text-warm-brown whitespace-nowrap" data-design-text-token="title-lg">Buat Pool Baru</h1>
+        </div>
+
+        <div class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-lowest border border-card-border shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1BYsiqcqjHfBepkr0mNXniuQXzb3A_DBRDAjaIzIJ4SJuHbz3TilxIm4uZJEAE_YZVcWMkoWj_chnBOVt6UvzTHS1E6YfVk-ylqd8Adq9f3X1-6kkMAiEPfEgY7U-85tsTSHETBMQ9DRM71ESnRWet39b-QupXi-zmNvtt6PIOulpHh1Yw2uPsW2cyKO_uBy7Alpleejt3_wJFcj0-5ydpYULQrnOb6PexXJiAp9knWbyd9E" alt="CV Sumber Pangan Jaya" class="w-7 h-7 rounded-full object-cover border border-card-border shrink-0">
+          <span class="font-body text-label-lg text-warm-brown whitespace-nowrap" data-design-text-token="label-lg">CV Sumber Pangan Jaya</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 flex flex-col gap-6">
+
+      <!-- 4-Step Wizard Indicator -->
+      <nav aria-label="Langkah Pembuatan Pool" class="bg-light-surface-container-lowest border border-card-border rounded-lg p-3 shadow-sm">
+        <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <li>
+            <button type="button" data-step-btn="1" class="w-full px-3 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="whitespace-nowrap" data-design-text-token="label-lg">1. Produk</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step-btn="2" class="w-full px-3 py-2.5 rounded bg-pale-cream text-warm-brown border border-card-border font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="whitespace-nowrap" data-design-text-token="label-lg">2. Harga &amp; Kuantitas</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step-btn="3" class="w-full px-3 py-2.5 rounded bg-pale-cream text-warm-brown border border-card-border font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="whitespace-nowrap" data-design-text-token="label-lg">3. Jadwal &amp; Ongkir</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step-btn="4" class="w-full px-3 py-2.5 rounded bg-pale-cream text-warm-brown border border-card-border font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <i data-lucide="clipboard-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="whitespace-nowrap" data-design-text-token="label-lg">4. Tinjau</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Two-Column Workspace: Left Form, Right Live Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Wizard Steps -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+
+          <!-- STEP 1: PRODUK -->
+          <section data-step-panel="1" class="bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">1. Pilih Produk &amp; Detail Pool</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Satu pool hanya berlaku untuk satu produk aktif dari katalogmu.</p>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Pilih Produk</span>
+              <div class="grid grid-cols-1 gap-3">
+                <!-- Selected Product -->
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-lg border-2 border-harvest-amber bg-pale-cream cursor-pointer">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <input type="radio" name="selected-product" value="tepung" checked class="text-harvest-amber focus:ring-harvest-amber shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-14 h-14 rounded object-cover border border-card-border shrink-0">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Tepung Terigu Protein Tinggi 25 kg</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Harga Retail: Rp 285.000 / karung • Stok: 500 kg</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm shrink-0" data-design-text-token="label-sm">Dipilih</span>
+                </label>
+
+                <!-- Option 2 -->
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-card-border bg-light-surface-container-lowest hover:bg-pale-cream cursor-pointer">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <input type="radio" name="selected-product" value="minyak" class="text-harvest-amber focus:ring-harvest-amber shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMY2YvezizFCPkMDd5AzYBef3TdsN9pFOWr8KLCN-icxv2JOHE6umqgGq7TULCG-13zXm5RXEEBkj6r065M6ixK3ikDp6LY1c-Uk42_UjDioT-XWViOXp-U_rfMDtepAiF0Pjkw4bK1OLhyLpk2ei3Kvpr0OpUABmh86wFk_eZZgDJQ7KcXYzGrYs6Xd_5yoFD7jeQyswsdQM_eMF8WmR4VI0B40EtlRnunh13a6_jGZseUTRIrugruBXZ" alt="Minyak Goreng Sawit 18L" class="w-14 h-14 rounded object-cover border border-card-border shrink-0">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Minyak Goreng Sawit 18L</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Harga Retail: Rp 320.000 / jerigen • Stok: 95 jerigen</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Option 3 -->
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-card-border bg-light-surface-container-lowest hover:bg-pale-cream cursor-pointer">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <input type="radio" name="selected-product" value="beras" class="text-harvest-amber focus:ring-harvest-amber shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXi-Cy7Zg1v30aUBn9fy_YAySAGdJUZz8cpeNEZxNEv9IwbnRzfnuOXtN7f3XYdMHYfvGcEVmtRikm6BumJVxOoiD3FoQMnJIhPhCSGRtMwQr9WtNzD0B6hJFQ5fh6r0QTFbCyk-oLItVwjv2i0FDGnNEslq7xCjeGsWeRdWLwel6Cr-ljM5ZBuKZKnJ4qBL2x42Q-s0idcYhhlnpkh_jN51mRFQt6Oh2MJWooUFvUk2WdnAoCEcJomL4C" alt="Beras Pandan Wangi 25 kg" class="w-14 h-14 rounded object-cover border border-card-border shrink-0">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Beras Pandan Wangi 25 kg</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Harga Retail: Rp 350.000 / karung • Stok: 240 karung</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="pool-title" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Judul Pool</label>
+              <input id="pool-title" type="text" value="Pool Tepung Terigu Cakra Kembar 25 kg — Batch Desember" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="pool-desc" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Deskripsi Pool</label>
+              <textarea id="pool-desc" rows="3" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">Pengiriman langsung dari gudang utama Jakarta Barat. Kualitas fresh produksi bulan ini, cocok untuk bakery dan UMKM roti.</textarea>
+            </div>
+
+            <div class="flex items-center justify-end pt-2 border-t border-card-border">
+              <button type="button" data-next-step="2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg">
+                <span data-design-text-token="label-lg">Lanjut ke Harga &amp; Kuantitas</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 2: HARGA & KUANTITAS -->
+          <section data-step-panel="2" class="hidden bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">2. Harga &amp; Kuantitas</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tentukan harga grosir kolektif, MOQ, dan target maksimal pool.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="font-body text-label-lg text-warm-brown flex items-center gap-1.5">
+                  <span data-design-text-token="label-lg">Harga Retail (Snapshot)</span>
+                  <i data-lucide="lock" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+                </label>
+                <div class="px-3.5 py-2.5 rounded border border-card-border bg-pale-cream text-light-on-surface-variant font-body text-body-md tabular-nums">
+                  Rp 285.000
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Disimpan sebagai harga pembanding saat pool dibuka.</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="pool-price" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Harga Pool (Rp)</label>
+                  <span id="discount-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-savings-bg text-savings-green font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Hemat 20%</span>
+                  </span>
+                </div>
+                <input id="pool-price" type="number" value="228000" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md tabular-nums focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+                <span class="font-body text-body-sm text-savings-green" data-design-text-token="body-sm">Customer hemat Rp 57.000 per karung.</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="pool-moq" class="font-body text-label-lg text-warm-brown flex items-center gap-1.5">
+                  <span data-design-text-token="label-lg">MOQ (kuantitas minimum agar pool diproses)</span>
+                  <i data-lucide="help-circle" class="w-4 h-4 text-light-on-surface-variant cursor-help" title="Jika total pesanan mencapai MOQ sebelum deadline, pool akan diproses dan dikirim." aria-hidden="true"></i>
+                </label>
+                <input id="pool-moq" type="number" value="50" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md tabular-nums focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Batas minimal agar pengiriman berjalan.</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="pool-target" class="font-body text-label-lg text-warm-brown flex items-center gap-1.5">
+                  <span data-design-text-token="label-lg">Target Kuantitas</span>
+                  <i data-lucide="help-circle" class="w-4 h-4 text-light-on-surface-variant cursor-help" title="Kapasitas maksimal unit yang dapat dipesan dalam pool ini. Harus minimal sama dengan MOQ." aria-hidden="true"></i>
+                </label>
+                <input id="pool-target" type="number" value="100" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md tabular-nums focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Target minimal harus sama dengan MOQ (50).</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-pale-cream border border-card-border flex items-center gap-2.5">
+              <i data-lucide="package" class="w-4 h-4 text-harvest-amber" aria-hidden="true"></i>
+              <span class="font-body text-body-sm text-warm-brown tabular-nums" data-design-text-token="body-sm">Stok produk: <strong>500 kg</strong> tersedia di gudang untuk dialokasikan.</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-card-border">
+              <button type="button" data-prev-step="1" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-lg">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Kembali</span>
+              </button>
+              <button type="button" data-next-step="3" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg">
+                <span data-design-text-token="label-lg">Lanjut ke Jadwal &amp; Ongkir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 3: JADWAL & ONGKIR -->
+          <section data-step-panel="3" class="hidden bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">3. Jadwal &amp; Ongkir</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Atur masa aktif pool, pembagian subsidi ongkir, dan kurir yang tersedia.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="pool-start" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Mulai</label>
+                <input id="pool-start" type="datetime-local" value="2026-12-09T08:00" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md tabular-nums">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="pool-deadline" class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Deadline</label>
+                <input id="pool-deadline" type="datetime-local" value="2026-12-12T23:59" class="w-full px-3.5 py-2.5 rounded border border-card-border bg-light-surface-container-lowest text-warm-brown font-body text-body-md tabular-nums">
+              </div>
+            </div>
+
+            <!-- Segmented Control: Ongkir yang ditanggung supplier -->
+            <div class="flex flex-col gap-2.5">
+              <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Ongkir yang ditanggung supplier</span>
+              <div class="grid grid-cols-5 gap-2 p-1.5 rounded-lg bg-pale-cream border border-card-border" role="radiogroup" aria-label="Persentase ongkir ditanggung supplier">
+                <button type="button" data-ongkir="0" class="py-2 rounded font-body text-label-lg text-warm-brown hover:bg-warm-cream tabular-nums">0%</button>
+                <button type="button" data-ongkir="25" class="py-2 rounded font-body text-label-lg text-warm-brown hover:bg-warm-cream tabular-nums">25%</button>
+                <button type="button" data-ongkir="50" class="py-2 rounded font-body text-label-lg bg-harvest-amber text-on-harvest-amber tabular-nums">50%</button>
+                <button type="button" data-ongkir="75" class="py-2 rounded font-body text-label-lg text-warm-brown hover:bg-warm-cream tabular-nums">75%</button>
+                <button type="button" data-ongkir="100" class="py-2 rounded font-body text-label-lg text-warm-brown hover:bg-warm-cream tabular-nums">100%</button>
+              </div>
+
+              <!-- Explanation Card with Bar -->
+              <div class="p-4 rounded-lg bg-pale-cream border border-card-border flex flex-col gap-2.5">
+                <div class="flex items-center justify-between font-body text-label-sm tabular-nums">
+                  <span class="text-savings-green" id="share-supplier-label" data-design-text-token="label-sm">Supplier: 50%</span>
+                  <span class="text-warm-brown" id="share-customer-label" data-design-text-token="label-sm">Customer: 50%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden flex">
+                  <div id="share-supplier-bar" class="h-full bg-savings-green" style="width: 50%"></div>
+                  <div id="share-customer-bar" class="h-full bg-harvest-amber" style="width: 50%"></div>
+                </div>
+                <p id="share-explanation" class="font-body text-body-sm text-warm-brown" data-design-text-token="body-sm">
+                  Dengan 50%, supplier membayar setengah ongkir tiap pesanan, sisanya dibayar customer.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kurir Selection -->
+            <div class="flex flex-col gap-2.5">
+              <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Kurir</span>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2.5 p-3 rounded border border-card-border bg-light-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm text-harvest-amber focus:ring-harvest-amber">
+                  <div class="flex flex-col">
+                    <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">JNE Cargo</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kurir Platform</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded border border-card-border bg-light-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm text-harvest-amber focus:ring-harvest-amber">
+                  <div class="flex flex-col">
+                    <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">SiCepat Gokil</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kurir Platform</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded border border-card-border bg-light-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm text-harvest-amber focus:ring-harvest-amber">
+                  <div class="flex flex-col">
+                    <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Armada Internal CV Sumber Pangan</span>
+                    <span class="font-body text-body-sm text-savings-green" data-design-text-token="body-sm">Kurir Saya</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded border border-card-border bg-light-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" class="rounded-sm text-harvest-amber focus:ring-harvest-amber">
+                  <div class="flex flex-col">
+                    <span class="font-body text-label-lg text-warm-brown" data-design-text-token="label-lg">Wahana Ekspedisi</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kurir Platform</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-card-border">
+              <button type="button" data-prev-step="2" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-lg">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Kembali</span>
+              </button>
+              <button type="button" data-next-step="4" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg">
+                <span data-design-text-token="label-lg">Lanjut ke Tinjau</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 4: TINJAU -->
+          <section data-step-panel="4" class="hidden bg-light-surface-container-lowest border border-card-border rounded-lg p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-warm-brown" data-design-text-token="title-lg">4. Tinjau &amp; Publikasikan Pool</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Periksa kembali seluruh informasi sebelum membuka pool untuk UMKM.</p>
+            </div>
+
+            <dl class="divide-y divide-card-border border border-card-border rounded-lg bg-pale-cream px-4">
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Produk</dt>
+                <dd class="font-body text-label-lg text-warm-brown text-right" data-design-text-token="label-lg">Tepung Terigu Protein Tinggi 25 kg</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Harga Pool vs Retail</dt>
+                <dd class="font-body text-label-lg text-warm-brown tabular-nums text-right" data-design-text-token="label-lg">Rp 228.000 (Hemat 20% dari Rp 285.000)</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">MOQ &amp; Target Kuantitas</dt>
+                <dd class="font-body text-label-lg text-warm-brown tabular-nums text-right" data-design-text-token="label-lg">MOQ 50 karung / Target 100 karung</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Jadwal Pool</dt>
+                <dd class="font-body text-label-lg text-warm-brown tabular-nums text-right" data-design-text-token="label-lg">9 Des 2026, 08:00 — 12 Des 2026, 23:59</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Subsidi Ongkir Supplier</dt>
+                <dd class="font-body text-label-lg text-savings-green tabular-nums text-right" data-design-text-token="label-lg">50% ditanggung supplier</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kurir Aktif</dt>
+                <dd class="font-body text-label-lg text-warm-brown text-right" data-design-text-token="label-lg">JNE Cargo, SiCepat Gokil, Armada Internal</dd>
+              </div>
+            </dl>
+
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-card-border">
+              <button type="button" data-prev-step="3" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-lg">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Kembali</span>
+              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" class="px-5 py-3 rounded bg-light-surface-container-lowest border border-card-border text-warm-brown font-body text-label-lg" data-design-text-token="label-lg">
+                  Simpan sebagai Draft
+                </button>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-3 rounded bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover font-body text-label-lg" data-design-text-token="label-lg">
+                  Buka Pool
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Live Preview of Pool Card -->
+        <aside class="lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-warm-brown" data-design-text-token="title-md">Pratinjau Kartu Pool</h2>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tampilan Customer</span>
+          </div>
+
+          <!-- COMPONENT: pool-card-default -->
+          <article data-component-id="pool-card-default" data-component-type="pool-card" data-component-variant="default" class="bg-light-surface-container-lowest border border-card-border rounded-lg overflow-hidden flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative h-44 bg-pale-cream overflow-hidden">
+                <img id="preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAWpMj6w-2hIUYSglkKFIIr3u7HX-C2TT76k1JzXSn2Xdjq6_hGAg7P7rel9VXbOxZ-3kzkK15Z-5HBsfHzMTwh6J-b-sSxqoUTuM84sOPbxQkFN10fIz7Fj84eaGiDj8q1juMuuMXZIfaHWB1tWXvow-2nYB91FO6e9YTGVu557PTZBBJt2kdb3TUh_H0_lVv20En5UQJqgvG0xdNsKci34bxa6vb4WYnDqsFKbVbdhG3e0-uPnVsHNbdD" alt="Tepung Terigu Protein Tinggi 25 kg" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-savings-bg text-savings-green font-body text-label-sm" role="status">
+                  <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span id="preview-badge" data-design-text-token="label-sm">Hemat 20%</span>
+                </span>
+              </div>
+
+              <div class="p-5 flex flex-col gap-3">
+                <header class="flex flex-col gap-1">
+                  <h3 id="preview-title" class="font-body text-title-md text-warm-brown" data-design-text-token="title-md">
+                    Pool Tepung Terigu Cakra Kembar 25 kg — Batch Desember
+                  </h3>
+                  <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                    <i data-lucide="badge-check" class="w-4 h-4 text-savings-green" aria-hidden="true"></i>
+                    <p class="font-body text-body-sm" data-design-text-token="body-sm">CV Sumber Pangan Jaya</p>
+                  </div>
+                </header>
+
+                <div class="flex items-baseline gap-2.5">
+                  <span id="preview-price" class="font-body text-title-lg text-pool-red tabular-nums" data-design-text-token="title-lg">Rp 228.000</span>
+                  <span id="preview-retail" class="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="body-sm">Rp 285.000</span>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <div class="relative w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full bg-savings-green rounded-full" style="width: 0%"></div>
+                    <div class="absolute top-0 bottom-0 w-0.5 bg-warm-brown" style="left: 50%" title="Target MOQ"></div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="preview-progress" class="font-mono text-mono-md text-warm-brown tabular-nums" data-design-text-token="mono-md">0 / 100 karung, MOQ 50</span>
+                    <span class="inline-flex items-center gap-1 font-body text-label-sm text-light-on-surface-variant">
+                      <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">Baru Dibuka</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 text-warm-brown">
+                  <i data-lucide="clock" class="w-4 h-4 text-warm-brown" aria-hidden="true"></i>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Berakhir dalam 3 hari</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-5 pb-5">
+              <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg">
+                <span data-design-text-token="label-lg">Gabung Pool</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var stepBtns = document.querySelectorAll('[data-step-btn]');
+      var stepPanels = document.querySelectorAll('[data-step-panel]');
+
+      function goToStep(step) {
+        stepPanels.forEach(function (p) {
+          p.classList.toggle('hidden', p.getAttribute('data-step-panel') !== String(step));
+        });
+        stepBtns.forEach(function (b) {
+          var active = b.getAttribute('data-step-btn') === String(step);
+          b.className = active
+            ? 'w-full px-3 py-2.5 rounded bg-harvest-amber text-on-harvest-amber font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change'
+            : 'w-full px-3 py-2.5 rounded bg-pale-cream text-warm-brown border border-card-border font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change';
+        });
+      }
+
+      stepBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          goToStep(b.getAttribute('data-step-btn'));
+        });
+      });
+
+      document.querySelectorAll('[data-next-step], [data-prev-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(btn.getAttribute('data-next-step') || btn.getAttribute('data-prev-step'));
+        });
+      });
+
+      var ongkirBtns = document.querySelectorAll('[data-ongkir]');
+      var supLabel = document.getElementById('share-supplier-label');
+      var custLabel = document.getElementById('share-customer-label');
+      var supBar = document.getElementById('share-supplier-bar');
+      var custBar = document.getElementById('share-customer-bar');
+      var shareExp = document.getElementById('share-explanation');
+
+      ongkirBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pct = Number(btn.getAttribute('data-ongkir'));
+          var cust = 100 - pct;
+          ongkirBtns.forEach(function (b) {
+            var isSel = Number(b.getAttribute('data-ongkir')) === pct;
+            b.className = isSel
+              ? 'py-2 rounded font-body text-label-lg bg-harvest-amber text-on-harvest-amber tabular-nums'
+              : 'py-2 rounded font-body text-label-lg text-warm-brown hover:bg-warm-cream tabular-nums';
+          });
+          supLabel.textContent = 'Supplier: ' + pct + '%';
+          custLabel.textContent = 'Customer: ' + cust + '%';
+          supBar.style.width = pct + '%';
+          custBar.style.width = cust + '%';
+          if (pct === 0) {
+            shareExp.textContent = 'Dengan 0%, seluruh ongkir pengiriman ditanggung oleh customer.';
+          } else if (pct === 100) {
+            shareExp.textContent = 'Dengan 100%, supplier menanggung penuh ongkir tiap pesanan (Gratis Ongkir untuk customer).';
+          } else {
+            shareExp.textContent = 'Dengan ' + pct + '%, supplier membayar ' + pct + '% ongkir tiap pesanan, sisanya (' + cust + '%) dibayar customer.';
+          }
+        });
+      });
+
+      var titleInput = document.getElementById('pool-title');
+      var previewTitle = document.getElementById('preview-title');
+      if (titleInput && previewTitle) {
+        titleInput.addEventListener('input', function () {
+          previewTitle.textContent = titleInput.value || 'Judul Pool Baru';
+        });
+      }
+    })();
+  </script>
+
+  <script>if (window.lucide) lucide.createIcons();</script>
+
+
+</body></html>
