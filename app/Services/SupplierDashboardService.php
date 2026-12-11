@@ -40,6 +40,21 @@ class SupplierDashboardService
             ->whereHas('participant.pool.product', fn ($query) => $query->where('supplier_id', $supplier->id))
             ->count();
 
+        $activeDeliveryCount = Delivery::query()
+            ->whereIn('delivery_status', [
+                DeliveryStatus::Pending,
+                DeliveryStatus::ReadyToShip,
+                DeliveryStatus::Shipped,
+                DeliveryStatus::InTransit,
+            ])
+            ->whereHas('participant.pool.product', fn ($query) => $query->where('supplier_id', $supplier->id))
+            ->count();
+
+        $failedDeliveryCount = Delivery::query()
+            ->where('delivery_status', DeliveryStatus::Failed)
+            ->whereHas('participant.pool.product', fn ($query) => $query->where('supplier_id', $supplier->id))
+            ->count();
+
         $pendingRetryDecisionsCount = Delivery::query()
             ->where('delivery_status', DeliveryStatus::Failed)
             ->where('retry_decision_deadline', '>=', now())
@@ -63,6 +78,8 @@ class SupplierDashboardService
                     ->where('status', PoolStatus::MoqReached)
                     ->count(),
                 'deliveriesToProcess' => $awaitingDeliveryCount + $deliveriesToProcessCount,
+                'activeDeliveries' => $activeDeliveryCount,
+                'failedDeliveries' => $failedDeliveryCount,
                 'pendingRetryDecisions' => $pendingRetryDecisionsCount,
                 'readyPayoutAmount' => $this->readyPayoutAmount($supplier),
             ],
@@ -71,7 +88,50 @@ class SupplierDashboardService
                 ->where('status', PoolStatus::MoqReached)
                 ->latest('updated_at')
                 ->limit(5)
-                ->get(['id', 'product_id', 'title', 'current_quantity', 'min_quantity', 'target_quantity', 'status']),
+                ->get(['id', 'product_id', 'title', 'current_quantity', 'min_quantity', 'target_quantity', 'status', 'deadline'])
+                ->map(fn (Pool $pool): array => [
+                    'id' => $pool->id,
+                    'title' => $pool->title,
+                    'productName' => $pool->product->name,
+                    'unit' => $pool->product->unit,
+                    'currentQuantity' => $pool->current_quantity,
+                    'minQuantity' => $pool->min_quantity,
+                    'targetQuantity' => $pool->target_quantity,
+                    'status' => $pool->status->value,
+                    'deadline' => $pool->deadline->toIso8601String(),
+                ])
+                ->all(),
+            'recentPools' => (clone $supplierPools)
+                ->with('product:id,name,unit')
+                ->latest('updated_at')
+                ->limit(3)
+                ->get(['id', 'product_id', 'title', 'current_quantity', 'min_quantity', 'target_quantity', 'status', 'deadline'])
+                ->map(fn (Pool $pool): array => [
+                    'id' => $pool->id,
+                    'title' => $pool->title,
+                    'productName' => $pool->product->name,
+                    'unit' => $pool->product->unit,
+                    'currentQuantity' => $pool->current_quantity,
+                    'minQuantity' => $pool->min_quantity,
+                    'targetQuantity' => $pool->target_quantity,
+                    'status' => $pool->status->value,
+                    'deadline' => $pool->deadline->toIso8601String(),
+                ])
+                ->all(),
+            'latestPayouts' => SupplierPayout::query()
+                ->where('supplier_id', $supplier->id)
+                ->with('pool:id,title')
+                ->latest('requested_at')
+                ->limit(3)
+                ->get()
+                ->map(fn (SupplierPayout $payout): array => [
+                    'id' => $payout->id,
+                    'poolTitle' => $payout->pool->title,
+                    'amount' => $payout->amount,
+                    'status' => $payout->payout_status->value,
+                    'requestedAt' => $payout->requested_at->toIso8601String(),
+                ])
+                ->all(),
             'recentActivities' => $this->recentActivities($supplier),
         ];
     }

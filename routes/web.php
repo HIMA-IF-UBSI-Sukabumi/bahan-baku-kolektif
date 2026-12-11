@@ -53,6 +53,9 @@ Route::prefix('supplier')
         Route::get('/dashboard', SupplierDashboardController::class)
             ->name('dashboard');
 
+        Route::get('/profile', [SupplierAreaController::class, 'profile'])
+            ->name('profile.show');
+
         Route::get('/products', [SupplierProductController::class, 'index'])
             ->name('products.index');
         Route::get('/products/create', [SupplierProductController::class, 'create'])

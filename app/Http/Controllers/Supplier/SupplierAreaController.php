@@ -12,6 +12,13 @@ use Inertia\Response;
  */
 class SupplierAreaController extends Controller
 {
+    public function profile(): Response
+    {
+        return Inertia::render('supplier/placeholder', [
+            'title' => 'Profil Usaha',
+        ]);
+    }
+
     /** @param array<int, mixed> $parameters */
     public function __call(string $method, array $parameters): Response
     {

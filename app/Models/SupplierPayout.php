@@ -10,7 +10,30 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property string $id
+ * @property string $pool_id
+ * @property string $supplier_id
+ * @property string $payout_account_id
+ * @property PayoutMethod $payout_method_snapshot
+ * @property string $provider_name_snapshot
+ * @property string $account_identifier_snapshot
+ * @property string|null $account_holder_snapshot
+ * @property string $payout_code
+ * @property string $idempotency_key
+ * @property string $amount
+ * @property PayoutStatus $payout_status
+ * @property string|null $payout_reference
+ * @property Carbon $requested_at
+ * @property Carbon|null $processed_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Pool $pool
+ * @property-read Supplier $supplier
+ * @property-read SupplierPayoutAccount $payoutAccount
+ */
 #[Fillable([
     'pool_id',
     'supplier_id',

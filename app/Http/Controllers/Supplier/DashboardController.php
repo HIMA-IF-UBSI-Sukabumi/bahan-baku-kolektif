@@ -13,7 +13,7 @@ class DashboardController extends SupplierController
 {
     public function __invoke(Request $request, SupplierDashboardService $service): Response
     {
-        return Inertia::render('supplier/placeholder', [
+        return Inertia::render('supplier/dashboard/index', [
             ...$service->build($this->supplier($request)),
             'title' => 'Dashboard Supplier',
         ]);
