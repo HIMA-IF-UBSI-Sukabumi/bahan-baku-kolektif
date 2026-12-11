@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Enums\DeliveryStatus;
@@ -14,6 +16,8 @@ use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\Refund;
 use App\Models\ShippingCourier;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -26,8 +30,20 @@ class DeliveryAndRefundService
             /** @var Pool $lockedPool */
             $lockedPool = Pool::query()->whereKey($pool->id)->lockForUpdate()->firstOrFail();
 
+            if ($lockedPool->status === PoolStatus::Locked) {
+                return $lockedPool;
+            }
+
             if ($lockedPool->status !== PoolStatus::MoqReached) {
                 throw new InvalidArgumentException('Pool can only be closed when status is MOQ_REACHED.');
+            }
+
+            $paidQuantity = (int) $lockedPool->participants()
+                ->where('status', ParticipantStatus::Paid)
+                ->sum('quantity');
+
+            if ($paidQuantity < $lockedPool->min_quantity) {
+                throw new InvalidArgumentException('Paid participant quantity does not meet the pool MOQ.');
             }
 
             $lockedPool->update([
@@ -42,7 +58,7 @@ class DeliveryAndRefundService
     public function createDelivery(
         PoolParticipant $participant,
         ShippingCourier $courier,
-        float $shippingCost,
+        string $shippingCost,
         ?Delivery $previousDelivery = null,
     ): Delivery {
         return DB::transaction(function () use ($participant, $courier, $shippingCost, $previousDelivery): Delivery {
@@ -54,7 +70,9 @@ class DeliveryAndRefundService
                 'previous_delivery_id' => $previousDelivery?->id,
                 'tracking_number' => 'TRK-'.strtoupper(Str::random(10)),
                 'attempt_number' => $attemptNumber,
-                'shipping_cost' => round($shippingCost, 2),
+                'shipping_cost' => BigDecimal::of($shippingCost)
+                    ->toScale(2, RoundingMode::HalfUp)
+                    ->toString(),
                 'delivery_status' => DeliveryStatus::Pending,
             ]);
 
@@ -85,7 +103,7 @@ class DeliveryAndRefundService
 
             $updates = ['delivery_status' => $status];
 
-            if ($status === DeliveryStatus::Shipped && !$lockedDelivery->shipped_at) {
+            if ($status === DeliveryStatus::Shipped && ! $lockedDelivery->shipped_at) {
                 $updates['shipped_at'] = now();
             }
 
@@ -154,7 +172,7 @@ class DeliveryAndRefundService
                 $this->createDelivery(
                     $lockedDelivery->participant,
                     $lockedDelivery->courier,
-                    (float) $lockedDelivery->shipping_cost,
+                    (string) $lockedDelivery->shipping_cost,
                     $lockedDelivery,
                 );
             }
@@ -209,13 +227,13 @@ class DeliveryAndRefundService
                     ->latest('paid_at')
                     ->first();
 
-                if (!$paidTx) {
+                if (! $paidTx) {
                     return;
                 }
 
-                $refundSubtotal = (float) $participant->subtotal;
-                $refundShipping = (float) $participant->customer_shipping_amount;
-                $refundAmount = round($refundSubtotal + $refundShipping, 2);
+                $refundSubtotal = BigDecimal::of((string) $participant->subtotal)->toScale(2, RoundingMode::HalfUp);
+                $refundShipping = BigDecimal::of((string) $participant->customer_shipping_amount)->toScale(2, RoundingMode::HalfUp);
+                $refundAmount = $refundSubtotal->plus($refundShipping)->toScale(2, RoundingMode::HalfUp);
 
                 $refund = Refund::query()->firstOrCreate(
                     ['failed_delivery_id' => $lockedDelivery->id],
@@ -223,9 +241,9 @@ class DeliveryAndRefundService
                         'pool_participant_id' => $participant->id,
                         'transaction_id' => $paidTx->id,
                         'refund_code' => 'RFD-'.strtoupper(Str::random(12)),
-                        'refund_subtotal' => $refundSubtotal,
-                        'refund_shipping_amount' => $refundShipping,
-                        'refund_amount' => $refundAmount,
+                        'refund_subtotal' => $refundSubtotal->toString(),
+                        'refund_shipping_amount' => $refundShipping->toString(),
+                        'refund_amount' => $refundAmount->toString(),
                         'refund_reason' => 'Delivery failed and retry was rejected or deadline expired.',
                         'refund_status' => RefundStatus::Completed,
                         'requested_at' => now(),
@@ -256,7 +274,7 @@ class DeliveryAndRefundService
             ])
             ->exists();
 
-        if (!$hasNonTerminal && in_array($pool->status, [PoolStatus::Locked, PoolStatus::Processing], true)) {
+        if (! $hasNonTerminal && in_array($pool->status, [PoolStatus::Locked, PoolStatus::Processing], true)) {
             $pool->update([
                 'status' => PoolStatus::Completed,
                 'completed_at' => now(),

@@ -153,6 +153,7 @@ class AdminDashboardService
 
     private function paidTransactionSum(CarbonImmutable $start, CarbonImmutable $end): float
     {
+        // Nilai float ini hanya untuk KPI/grafik; jangan gunakan untuk hitungan uang aktual atau penyimpanan.
         return (float) PoolParticipantTransaction::query()
             ->where('payment_status', PaymentStatus::Paid)
             ->whereBetween('paid_at', [$start, $end])
@@ -172,6 +173,7 @@ class AdminDashboardService
             ->groupBy('day')
             ->pluck('total', 'day');
 
+        // Konversi float di bawah hanya untuk angka grafik; jangan gunakan sebagai nilai transaksi aktual.
         $points = [];
         $cursor = $window['start']->startOfDay();
         $last = $window['end']->startOfDay();
@@ -210,6 +212,7 @@ class AdminDashboardService
 
     private function formatCompactRupiah(float $amount): string
     {
+        // Nilai float ini khusus format ringkas untuk tampilan; jangan gunakan dalam perhitungan finansial.
         if ($amount >= 1_000_000_000) {
             return 'Rp '.number_format($amount / 1_000_000_000, 1, ',', '.').' M';
         }

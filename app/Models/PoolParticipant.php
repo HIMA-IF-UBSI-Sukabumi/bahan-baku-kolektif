@@ -5,12 +5,26 @@ namespace App\Models;
 use App\Enums\ParticipantStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property string $id
+ * @property string $pool_id
+ * @property string $customer_id
+ * @property int $quantity
+ * @property ParticipantStatus $status
+ * @property Carbon $joined_at
+ * @property-read Pool $pool
+ * @property-read Customer $customer
+ * @property-read CustomerAddress $address
+ * @property-read PoolParticipantTransaction|null $latestTransaction
+ */
 #[Fillable([
     'pool_id',
     'customer_id',
@@ -30,6 +44,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 ])]
 class PoolParticipant extends Model
 {
+    /** @use HasFactory<Factory<PoolParticipant>> */
     use HasFactory, HasUuids;
 
     protected function casts(): array
@@ -49,31 +64,43 @@ class PoolParticipant extends Model
         ];
     }
 
+    /** @return BelongsTo<Pool, $this> */
     public function pool(): BelongsTo
     {
         return $this->belongsTo(Pool::class);
     }
 
+    /** @return BelongsTo<Customer, $this> */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
+    /** @return BelongsTo<CustomerAddress, $this> */
     public function address(): BelongsTo
     {
         return $this->belongsTo(CustomerAddress::class, 'customer_address_id');
     }
 
+    /** @return HasMany<PoolParticipantTransaction, $this> */
     public function transactions(): HasMany
     {
         return $this->hasMany(PoolParticipantTransaction::class);
     }
 
+    /** @return HasOne<PoolParticipantTransaction, $this> */
+    public function latestTransaction(): HasOne
+    {
+        return $this->hasOne(PoolParticipantTransaction::class)->latestOfMany('attempt_number');
+    }
+
+    /** @return HasMany<Delivery, $this> */
     public function deliveries(): HasMany
     {
         return $this->hasMany(Delivery::class);
     }
 
+    /** @return HasOne<Refund, $this> */
     public function refund(): HasOne
     {
         return $this->hasOne(Refund::class);

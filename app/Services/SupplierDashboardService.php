@@ -14,6 +14,7 @@ use App\Models\PoolParticipant;
 use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\SupplierPayout;
+use Brick\Math\BigDecimal;
 use Illuminate\Support\Collection;
 
 class SupplierDashboardService
@@ -77,18 +78,22 @@ class SupplierDashboardService
 
     private function readyPayoutAmount(Supplier $supplier): string
     {
-        $eligibleSubtotal = (float) PoolParticipant::query()
+        $eligibleSubtotal = BigDecimal::of((string) PoolParticipant::query()
             ->whereIn('status', [ParticipantStatus::Fulfilling, ParticipantStatus::Completed])
             ->whereHas('pool.product', fn ($query) => $query->where('supplier_id', $supplier->id))
             ->whereHas('deliveries', fn ($query) => $query->where('delivery_status', DeliveryStatus::Delivered))
-            ->sum('subtotal');
+            ->sum('subtotal'));
 
-        $requestedOrPaidOut = (float) SupplierPayout::query()
+        $requestedOrPaidOut = BigDecimal::of((string) SupplierPayout::query()
             ->where('supplier_id', $supplier->id)
             ->whereIn('payout_status', [PayoutStatus::Pending, PayoutStatus::Processing, PayoutStatus::Paid])
-            ->sum('amount');
+            ->sum('amount'));
 
-        return number_format(max(0, $eligibleSubtotal - $requestedOrPaidOut), 2, '.', '');
+        $readyAmount = $eligibleSubtotal->minus($requestedOrPaidOut);
+
+        return ($readyAmount->isPositive() ? $readyAmount : BigDecimal::zero())
+            ->toScale(2)
+            ->toString();
     }
 
     /** @return list<array{id: string, type: string, title: string, occurredAt: string}> */

@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Supplier\CourierController as SupplierCourierController;
 use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
+use App\Http\Controllers\Supplier\PoolController as SupplierPoolController;
 use App\Http\Controllers\Supplier\ProductController as SupplierProductController;
 use App\Http\Controllers\Supplier\SupplierAreaController;
 use Illuminate\Support\Facades\Route;
@@ -65,17 +66,17 @@ Route::prefix('supplier')
         Route::delete('/products/{product}', [SupplierProductController::class, 'destroy'])
             ->name('products.destroy');
 
-        Route::get('/pools', [SupplierAreaController::class, 'poolsIndex'])
+        Route::get('/pools', [SupplierPoolController::class, 'index'])
             ->name('pools.index');
-        Route::get('/pools/create', [SupplierAreaController::class, 'poolsCreate'])
+        Route::get('/pools/create', [SupplierPoolController::class, 'create'])
             ->name('pools.create');
-        Route::post('/pools', [SupplierAreaController::class, 'poolsStore'])
+        Route::post('/pools', [SupplierPoolController::class, 'store'])
             ->name('pools.store');
-        Route::get('/pools/{pool}', [SupplierAreaController::class, 'poolsShow'])
+        Route::get('/pools/{pool}', [SupplierPoolController::class, 'show'])
             ->name('pools.show');
-        Route::post('/pools/{pool}/lock', [SupplierAreaController::class, 'poolsLock'])
+        Route::post('/pools/{pool}/lock', [SupplierPoolController::class, 'lock'])
             ->name('pools.lock');
-        Route::patch('/pools/{pool}/extend-deadline', [SupplierAreaController::class, 'poolsExtendDeadline'])
+        Route::patch('/pools/{pool}/extend-deadline', [SupplierPoolController::class, 'extendDeadline'])
             ->name('pools.extend-deadline');
 
         Route::get('/deliveries', [SupplierAreaController::class, 'deliveriesIndex'])

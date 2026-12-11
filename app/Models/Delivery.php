@@ -5,12 +5,25 @@ namespace App\Models;
 use App\Enums\DeliveryStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property string $id
+ * @property string $pool_participant_id
+ * @property DeliveryStatus $delivery_status
+ * @property Carbon|null $failed_at
+ * @property Carbon|null $retry_decision_deadline
+ * @property Carbon|null $shipped_at
+ * @property Carbon|null $delivered_at
+ * @property Carbon|null $estimated_arrival
+ * @property-read PoolParticipant $participant
+ */
 #[Fillable([
     'pool_participant_id',
     'courier_id',
@@ -31,6 +44,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 ])]
 class Delivery extends Model
 {
+    /** @use HasFactory<Factory<Delivery>> */
     use HasFactory, HasUuids;
 
     protected function casts(): array
@@ -51,26 +65,31 @@ class Delivery extends Model
         ];
     }
 
+    /** @return BelongsTo<PoolParticipant, $this> */
     public function participant(): BelongsTo
     {
         return $this->belongsTo(PoolParticipant::class, 'pool_participant_id');
     }
 
+    /** @return BelongsTo<ShippingCourier, $this> */
     public function courier(): BelongsTo
     {
         return $this->belongsTo(ShippingCourier::class, 'courier_id');
     }
 
+    /** @return BelongsTo<Delivery, $this> */
     public function previousDelivery(): BelongsTo
     {
         return $this->belongsTo(Delivery::class, 'previous_delivery_id');
     }
 
+    /** @return HasMany<DeliveryTrackingHistory, $this> */
     public function trackingHistory(): HasMany
     {
         return $this->hasMany(DeliveryTrackingHistory::class);
     }
 
+    /** @return HasOne<Refund, $this> */
     public function refund(): HasOne
     {
         return $this->hasOne(Refund::class, 'failed_delivery_id');
