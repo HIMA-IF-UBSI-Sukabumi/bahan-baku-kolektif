@@ -50,7 +50,7 @@ it('redirects guests away from the dashboard', function (): void {
 
 it('registers a customer account', function (): void {
     $this->post(route('register.store'), validCustomerPayload())
-        ->assertRedirect(route('dashboard'))
+        ->assertRedirect(route('home', absolute: false))
         ->assertSessionHas('success');
 
     $user = User::query()->where('username', 'dapur_roti_sari')->firstOrFail();
@@ -79,7 +79,7 @@ it('registers a supplier account pending verification', function (): void {
         'contact_name' => 'Hendra Wijaya',
         'business_email' => 'sales@sumberpangan.co.id',
         'business_phone' => '02155508899',
-    ])->assertRedirect(route('dashboard'));
+    ])->assertRedirect(route('supplier.dashboard', absolute: false));
 
     $user = User::query()->where('username', 'sumber_pangan_jaya')->firstOrFail();
     expect($user->role)->toBe(UserRole::Supplier)
@@ -94,7 +94,7 @@ it('registers a supplier account pending verification', function (): void {
 
 it('stores empty optional fields as null', function (): void {
     $this->post(route('register.store'), validCustomerPayload(['phone' => '']))
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('home', absolute: false));
 
     $user = User::query()->where('username', 'dapur_roti_sari')->firstOrFail();
     $customer = Customer::query()->where('user_id', $user->id)->firstOrFail();
@@ -114,7 +114,7 @@ it('stores empty supplier optional fields as null', function (): void {
         'contact_name' => 'Hendra Wijaya',
         'business_email' => '',
         'business_phone' => '',
-    ])->assertRedirect(route('dashboard'));
+    ])->assertRedirect(route('supplier.dashboard', absolute: false));
 
     $supplier = Supplier::query()->firstOrFail();
 

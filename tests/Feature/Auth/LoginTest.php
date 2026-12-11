@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -11,9 +12,10 @@ test('login page can be rendered', function () {
     $response->assertInertia(fn ($page) => $page->component('login/index'));
 });
 
-test('users can authenticate with valid credentials', function () {
+test('users are redirected to the destination for their role after login', function (UserRole $role, string $expectedRoute) {
     $user = User::factory()->create([
         'password' => 'password123',
+        'role' => $role,
     ]);
 
     $response = $this->post(route('login.store'), [
@@ -22,8 +24,12 @@ test('users can authenticate with valid credentials', function () {
     ]);
 
     $this->assertAuthenticatedAs($user);
-    $response->assertRedirect(route('dashboard', absolute: false));
-});
+    $response->assertRedirect(route($expectedRoute, absolute: false));
+})->with([
+    'admin' => [UserRole::Admin, 'dashboard'],
+    'supplier' => [UserRole::Supplier, 'supplier.dashboard'],
+    'customer' => [UserRole::Customer, 'home'],
+]);
 
 test('users are redirected to intended page after login', function () {
     $user = User::factory()->create([
@@ -101,7 +107,15 @@ test('authenticated users are redirected away from login page', function () {
 
     $response = $this->actingAs($user)->get(route('login'));
 
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(route('home', absolute: false));
+});
+
+test('authenticated suppliers are redirected to the supplier dashboard from login page', function () {
+    $user = User::factory()->create(['role' => UserRole::Supplier]);
+
+    $response = $this->actingAs($user)->get(route('login'));
+
+    $response->assertRedirect(route('supplier.dashboard', absolute: false));
 });
 
 test('users can logout', function () {

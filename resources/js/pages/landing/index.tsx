@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { getDashboardHref } from '@/config/dashboard-navigation';
 import type { Auth } from '@/types';
 import { ActivePoolsSection } from './components/active-pools-section';
 import { BenefitsSection } from './components/benefits-section';
@@ -18,20 +19,34 @@ interface LandingProps {
 
 export default function Landing({ appName, summary, auth }: LandingProps) {
     const isAuthenticated = Boolean(auth?.user);
+    const dashboardHref = getDashboardHref(auth?.user?.role);
 
     return (
         <>
             <Head title="Belanja Bahan Baku Bareng, Harga Jadi Lebih Hemat" />
 
-            <LandingLayout appName={appName} isAuthenticated={isAuthenticated}>
+            <LandingLayout
+                appName={appName}
+                isAuthenticated={isAuthenticated}
+                dashboardHref={dashboardHref}
+            >
                 <HeroSection />
                 <StatsStrip summary={summary} />
                 <HowItWorksSection />
-                <ActivePoolsSection isAuthenticated={isAuthenticated} />
+                <ActivePoolsSection
+                    isAuthenticated={isAuthenticated}
+                    dashboardHref={dashboardHref}
+                />
                 <BenefitsSection />
-                <SupplierSection isAuthenticated={isAuthenticated} />
+                <SupplierSection
+                    isAuthenticated={isAuthenticated}
+                    dashboardHref={dashboardHref}
+                />
                 <TestimonialsFaqSection />
-                <CtaBanner isAuthenticated={isAuthenticated} />
+                <CtaBanner
+                    isAuthenticated={isAuthenticated}
+                    dashboardHref={dashboardHref}
+                />
             </LandingLayout>
         </>
     );

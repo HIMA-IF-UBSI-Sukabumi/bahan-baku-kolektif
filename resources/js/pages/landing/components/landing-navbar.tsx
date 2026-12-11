@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { Menu, ShoppingBasket, X } from 'lucide-react';
-import { dashboard, home, login, register } from '@/routes';
+import { home, login, register } from '@/routes';
 
 interface LandingNavbarProps {
     appName: string;
     isAuthenticated: boolean;
+    dashboardHref: string;
 }
 
 const NAV_LINKS = [
@@ -17,6 +18,7 @@ const NAV_LINKS = [
 export function LandingNavbar({
     appName,
     isAuthenticated,
+    dashboardHref,
 }: LandingNavbarProps) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -56,7 +58,7 @@ export function LandingNavbar({
                 <div className="flex shrink-0 items-center gap-2 lg:gap-3">
                     {isAuthenticated ? (
                         <Link
-                            href={dashboard.url()}
+                            href={dashboardHref}
                             className="duration-state-change inline-flex items-center justify-center gap-2 rounded bg-harvest-amber px-3 py-1.5 font-body text-label-sm text-on-harvest-amber transition-colors ease-state-change hover:bg-warm-brown hover:text-on-warm-brown focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harvest-amber lg:px-5 lg:py-2.5 lg:text-label-lg"
                         >
                             Dashboard
