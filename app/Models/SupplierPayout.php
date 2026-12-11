@@ -6,6 +6,7 @@ use App\Enums\PayoutMethod;
 use App\Enums\PayoutStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'account_identifier_snapshot',
     'account_holder_snapshot',
     'payout_code',
+    'idempotency_key',
     'amount',
     'payout_status',
     'payout_reference',
@@ -27,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class SupplierPayout extends Model
 {
+    /** @use HasFactory<Factory<SupplierPayout>> */
     use HasFactory, HasUuids;
 
     protected function casts(): array
@@ -40,16 +43,19 @@ class SupplierPayout extends Model
         ];
     }
 
+    /** @return BelongsTo<Pool, $this> */
     public function pool(): BelongsTo
     {
         return $this->belongsTo(Pool::class);
     }
 
+    /** @return BelongsTo<Supplier, $this> */
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class);
     }
 
+    /** @return BelongsTo<SupplierPayoutAccount, $this> */
     public function payoutAccount(): BelongsTo
     {
         return $this->belongsTo(SupplierPayoutAccount::class, 'payout_account_id');

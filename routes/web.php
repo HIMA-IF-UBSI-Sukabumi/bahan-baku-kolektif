@@ -12,6 +12,7 @@ use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Supplier\CourierController as SupplierCourierController;
 use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
 use App\Http\Controllers\Supplier\DeliveryController as SupplierDeliveryController;
+use App\Http\Controllers\Supplier\PayoutController as SupplierPayoutController;
 use App\Http\Controllers\Supplier\PoolController as SupplierPoolController;
 use App\Http\Controllers\Supplier\ProductController as SupplierProductController;
 use App\Http\Controllers\Supplier\SupplierAreaController;
@@ -104,9 +105,9 @@ Route::prefix('supplier')
         Route::delete('/couriers/{courier}', [SupplierCourierController::class, 'destroy'])
             ->name('couriers.destroy');
 
-        Route::get('/payouts', [SupplierAreaController::class, 'payoutsIndex'])
+        Route::get('/payouts', [SupplierPayoutController::class, 'index'])
             ->name('payouts.index');
-        Route::post('/payouts', [SupplierAreaController::class, 'payoutsStore'])
+        Route::post('/payouts', [SupplierPayoutController::class, 'store'])
             ->name('payouts.store');
 
         Route::get('/notifications', [SupplierAreaController::class, 'notificationsIndex'])
