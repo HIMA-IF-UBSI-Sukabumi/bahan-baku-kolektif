@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Supplier\CourierController as SupplierCourierController;
 use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
+use App\Http\Controllers\Supplier\DeliveryController as SupplierDeliveryController;
 use App\Http\Controllers\Supplier\PoolController as SupplierPoolController;
 use App\Http\Controllers\Supplier\ProductController as SupplierProductController;
 use App\Http\Controllers\Supplier\SupplierAreaController;
@@ -79,17 +80,17 @@ Route::prefix('supplier')
         Route::patch('/pools/{pool}/extend-deadline', [SupplierPoolController::class, 'extendDeadline'])
             ->name('pools.extend-deadline');
 
-        Route::get('/deliveries', [SupplierAreaController::class, 'deliveriesIndex'])
+        Route::get('/deliveries', [SupplierDeliveryController::class, 'index'])
             ->name('deliveries.index');
-        Route::post('/pools/{pool}/deliveries', [SupplierAreaController::class, 'deliveriesStore'])
+        Route::post('/pools/{pool}/deliveries', [SupplierDeliveryController::class, 'store'])
             ->name('deliveries.store');
-        Route::get('/deliveries/{delivery}', [SupplierAreaController::class, 'deliveriesShow'])
+        Route::get('/deliveries/{delivery}', [SupplierDeliveryController::class, 'show'])
             ->name('deliveries.show');
-        Route::patch('/deliveries/{delivery}/status', [SupplierAreaController::class, 'deliveriesUpdateStatus'])
+        Route::patch('/deliveries/{delivery}/status', [SupplierDeliveryController::class, 'updateStatus'])
             ->name('deliveries.update-status');
-        Route::post('/deliveries/{delivery}/fail', [SupplierAreaController::class, 'deliveriesFail'])
+        Route::post('/deliveries/{delivery}/fail', [SupplierDeliveryController::class, 'fail'])
             ->name('deliveries.fail');
-        Route::post('/deliveries/{delivery}/retry-decision', [SupplierAreaController::class, 'deliveriesRetryDecision'])
+        Route::post('/deliveries/{delivery}/retry-decision', [SupplierDeliveryController::class, 'retryDecision'])
             ->name('deliveries.retry-decision');
 
         Route::get('/couriers', [SupplierCourierController::class, 'index'])
