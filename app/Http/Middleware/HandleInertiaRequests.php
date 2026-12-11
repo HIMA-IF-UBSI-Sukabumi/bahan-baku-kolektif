@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -40,6 +41,12 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                'unreadNotificationsCount' => fn (): int => $request->user()
+                    ? Notification::query()
+                        ->where('user_id', $request->user()->getKey())
+                        ->where('is_read', false)
+                        ->count()
+                    : 0,
             ],
             'flash' => [
                 'success' => function () use ($request): ?string {

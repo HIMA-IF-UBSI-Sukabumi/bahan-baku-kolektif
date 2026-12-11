@@ -79,6 +79,12 @@ class Supplier extends Model
         return $this->hasMany(SupplierPayoutAccount::class);
     }
 
+    /** @return HasMany<ShippingCourier, $this> */
+    public function shippingCouriers(): HasMany
+    {
+        return $this->hasMany(ShippingCourier::class);
+    }
+
     /** @return BelongsTo<User, $this> */
     public function verifiedBy(): BelongsTo
     {
