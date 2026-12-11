@@ -12,6 +12,7 @@ interface FormFieldProps {
     onChange: (value: string) => void;
     type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'number' | 'search';
     autoComplete?: string;
+    list?: string;
     placeholder?: string;
     error?: string;
     onFocus?: () => void;
@@ -28,6 +29,7 @@ export function FormField({
     onChange,
     type = 'text',
     autoComplete,
+    list,
     placeholder,
     error,
     onFocus,
@@ -60,6 +62,7 @@ export function FormField({
                     name={name}
                     type={type}
                     autoComplete={autoComplete}
+                    list={list}
                     placeholder={placeholder}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}

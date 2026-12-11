@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Compass, MapPin, Receipt, User } from 'lucide-react';
+import { index as accountIndex } from '@/routes/customer/account';
 import { index as ordersIndex } from '@/routes/customer/orders';
 import { index as poolsIndex } from '@/routes/customer/pools';
 
@@ -30,12 +31,12 @@ export const customerNavigation: CustomerNavItem[] = [
 export const customerAccountNavigation: CustomerNavItem[] = [
     {
         label: 'Profil',
-        href: '#profil',
+        href: accountIndex.url(),
         icon: User,
     },
     {
         label: 'Alamat Saya',
-        href: '#alamat-saya',
+        href: accountIndex.url({ query: { tab: 'alamat' } }),
         icon: MapPin,
     },
 ];
