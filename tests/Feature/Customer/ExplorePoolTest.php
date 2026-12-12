@@ -187,3 +187,26 @@ test('customer can sort pools by savings and progress', function () {
             ->where('pools.0.id', $lowSavingsHighProgress->id)
             ->where('pools.1.id', $highSavingsLowProgress->id));
 });
+
+test('pool summary exposes derived pricing and progress fields', function () {
+    $customer = User::factory()->create(['role' => UserRole::Customer]);
+
+    createExplorePoolFixture([
+        'retail_price' => 312500,
+        'pool_price' => 250000,
+        'min_quantity' => 50,
+        'target_quantity' => 100,
+        'current_quantity' => 64,
+        'shipping_share' => 50,
+    ]);
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('pools.0.savingsPercent', 20)
+            ->where('pools.0.progressPercent', 64)
+            ->where('pools.0.moqMarkerPercent', 50)
+            ->where('pools.0.isMoqReached', true)
+            ->where('pools.0.shippingSharePercent', 50));
+});
