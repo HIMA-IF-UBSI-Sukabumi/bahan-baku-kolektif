@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import {
     BadgeCheck,
     CheckCircle2,
@@ -6,6 +7,7 @@ import {
     Tag,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { show as poolShow } from '@/routes/customer/pools';
 import type { PoolCardItem } from '../types';
 
 interface PoolCardProps {
@@ -21,7 +23,11 @@ const currencyFormatter = new Intl.NumberFormat('id-ID', {
 export function PoolCard({ pool }: PoolCardProps) {
     return (
         <article className="flex h-full flex-col justify-between overflow-hidden rounded-lg border border-card-border bg-light-surface-container-lowest shadow-sm">
-            <div>
+            <Link
+                href={poolShow.url(pool.id)}
+                className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+            >
+                <div>
                 <div className="relative h-40 overflow-hidden bg-pale-cream">
                     {pool.imageUrl ? (
                         <img
@@ -129,16 +135,15 @@ export function PoolCard({ pool }: PoolCardProps) {
                     </div>
                 </div>
             </div>
+            </Link>
 
             <footer className="px-4 pb-4">
-                <button
-                    type="button"
-                    disabled
-                    title="Halaman detail & gabung pool segera tersedia"
-                    className="w-full cursor-not-allowed rounded bg-harvest-amber/80 px-4 py-2.5 font-body text-label-lg text-on-harvest-amber opacity-90"
+                <Link
+                    href={poolShow.url(pool.id)}
+                    className="flex w-full items-center justify-center rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors duration-state-change ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
                 >
                     Gabung Pool
-                </button>
+                </Link>
             </footer>
         </article>
     );
