@@ -3,17 +3,27 @@ import { ChevronRight } from 'lucide-react';
 import { CustomerLayout } from '@/components/customer-layout';
 import { index as poolsIndex } from '@/routes/customer/pools';
 import { PoolGallery } from './components/pool-gallery';
+import { PoolPurchaseCard } from './components/pool-purchase-card';
 import { PoolStatusBadge } from './components/pool-status-badge';
 import { PoolSupplierCard } from './components/pool-supplier-card';
 import type { PoolDetailProps } from './types';
+import { usePoolQuantity } from './use-pool-quantity';
 
 export default function PoolDetail({
     pool,
+    price,
+    progress,
+    purchase,
     images,
     category,
     supplier,
     notificationCount,
 }: PoolDetailProps) {
+    const quantity = usePoolQuantity(
+        purchase.maxOrderableQuantity,
+        price.poolPrice,
+    );
+
     return (
         <>
             <Head title={pool.title} />
@@ -67,7 +77,15 @@ export default function PoolDetail({
                     </div>
 
                     <aside className="hidden lg:col-span-5 lg:sticky lg:top-24 lg:block">
-                        {/* TODO: purchase card (Task 6). */}
+                        <PoolPurchaseCard
+                            price={price}
+                            progress={progress}
+                            pool={pool}
+                            purchase={purchase}
+                            quantity={quantity}
+                            showJoinButton
+                            className="lg:sticky lg:top-24"
+                        />
                     </aside>
                 </div>
             </CustomerLayout>
