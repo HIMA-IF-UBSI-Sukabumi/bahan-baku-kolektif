@@ -12,6 +12,8 @@ use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\ProductReview;
+use App\Models\ReviewImage;
 use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -273,6 +275,70 @@ test('customer who already joined cannot join again', function () {
             ->where('purchase.hasJoined', true)
             ->where('purchase.isJoinable', false)
             ->where('purchase.disabledReason', 'JOINED'));
+});
+
+test('pool detail aggregates product reviews and limits items to five', function () {
+    [$pool, $product] = createPoolDetailFixture();
+    $customer = createPoolDetailCustomer();
+
+    $rates = [5, 5, 4, 3, 5, 5];
+    $reviews = [];
+
+    foreach ($rates as $index => $rate) {
+        $reviewer = createPoolDetailCustomer("Reviewer {$index}");
+        $review = ProductReview::query()->create([
+            'product_id' => $product->id,
+            'customer_id' => $reviewer->customer->id,
+            'rate' => $rate,
+            'description' => "Ulasan dari reviewer {$index}.",
+        ]);
+        $review->forceFill(['created_at' => now()->subMinutes($index)])->save();
+        $reviews[] = $review;
+    }
+
+    ReviewImage::query()->create([
+        'review_id' => $reviews[0]->id,
+        'image_path' => 'reviews/tepung.jpg',
+    ]);
+
+    [, $otherProduct] = createPoolDetailFixture();
+    $otherReviewer = createPoolDetailCustomer('Reviewer Produk Lain');
+    ProductReview::query()->create([
+        'product_id' => $otherProduct->id,
+        'customer_id' => $otherReviewer->customer->id,
+        'rate' => 1,
+        'description' => 'Ulasan produk lain.',
+    ]);
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.show', $pool))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('reviews.average', 4.5)
+            ->where('reviews.total', 6)
+            ->where('reviews.distribution.5', 4)
+            ->where('reviews.distribution.4', 1)
+            ->where('reviews.distribution.3', 1)
+            ->where('reviews.distribution.2', 0)
+            ->where('reviews.distribution.1', 0)
+            ->has('reviews.items', 5)
+            ->where('reviews.items.0.customerName', 'Reviewer 0')
+            ->where('reviews.items.0.rate', 5)
+            ->where('reviews.items.0.imageUrls.0', Storage::url('reviews/tepung.jpg')));
+});
+
+test('pool detail returns empty review summary when product has no reviews', function () {
+    [$pool] = createPoolDetailFixture();
+    $customer = createPoolDetailCustomer();
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.show', $pool))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('reviews.average', 0)
+            ->where('reviews.total', 0)
+            ->where('reviews.distribution.5', 0)
+            ->has('reviews.items', 0));
 });
 
 test('pool detail is not found when product is inactive or supplier is not verified', function () {

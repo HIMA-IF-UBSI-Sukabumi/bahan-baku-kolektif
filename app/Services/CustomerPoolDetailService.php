@@ -65,6 +65,42 @@ class CustomerPoolDetailService
             ->where('status', PoolStatus::Completed)
             ->count();
 
+        $reviewStats = $product->reviews()
+            ->selectRaw('COUNT(*) as total, COALESCE(AVG(rate), 0) as average')
+            ->first();
+        $reviewTotal = (int) ($reviewStats->total ?? 0);
+        $reviewAverage = round((float) ($reviewStats->average ?? 0), 1);
+        $reviewDistributionRaw = $product->reviews()
+            ->selectRaw('rate, COUNT(*) as total')
+            ->groupBy('rate')
+            ->pluck('total', 'rate');
+
+        $reviewDistribution = [];
+
+        foreach (range(1, 5) as $star) {
+            $reviewDistribution[$star] = (int) ($reviewDistributionRaw[$star] ?? 0);
+        }
+
+        $reviewItems = $product->reviews()
+            ->with(['customer:id,full_name,profile_img', 'images:id,review_id,image_path'])
+            ->latest()
+            ->limit(5)
+            ->get()
+            ->map(fn ($review): array => [
+                'id' => $review->id,
+                'customerName' => $review->customer?->full_name ?? 'Customer',
+                'customerAvatarUrl' => $this->fileUrl($review->customer?->profile_img),
+                'rate' => (int) $review->rate,
+                'description' => $review->description,
+                'createdAtLabel' => $review->created_at?->locale('id')->diffForHumans() ?? '',
+                'imageUrls' => $review->images
+                    ->map(fn ($image): string => Storage::url($image->image_path))
+                    ->values()
+                    ->all(),
+            ])
+            ->values()
+            ->all();
+
         return [
             'pool' => [
                 'id' => $pool->id,
@@ -115,6 +151,12 @@ class CustomerPoolDetailService
                 'isJoinable' => $disabledReason === null,
                 'disabledReason' => $disabledReason,
                 'hasJoined' => $hasJoined,
+            ],
+            'reviews' => [
+                'average' => $reviewAverage,
+                'total' => $reviewTotal,
+                'distribution' => $reviewDistribution,
+                'items' => $reviewItems,
             ],
         ];
     }
