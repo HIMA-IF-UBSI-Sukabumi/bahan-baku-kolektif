@@ -8,8 +8,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\ExplorePoolRequest;
 use App\Models\Category;
 use App\Models\Pool;
+use App\Models\User;
+use App\Services\CustomerAccountService;
+use App\Services\CustomerPoolDetailService;
 use App\Services\CustomerPoolPresenter;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -18,7 +22,11 @@ class PoolController extends Controller
 {
     private const int DEFAULT_PER_PAGE = 9;
 
-    public function __construct(private readonly CustomerPoolPresenter $presenter) {}
+    public function __construct(
+        private readonly CustomerPoolPresenter $presenter,
+        private readonly CustomerPoolDetailService $poolDetail,
+        private readonly CustomerAccountService $account,
+    ) {}
 
     public function index(ExplorePoolRequest $request): Response
     {
@@ -119,6 +127,18 @@ class PoolController extends Controller
                 'shipping_shares' => $shippingShares,
                 'moq_reached' => $moqReached,
             ],
+        ]);
+    }
+
+    public function show(Request $request, Pool $pool): Response
+    {
+        $user = $request->user();
+
+        abort_unless($user instanceof User, 403);
+
+        return Inertia::render('customer/pools/show/index', [
+            ...$this->poolDetail->getDetail($pool, $user),
+            'notificationCount' => $this->account->notificationCount($user),
         ]);
     }
 
