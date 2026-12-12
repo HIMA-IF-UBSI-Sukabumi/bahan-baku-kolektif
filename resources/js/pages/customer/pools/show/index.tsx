@@ -6,6 +6,7 @@ import { PoolGallery } from './components/pool-gallery';
 import { PoolPurchaseCard } from './components/pool-purchase-card';
 import { PoolStatusBadge } from './components/pool-status-badge';
 import { PoolSupplierCard } from './components/pool-supplier-card';
+import { PoolTabs } from './components/pool-tabs';
 import type { PoolDetailProps } from './types';
 import { usePoolQuantity } from './use-pool-quantity';
 
@@ -17,6 +18,7 @@ export default function PoolDetail({
     images,
     category,
     supplier,
+    reviews,
     notificationCount,
 }: PoolDetailProps) {
     const quantity = usePoolQuantity(
@@ -71,7 +73,21 @@ export default function PoolDetail({
                             />
                         </section>
 
-                        {/* TODO: purchase card for mobile (Task 6/8). */}
+                        {/* TODO: purchase card for mobile (Task 8). */}
+
+                        <PoolTabs
+                            detail={{
+                                pool,
+                                price,
+                                progress,
+                                purchase,
+                                images,
+                                category,
+                                supplier,
+                                reviews,
+                                notificationCount,
+                            }}
+                        />
 
                         <PoolSupplierCard supplier={supplier} />
                     </div>
