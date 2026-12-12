@@ -44,6 +44,10 @@ Route::get('/jelajah-pool', [CustomerPoolController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.pools.index');
 
+Route::get('/jelajah-pool/{pool}', [CustomerPoolController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.pools.show');
+
 Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.index');

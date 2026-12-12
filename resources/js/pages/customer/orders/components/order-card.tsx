@@ -1,7 +1,7 @@
 import { AlertTriangle, Clock, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrderCardItem } from '../types';
-import { formatRemainingTime, useCountdown } from '../use-countdown';
+import { formatRemainingTime, useCountdown } from '@/hooks/use-countdown';
 import { OrderStatusBadge } from './order-status-badge';
 
 interface OrderCardProps {

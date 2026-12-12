@@ -56,3 +56,29 @@ export function formatRemainingTime(remainingMs: number): string {
 
     return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
+
+export function formatCountdownLabel(remainingMs: number): string {
+    if (remainingMs <= 0) {
+        return 'Waktu habis';
+    }
+
+    const totalSeconds = Math.floor(remainingMs / 1000);
+    const totalHours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    if (totalHours >= 24) {
+        const days = Math.floor(totalHours / 24);
+        const hours = totalHours % 24;
+
+        return hours > 0 ? `${days} hari ${hours} jam` : `${days} hari`;
+    }
+
+    if (totalHours >= 1) {
+        return minutes > 0
+            ? `${totalHours} jam ${minutes} menit`
+            : `${totalHours} jam`;
+    }
+
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}

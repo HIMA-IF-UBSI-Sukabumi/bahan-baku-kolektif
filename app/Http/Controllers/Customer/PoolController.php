@@ -8,16 +8,25 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\ExplorePoolRequest;
 use App\Models\Category;
 use App\Models\Pool;
+use App\Models\User;
+use App\Services\CustomerAccountService;
+use App\Services\CustomerPoolDetailService;
+use App\Services\CustomerPoolPresenter;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PoolController extends Controller
 {
     private const int DEFAULT_PER_PAGE = 9;
+
+    public function __construct(
+        private readonly CustomerPoolPresenter $presenter,
+        private readonly CustomerPoolDetailService $poolDetail,
+        private readonly CustomerAccountService $account,
+    ) {}
 
     public function index(ExplorePoolRequest $request): Response
     {
@@ -101,7 +110,7 @@ class PoolController extends Controller
         $pools = $query->limit($perPage)->get();
 
         return Inertia::render('customer/pools/index', [
-            'pools' => $pools->map(fn (Pool $pool): array => $this->formatPool($pool))->values(),
+            'pools' => $pools->map(fn (Pool $pool): array => $this->presenter->summary($pool))->values(),
             'pagination' => [
                 'total' => $total,
                 'showing' => $pools->count(),
@@ -118,6 +127,18 @@ class PoolController extends Controller
                 'shipping_shares' => $shippingShares,
                 'moq_reached' => $moqReached,
             ],
+        ]);
+    }
+
+    public function show(Request $request, Pool $pool): Response
+    {
+        $user = $request->user();
+
+        abort_unless($user instanceof User, 403);
+
+        return Inertia::render('customer/pools/show/index', [
+            ...$this->poolDetail->getDetail($pool, $user),
+            'notificationCount' => $this->account->notificationCount($user),
         ]);
     }
 
@@ -183,76 +204,5 @@ class PoolController extends Controller
             'progress' => $query->orderByRaw('((current_quantity * 1.0) / NULLIF(target_quantity, 0)) DESC'),
             default => $query->orderBy('deadline'),
         };
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function formatPool(Pool $pool): array
-    {
-        $product = $pool->product;
-        $primaryImage = $product?->images->first();
-        $retailPrice = (float) $pool->retail_price_snapshot;
-        $poolPrice = (float) $pool->pool_price;
-        $savingsPercent = $retailPrice > 0
-            ? (int) round((($retailPrice - $poolPrice) / $retailPrice) * 100)
-            : 0;
-        $targetQuantity = max(1, (int) $pool->target_quantity);
-        $currentQuantity = (int) $pool->current_quantity;
-        $minQuantity = (int) $pool->min_quantity;
-        $progressPercent = (int) min(100, round(($currentQuantity / $targetQuantity) * 100));
-        $moqMarkerPercent = (int) min(100, round(($minQuantity / $targetQuantity) * 100));
-        $isMoqReached = $currentQuantity >= $minQuantity || $pool->status === PoolStatus::MoqReached;
-
-        $deadline = $pool->deadline;
-        $isUrgent = false;
-        $remainingLabel = 'Segera berakhir';
-
-        if ($deadline instanceof Carbon) {
-            $now = now();
-            $diffMinutes = (int) $now->diffInMinutes($deadline, false);
-
-            if ($diffMinutes <= 0) {
-                $remainingLabel = 'Berakhir sebentar lagi';
-                $isUrgent = true;
-            } elseif ($diffMinutes < 60) {
-                $remainingLabel = "Berakhir dalam {$diffMinutes} menit";
-                $isUrgent = true;
-            } elseif ($diffMinutes < 24 * 60) {
-                $hours = (int) floor($diffMinutes / 60);
-                $minutes = $diffMinutes % 60;
-                $remainingLabel = $minutes > 0
-                    ? "Berakhir dalam {$hours}j {$minutes}m"
-                    : "Berakhir dalam {$hours} jam";
-                $isUrgent = $hours < 6;
-            } else {
-                $days = (int) ceil($diffMinutes / (24 * 60));
-                $remainingLabel = "Berakhir dalam {$days} hari";
-            }
-        }
-
-        return [
-            'id' => $pool->id,
-            'title' => $pool->title,
-            'productName' => $product?->name ?? $pool->title,
-            'unit' => $product?->unit ?? 'unit',
-            'imageUrl' => $primaryImage?->image_path
-                ? Storage::url($primaryImage->image_path)
-                : null,
-            'supplierName' => $product?->supplier?->business_name ?? 'Supplier Terverifikasi',
-            'categoryName' => $product?->category?->name ?? 'Bahan Baku',
-            'poolPrice' => $poolPrice,
-            'retailPrice' => $retailPrice,
-            'savingsPercent' => max(0, $savingsPercent),
-            'currentQuantity' => $currentQuantity,
-            'minQuantity' => $minQuantity,
-            'targetQuantity' => $targetQuantity,
-            'progressPercent' => $progressPercent,
-            'moqMarkerPercent' => $moqMarkerPercent,
-            'isMoqReached' => $isMoqReached,
-            'shippingSharePercent' => (int) $pool->supplier_shipping_share_percent,
-            'remainingLabel' => $remainingLabel,
-            'isUrgent' => $isUrgent,
-        ];
     }
 }
