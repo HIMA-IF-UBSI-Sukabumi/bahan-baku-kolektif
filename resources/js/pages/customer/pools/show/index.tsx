@@ -5,6 +5,7 @@ import { index as poolsIndex } from '@/routes/customer/pools';
 import { PoolGallery } from './components/pool-gallery';
 import { PoolPurchaseCard } from './components/pool-purchase-card';
 import { PoolStatusBadge } from './components/pool-status-badge';
+import { PoolStickyBar } from './components/pool-sticky-bar';
 import { PoolSupplierCard } from './components/pool-supplier-card';
 import { PoolTabs } from './components/pool-tabs';
 import type { PoolDetailProps } from './types';
@@ -31,7 +32,8 @@ export default function PoolDetail({
             <Head title={pool.title} />
 
             <CustomerLayout notificationCount={notificationCount}>
-                <nav
+                <div className="flex flex-col gap-4 pb-28 sm:gap-6 lg:pb-0">
+                    <nav
                     aria-label="Breadcrumb"
                     className="flex flex-wrap items-center gap-2 font-body text-body-sm text-light-on-surface-variant"
                 >
@@ -73,7 +75,17 @@ export default function PoolDetail({
                             />
                         </section>
 
-                        {/* TODO: purchase card for mobile (Task 8). */}
+                        {/* Mobile purchase card; CTA lives in the sticky bar. */}
+                        <div className="lg:hidden">
+                            <PoolPurchaseCard
+                                price={price}
+                                progress={progress}
+                                pool={pool}
+                                purchase={purchase}
+                                quantity={quantity}
+                                showJoinButton={false}
+                            />
+                        </div>
 
                         <PoolTabs
                             detail={{
@@ -104,6 +116,14 @@ export default function PoolDetail({
                         />
                     </aside>
                 </div>
+                </div>
+
+                <PoolStickyBar
+                    unit={pool.unit}
+                    purchase={purchase}
+                    quantity={quantity.quantity}
+                    subtotal={quantity.subtotal}
+                />
             </CustomerLayout>
         </>
     );
