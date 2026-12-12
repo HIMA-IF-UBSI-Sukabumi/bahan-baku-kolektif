@@ -1,16 +1,21 @@
 <?php
 
+use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
 use App\Models\Category;
 use App\Models\Customer;
+use App\Models\CustomerAddress;
 use App\Models\Notification;
 use App\Models\Pool;
+use App\Models\PoolParticipant;
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -126,6 +131,148 @@ test('pool detail returns basic props and unread notification count', function (
             ->where('supplier.businessName', 'CV Sumber Pangan Jaya')
             ->where('supplier.isVerified', true)
             ->where('notificationCount', 1));
+});
+
+test('pool detail exposes pricing, progress, images, and supplier history', function () {
+    [$pool, $product] = createPoolDetailFixture([
+        'retail_price' => 312500,
+        'pool_price' => 250000,
+        'min_quantity' => 50,
+        'target_quantity' => 100,
+        'current_quantity' => 64,
+    ]);
+    $customer = createPoolDetailCustomer();
+
+    ProductImage::query()->create([
+        'product_id' => $product->id,
+        'image_path' => 'products/secondary.jpg',
+        'is_primary' => false,
+    ]);
+    ProductImage::query()->create([
+        'product_id' => $product->id,
+        'image_path' => 'products/primary.jpg',
+        'is_primary' => true,
+    ]);
+
+    foreach ([1, 2] as $index) {
+        Pool::query()->create([
+            'product_id' => $product->id,
+            'title' => "Pool Selesai {$index}",
+            'retail_price_snapshot' => 312500,
+            'pool_price' => 250000,
+            'min_quantity' => 50,
+            'target_quantity' => 100,
+            'current_quantity' => 100,
+            'start_at' => now()->subMonth(),
+            'deadline' => now()->subDay(),
+            'status' => PoolStatus::Completed,
+        ]);
+    }
+
+    createPoolDetailFixture(['status' => PoolStatus::Completed]);
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.show', $pool))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('price.poolPrice', 250000)
+            ->where('price.retailPrice', 312500)
+            ->where('price.savingsPercent', 20)
+            ->where('price.shippingSharePercent', 50)
+            ->where('progress.currentQuantity', 64)
+            ->where('progress.minQuantity', 50)
+            ->where('progress.targetQuantity', 100)
+            ->where('progress.progressPercent', 64)
+            ->where('progress.moqMarkerPercent', 50)
+            ->where('progress.isMoqReached', true)
+            ->where('purchase.maxOrderableQuantity', 36)
+            ->where('purchase.isJoinable', true)
+            ->where('purchase.disabledReason', null)
+            ->where('purchase.hasJoined', false)
+            ->where('images.0.url', Storage::url('products/primary.jpg'))
+            ->where('images.1.url', Storage::url('products/secondary.jpg'))
+            ->where('supplier.completedPoolCount', 2));
+});
+
+test('pool detail handles zero target and missing images safely', function () {
+    [$pool] = createPoolDetailFixture([
+        'target_quantity' => 0,
+        'current_quantity' => 5,
+    ]);
+    $customer = createPoolDetailCustomer();
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.show', $pool))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('progress.progressPercent', 0)
+            ->where('progress.moqMarkerPercent', 0)
+            ->where('purchase.maxOrderableQuantity', 0)
+            ->has('images', 0));
+});
+
+test('pool detail disables joining for expired, full, locked, completed, and cancelled pools', function (
+    PoolStatus $status,
+    string $expectedReason,
+    int $currentQuantity,
+    bool $deadlinePassed,
+) {
+    [$pool] = createPoolDetailFixture([
+        'status' => $status,
+        'current_quantity' => $currentQuantity,
+        'deadline' => $deadlinePassed ? now()->subHour() : now()->addDays(2),
+    ]);
+    $customer = createPoolDetailCustomer();
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.show', $pool))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('purchase.isJoinable', false)
+            ->where('purchase.disabledReason', $expectedReason));
+})->with([
+    'expired status' => [PoolStatus::Expired, 'EXPIRED', 64, true],
+    'open but deadline passed' => [PoolStatus::Open, 'EXPIRED', 64, true],
+    'full quota' => [PoolStatus::Open, 'FULL', 100, false],
+    'locked' => [PoolStatus::Locked, 'CLOSED', 64, false],
+    'completed' => [PoolStatus::Completed, 'FINISHED', 64, false],
+    'cancelled' => [PoolStatus::Canceled, 'CANCELED', 64, false],
+]);
+
+test('customer who already joined cannot join again', function () {
+    [$pool] = createPoolDetailFixture();
+    $customer = createPoolDetailCustomer();
+
+    $address = CustomerAddress::query()->create([
+        'customer_id' => $customer->customer->id,
+        'label' => 'Rumah',
+        'contact_name' => 'Sari Wulandari',
+        'phone' => '081234567890',
+        'province' => 'Jawa Barat',
+        'city' => 'Sukabumi',
+        'district' => 'Cikole',
+        'full_address' => 'Jl. Contoh No. 1',
+    ]);
+
+    PoolParticipant::query()->create([
+        'pool_id' => $pool->id,
+        'customer_id' => $customer->customer->id,
+        'customer_address_id' => $address->id,
+        'quantity' => 5,
+        'unit_price_snapshot' => 240000,
+        'subtotal' => 1200000,
+        'total_amount' => 1200000,
+        'status' => ParticipantStatus::Paid,
+        'joined_at' => now(),
+    ]);
+
+    $this->actingAs($customer)
+        ->get(route('customer.pools.show', $pool))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('purchase.hasJoined', true)
+            ->where('purchase.isJoinable', false)
+            ->where('purchase.disabledReason', 'JOINED'));
 });
 
 test('pool detail is not found when product is inactive or supplier is not verified', function () {
