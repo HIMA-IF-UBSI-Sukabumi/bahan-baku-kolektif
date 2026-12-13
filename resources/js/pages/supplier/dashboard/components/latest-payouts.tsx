@@ -1,52 +1,75 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import supplier from '@/routes/supplier';
-import type { LatestPayout } from '../types';
+import type { LatestPayout, PayoutStatus } from '../types';
 import { formatDate, formatRupiah } from '../utils';
-import { StatusBadge } from './status-badge';
 
 interface LatestPayoutsProps {
     payouts: LatestPayout[];
 }
 
-export function LatestPayouts({ payouts }: LatestPayoutsProps) {
-    if (payouts.length === 0) {
-        return null;
-    }
+const statusClasses: Record<PayoutStatus, string> = {
+    PENDING: 'bg-light-secondary-container text-on-amber-gold',
+    PROCESSING: 'bg-light-secondary-container text-on-amber-gold',
+    PAID: 'bg-savings-bg text-savings-green',
+    FAILED: 'bg-light-error-container text-danger-red',
+};
 
+const statusLabels: Record<PayoutStatus, string> = {
+    PENDING: 'Menunggu',
+    PROCESSING: 'Diproses',
+    PAID: 'Dibayar',
+    FAILED: 'Gagal',
+};
+
+export function LatestPayouts({ payouts }: LatestPayoutsProps) {
     return (
-        <section className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                <h2 className="font-headline text-title-lg text-warm-brown">
+        <section className="flex flex-col gap-2.5 rounded-lg border border-card-border bg-light-surface-container-lowest p-4 shadow-sm lg:gap-4 lg:p-6">
+            <div className="flex items-center justify-between gap-2">
+                <h2 className="font-headline text-title-md text-warm-brown lg:text-title-lg">
                     Payout Terbaru
                 </h2>
                 <Link
                     href={supplier.payouts.index.url()}
-                    className="inline-flex items-center gap-1 font-body text-label-lg text-harvest-amber hover:text-amber-hover"
+                    className="font-body text-label-sm text-amber-hover hover:underline lg:text-label-lg"
                 >
                     Lihat semua
-                    <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
             </div>
 
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {payouts.map((payout) => (
+            <ul className="flex flex-col">
+                {payouts.length === 0 ? (
+                    <li className="py-1.5 font-body text-body-sm text-light-on-surface-variant">
+                        Tidak ada payout terbaru
+                    </li>
+                ) : null}
+
+                {payouts.map((payout, index) => (
                     <li
                         key={payout.id}
-                        className="flex flex-col gap-2 rounded-xl border border-card-border bg-light-surface-container-lowest p-4"
+                        className={cn(
+                            'flex items-center justify-between gap-2 py-1.5',
+                            index < payouts.length - 1 &&
+                                'border-b border-card-border',
+                        )}
                     >
-                        <div className="flex items-start justify-between gap-2">
-                            <p className="min-w-0 font-body text-body-sm text-warm-brown">
-                                {payout.poolTitle}
+                        <div className="min-w-0">
+                            <p className="font-headline text-title-md text-warm-brown tabular-nums">
+                                {formatRupiah(payout.amount)}
                             </p>
-                            <StatusBadge status={payout.status} />
+                            <p className="hidden font-body text-body-sm text-light-on-surface-variant tabular-nums lg:block">
+                                {payout.poolTitle} •{' '}
+                                {formatDate(payout.requestedAt)}
+                            </p>
                         </div>
-                        <p className="font-body text-title-md text-warm-brown tabular-nums">
-                            {formatRupiah(payout.amount)}
-                        </p>
-                        <p className="font-body text-label-sm text-light-on-surface-variant tabular-nums">
-                            {formatDate(payout.requestedAt)}
-                        </p>
+                        <span
+                            className={cn(
+                                'shrink-0 rounded-full px-2 py-0.5 font-body text-label-sm',
+                                statusClasses[payout.status],
+                            )}
+                        >
+                            {statusLabels[payout.status]}
+                        </span>
                     </li>
                 ))}
             </ul>

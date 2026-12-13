@@ -6,15 +6,18 @@ namespace App\Services;
 
 use App\Enums\DeliveryStatus;
 use App\Enums\ParticipantStatus;
+use App\Enums\PaymentStatus;
 use App\Enums\PayoutStatus;
 use App\Enums\PoolStatus;
 use App\Models\Delivery;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
+use App\Models\PoolParticipantTransaction;
 use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\SupplierPayout;
 use Brick\Math\BigDecimal;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 class SupplierDashboardService
@@ -55,12 +58,22 @@ class SupplierDashboardService
             ->whereHas('participant.pool.product', fn ($query) => $query->where('supplier_id', $supplier->id))
             ->count();
 
-        $pendingRetryDecisionsCount = Delivery::query()
+        $pendingRetryQuery = Delivery::query()
             ->where('delivery_status', DeliveryStatus::Failed)
             ->where('retry_decision_deadline', '>=', now())
             ->whereNull('supplier_retry_approved_at')
             ->whereNull('supplier_retry_rejected_at')
-            ->whereHas('participant.pool.product', fn ($query) => $query->where('supplier_id', $supplier->id))
+            ->whereHas('participant.pool.product', fn ($query) => $query->where('supplier_id', $supplier->id));
+
+        $pendingRetryDecisionsCount = (clone $pendingRetryQuery)->count();
+        $nextRetryDeadline = (clone $pendingRetryQuery)
+            ->orderBy('retry_decision_deadline')
+            ->value('retry_decision_deadline');
+
+        $deadlinePassedPoolsCount = (clone $supplierPools)
+            ->where('status', PoolStatus::Open)
+            ->where('deadline', '<', now())
+            ->whereColumn('current_quantity', '<', 'min_quantity')
             ->count();
 
         return [
@@ -81,8 +94,13 @@ class SupplierDashboardService
                 'activeDeliveries' => $activeDeliveryCount,
                 'failedDeliveries' => $failedDeliveryCount,
                 'pendingRetryDecisions' => $pendingRetryDecisionsCount,
+                'nextRetryDecisionDeadline' => $nextRetryDeadline === null
+                    ? null
+                    : Carbon::parse($nextRetryDeadline)->toIso8601String(),
+                'deadlinePassedPools' => $deadlinePassedPoolsCount,
                 'readyPayoutAmount' => $this->readyPayoutAmount($supplier),
             ],
+            'sales' => $this->salesLast30Days($supplier),
             'poolsReadyToLock' => (clone $supplierPools)
                 ->with('product:id,name,unit')
                 ->where('status', PoolStatus::MoqReached)
@@ -133,6 +151,70 @@ class SupplierDashboardService
                 ])
                 ->all(),
             'recentActivities' => $this->recentActivities($supplier),
+        ];
+    }
+
+    /**
+     * @return array{
+     *     total: string,
+     *     growth: string,
+     *     points: list<array{label: string, value: float}>
+     * }
+     */
+    private function salesLast30Days(Supplier $supplier): array
+    {
+        $end = now()->endOfDay();
+
+        $rows = PoolParticipantTransaction::query()
+            ->where('payment_status', PaymentStatus::Paid)
+            ->whereBetween('paid_at', [now()->subDays(59)->startOfDay(), $end])
+            ->whereHas(
+                'participant.pool.product',
+                fn ($query) => $query->where('supplier_id', $supplier->id),
+            )
+            ->selectRaw('DATE(paid_at) as sale_date, SUM(amount) as daily_total')
+            ->groupByRaw('DATE(paid_at)')
+            ->get();
+
+        $byDay = [];
+        foreach ($rows as $row) {
+            $byDay[(string) $row->getAttribute('sale_date')] = (string) $row->getAttribute('daily_total');
+        }
+
+        $total = BigDecimal::zero();
+        $previous = BigDecimal::zero();
+        $points = [];
+
+        for ($offset = 0; $offset < 30; $offset++) {
+            $day = now()->subDays(29 - $offset);
+            $amount = BigDecimal::of($byDay[$day->toDateString()] ?? '0');
+            $total = $total->plus($amount);
+
+            // Display-only value for the chart; never persisted or used for money math.
+            $points[] = [
+                'label' => $day->format('d M'),
+                'value' => (float) $amount->toScale(2)->toString(),
+            ];
+        }
+
+        for ($offset = 30; $offset < 60; $offset++) {
+            $previous = $previous->plus(
+                BigDecimal::of($byDay[now()->subDays(59 - $offset)->toDateString()] ?? '0'),
+            );
+        }
+
+        $growth = $previous->isZero()
+            ? '0'
+            : $total->minus($previous)
+                ->dividedBy($previous, 4)
+                ->multipliedBy(100)
+                ->toScale(1)
+                ->toString();
+
+        return [
+            'total' => $total->toScale(2)->toString(),
+            'growth' => $growth,
+            'points' => $points,
         ];
     }
 

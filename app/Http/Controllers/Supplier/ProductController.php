@@ -37,8 +37,9 @@ class ProductController extends SupplierController
             ->paginate(12)
             ->withQueryString();
 
-        return Inertia::render('supplier/placeholder', [
+        return Inertia::render('supplier/products/index', [
             'title' => 'Produk Saya',
+            'businessName' => $supplier->business_name,
             'products' => $products,
             'categories' => Category::query()
                 ->where('is_active', true)
@@ -54,10 +55,13 @@ class ProductController extends SupplierController
 
     public function create(Request $request): Response
     {
-        $this->supplier($request);
+        $supplier = $this->supplier($request);
 
-        return Inertia::render('supplier/placeholder', [
+        return Inertia::render('supplier/products/form', [
             'title' => 'Tambah Produk',
+            'businessName' => $supplier->business_name,
+            'isEdit' => false,
+            'product' => null,
             'categories' => $this->activeCategories(),
         ]);
     }
@@ -79,9 +83,27 @@ class ProductController extends SupplierController
             ->with(['category:id,name', 'images'])
             ->findOrFail($product);
 
-        return Inertia::render('supplier/placeholder', [
+        return Inertia::render('supplier/products/form', [
             'title' => 'Ubah Produk',
-            'product' => $ownedProduct,
+            'businessName' => $supplier->business_name,
+            'isEdit' => true,
+            'product' => [
+                'id' => $ownedProduct->id,
+                'name' => $ownedProduct->name,
+                'category_id' => $ownedProduct->category_id,
+                'unit' => $ownedProduct->unit,
+                'retail_price' => (string) $ownedProduct->retail_price,
+                'stock_quantity' => $ownedProduct->stock_quantity,
+                'description' => $ownedProduct->description,
+                'is_active' => $ownedProduct->is_active,
+                'images' => $ownedProduct->images
+                    ->map(fn ($image): array => [
+                        'id' => $image->id,
+                        'image_path' => $image->image_path,
+                        'is_primary' => $image->is_primary,
+                    ])
+                    ->all(),
+            ],
             'categories' => $this->activeCategories(),
         ]);
     }

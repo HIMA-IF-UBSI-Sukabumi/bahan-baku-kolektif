@@ -27,8 +27,18 @@ export interface DashboardMetrics {
     activeDeliveries: number;
     failedDeliveries: number;
     pendingRetryDecisions: number;
+    nextRetryDecisionDeadline: string | null;
+    deadlinePassedPools: number;
     /** Decimal string from NUMERIC(14,2) — never parse to float. */
     readyPayoutAmount: string;
+}
+
+export interface SalesSummary {
+    /** Decimal string from NUMERIC(14,2) — never parse to float. */
+    total: string;
+    /** Percentage as a decimal string, e.g. "18,4" style value "18.4". */
+    growth: string;
+    points: Array<{ label: string; value: number }>;
 }
 
 export interface PoolReadyToLock {
@@ -75,6 +85,7 @@ export interface DashboardProps {
     title?: string;
     supplier: SupplierSummary;
     metrics: DashboardMetrics;
+    sales: SalesSummary;
     poolsReadyToLock: PoolReadyToLock[];
     recentPools: RecentPool[];
     latestPayouts: LatestPayout[];

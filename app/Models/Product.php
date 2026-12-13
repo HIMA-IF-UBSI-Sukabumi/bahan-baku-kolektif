@@ -9,7 +9,23 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property string $id
+ * @property string $supplier_id
+ * @property string $category_id
+ * @property string $name
+ * @property string|null $description
+ * @property string $retail_price
+ * @property int $stock_quantity
+ * @property string $unit
+ * @property bool $is_active
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Supplier $supplier
+ * @property-read Category $category
+ */
 #[Fillable([
     'supplier_id',
     'category_id',

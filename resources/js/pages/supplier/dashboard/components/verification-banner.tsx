@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { CircleAlert, CircleCheck, ShieldAlert } from 'lucide-react';
+import { CircleCheck, Clock3, ShieldAlert } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import supplier from '@/routes/supplier';
 import type { SupplierSummary } from '../types';
@@ -11,64 +11,74 @@ interface VerificationBannerProps {
 export function VerificationBanner({
     supplier: data,
 }: VerificationBannerProps) {
-    const isPending = data.verificationStatus === 'PENDING';
-    const isRejected = data.verificationStatus === 'REJECTED';
-
     if (data.verificationStatus === 'VERIFIED') {
         return (
-            <div className="flex items-start gap-3 rounded-xl border border-card-border bg-savings-bg p-4 text-savings-green sm:items-center">
+            <section
+                role="status"
+                className="flex items-center gap-3 rounded-lg border border-amber-gold bg-pale-cream p-3.5 text-on-amber-gold lg:p-4"
+            >
+                <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-light-secondary-container text-on-amber-gold lg:flex">
+                    <CircleCheck className="size-4" aria-hidden="true" />
+                </span>
                 <CircleCheck
-                    className="mt-0.5 size-5 shrink-0 sm:mt-0"
+                    className="size-4 shrink-0 lg:hidden"
                     aria-hidden="true"
                 />
-                <p className="font-body text-body-sm">
+                <p className="font-body text-body-sm text-pretty text-warm-brown lg:text-body-md">
                     Akun supplier terverifikasi. Semua fitur pembukaan pool
                     sudah aktif.
                 </p>
-            </div>
+            </section>
         );
     }
 
-    const Icon = isRejected ? ShieldAlert : CircleAlert;
+    const isRejected = data.verificationStatus === 'REJECTED';
+    const Icon = isRejected ? ShieldAlert : Clock3;
 
     return (
-        <div
+        <section
+            role="status"
             className={cn(
-                'flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between',
+                'flex items-start gap-2.5 rounded-lg border p-3.5 lg:items-center lg:gap-3 lg:p-4',
                 isRejected
                     ? 'border-danger-red/30 bg-light-error-container text-danger-red'
-                    : 'border-card-border bg-light-primary-container text-warm-brown',
+                    : 'border-amber-gold bg-pale-cream text-on-amber-gold',
             )}
-            role="status"
         >
-            <div className="flex items-start gap-3">
-                <Icon
-                    className="mt-0.5 size-5 shrink-0 sm:mt-0"
-                    aria-hidden="true"
-                />
-                <div className="flex flex-col gap-1">
-                    <p className="font-body text-body-sm">
-                        {isRejected
-                            ? data.rejectionReason
-                                ? `Verifikasi ditolak: ${data.rejectionReason}`
-                                : 'Verifikasi ditolak. Perbarui data usaha Anda.'
-                            : 'Akun sedang diverifikasi. Kamu bisa membuat draft produk dan pool, tetapi pool belum bisa dibuka.'}
-                    </p>
-                    {isRejected ? (
-                        <p className="font-body text-label-sm opacity-80">
-                            Perbarui data usaha untuk mengajukan verifikasi
-                            ulang.
-                        </p>
-                    ) : null}
-                </div>
-            </div>
-
-            <Link
-                href={supplier.profile.show.url()}
-                className="duration-state-change inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md border border-current px-4 py-2 font-body text-label-lg transition-colors ease-state-change hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current sm:w-auto"
+            <span
+                className={cn(
+                    'hidden size-9 shrink-0 items-center justify-center rounded-full lg:flex',
+                    isRejected
+                        ? 'bg-danger-red text-light-on-error'
+                        : 'bg-light-secondary-container text-on-amber-gold',
+                )}
             >
-                Perbarui Data
-            </Link>
-        </div>
+                <Icon className="size-4" aria-hidden="true" />
+            </span>
+            <Icon className="size-4 shrink-0 lg:hidden" aria-hidden="true" />
+
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <p
+                    className={cn(
+                        'font-body text-body-sm text-pretty lg:text-body-md',
+                        isRejected ? 'text-danger-red' : 'text-warm-brown',
+                    )}
+                >
+                    {isRejected
+                        ? data.rejectionReason
+                            ? `Verifikasi ditolak: ${data.rejectionReason}`
+                            : 'Verifikasi ditolak. Perbarui data usaha Anda.'
+                        : 'Akun sedang diverifikasi. Kamu bisa membuat draft produk dan pool, tetapi pool belum bisa dibuka.'}
+                </p>
+                {isRejected ? (
+                    <Link
+                        href={supplier.profile.show.url()}
+                        className="inline-flex w-fit items-center justify-center rounded border border-current px-3 py-1.5 font-body text-label-sm hover:bg-white/40"
+                    >
+                        Perbarui Data
+                    </Link>
+                ) : null}
+            </div>
+        </section>
     );
 }

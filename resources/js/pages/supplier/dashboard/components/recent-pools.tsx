@@ -46,22 +46,17 @@ export function RecentPools({ pools }: RecentPoolsProps) {
                             </div>
                             <StatusBadge status={pool.status} />
                         </div>
-                        <p className="font-mono text-mono-md text-warm-brown tabular-nums">
+                        <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                             {formatQuantity(pool.currentQuantity, pool.unit)} /{' '}
-                            {formatQuantity(pool.targetQuantity, pool.unit)} ·
-                            MOQ {formatQuantity(pool.minQuantity, pool.unit)}
+                            {formatQuantity(pool.targetQuantity, pool.unit)} •
+                            Batas {formatDate(pool.deadline)}
                         </p>
-                        <div className="flex items-center justify-between gap-2">
-                            <p className="font-body text-label-sm text-light-on-surface-variant tabular-nums">
-                                Batas {formatDate(pool.deadline)}
-                            </p>
-                            <Link
-                                href={supplier.pools.show.url(pool.id)}
-                                className="font-body text-label-lg text-harvest-amber"
-                            >
-                                Kelola
-                            </Link>
-                        </div>
+                        <Link
+                            href={supplier.pools.show.url(pool.id)}
+                            className="w-full rounded border border-card-border bg-light-surface-container-lowest py-2 text-center font-body text-label-sm text-warm-brown"
+                        >
+                            Kelola
+                        </Link>
                     </li>
                 ))}
             </ul>
@@ -108,11 +103,12 @@ export function RecentPools({ pools }: RecentPoolsProps) {
                                         pool.targetQuantity,
                                         pool.unit,
                                     )}{' '}
-                                    · MOQ{' '}
+                                    (MOQ{' '}
                                     {formatQuantity(
                                         pool.minQuantity,
                                         pool.unit,
                                     )}
+                                    )
                                 </td>
                                 <td className="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">
                                     {formatDate(pool.deadline)}
