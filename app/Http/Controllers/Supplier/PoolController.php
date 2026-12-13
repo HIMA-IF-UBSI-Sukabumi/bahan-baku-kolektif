@@ -129,7 +129,7 @@ class PoolController extends SupplierController
                 'minQuantity' => $ownedPool->min_quantity,
                 'targetQuantity' => $ownedPool->target_quantity,
                 'shippingSharePercent' => $ownedPool->supplier_shipping_share_percent,
-                'startAt' => $ownedPool->start_at->toIso8601String(),
+                'startAt' => $ownedPool->start_at?->toIso8601String() ?? '',
                 'deadline' => $ownedPool->deadline->toIso8601String(),
                 'status' => $ownedPool->status->value,
                 'participantsCount' => $ownedPool->participants()
@@ -195,21 +195,24 @@ class PoolController extends SupplierController
             ->dividedBy(100, 2);
         $supplierShipping = $shippingTotal->multipliedBy($share)->toScale(2)->toString();
 
+        // Fixed lifecycle order: draft made -> opened -> locked -> completed.
         $activities = [];
-        if ($ownedPool->locked_at) {
+        foreach ([
+            ['id' => 'created', 'title' => 'Draft pool dibuat', 'at' => $ownedPool->created_at],
+            ['id' => 'opened', 'title' => 'Pool dibuka', 'at' => $ownedPool->start_at],
+            ['id' => 'locked', 'title' => 'Pool dikunci', 'at' => $ownedPool->locked_at],
+            ['id' => 'completed', 'title' => 'Pool selesai', 'at' => $ownedPool->completed_at],
+        ] as $activity) {
+            if ($activity['at'] === null) {
+                continue;
+            }
+
             $activities[] = [
-                'id' => 'locked',
-                'title' => 'Pool ditutup supplier',
-                'occurredAt' => $ownedPool->locked_at->toIso8601String(),
+                'id' => $activity['id'],
+                'title' => $activity['title'],
+                'occurredAt' => $activity['at']->toIso8601String(),
             ];
         }
-        $activities[] = [
-            'id' => 'created',
-            'title' => $ownedPool->status === PoolStatus::Draft
-                ? 'Draft pool dibuat'
-                : 'Pool dibuka',
-            'occurredAt' => $ownedPool->created_at?->toIso8601String() ?? '',
-        ];
 
         return Inertia::render('supplier/pools/show', [
             'title' => 'Kelola Pool',
@@ -226,7 +229,7 @@ class PoolController extends SupplierController
                 'currentQuantity' => $ownedPool->current_quantity,
                 'paidQuantity' => $paidQuantity,
                 'supplierShippingSharePercent' => $ownedPool->supplier_shipping_share_percent,
-                'startAt' => $ownedPool->start_at->toIso8601String(),
+                'startAt' => $ownedPool->start_at?->toIso8601String() ?? '',
                 'deadline' => $deadline->toIso8601String(),
                 'status' => $ownedPool->status->value,
                 'lockedAt' => $ownedPool->locked_at?->toIso8601String(),

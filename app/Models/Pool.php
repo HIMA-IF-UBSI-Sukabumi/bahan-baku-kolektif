@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property int $target_quantity
  * @property int $current_quantity
  * @property int $supplier_shipping_share_percent
- * @property Carbon $start_at
+ * @property Carbon|null $start_at
  * @property Carbon $deadline
  * @property PoolStatus $status
  * @property Carbon|null $locked_at

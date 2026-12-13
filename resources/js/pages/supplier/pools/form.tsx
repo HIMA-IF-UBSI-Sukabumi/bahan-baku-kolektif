@@ -91,15 +91,25 @@ export default function PoolForm({
         (event: FormEvent): void => {
             event.preventDefault();
 
-            form.transform((data) =>
-                locked
+            form.transform((data) => {
+                const payload: Record<string, unknown> = locked
                     ? {
                           title: data.title,
                           description: data.description,
                           intent,
                       }
-                    : { ...data, intent },
-            );
+                    : { ...data, intent };
+
+                // datetime-local is local time; send ISO 8601 (UTC) to Laravel.
+                if (typeof payload.start_at === 'string' && payload.start_at) {
+                    payload.start_at = new Date(payload.start_at).toISOString();
+                }
+                if (typeof payload.deadline === 'string' && payload.deadline) {
+                    payload.deadline = new Date(payload.deadline).toISOString();
+                }
+
+                return payload;
+            });
 
             if (isEdit && pool) {
                 form.put(supplier.pools.update.url(pool.id), {

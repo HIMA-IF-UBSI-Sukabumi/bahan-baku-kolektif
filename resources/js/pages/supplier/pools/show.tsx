@@ -42,6 +42,12 @@ export default function PoolShow({
 
     const submitExtension = (event: FormEvent<HTMLFormElement>): void => {
         event.preventDefault();
+
+        form.transform((data) => ({
+            deadline: data.deadline
+                ? new Date(data.deadline).toISOString()
+                : '',
+        }));
         form.patch(supplier.pools.extendDeadline.url(pool.id), {
             onSuccess: () => setExtendOpen(false),
         });

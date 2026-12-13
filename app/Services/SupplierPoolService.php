@@ -26,9 +26,8 @@ class SupplierPoolService
     {
         return DB::transaction(function () use ($supplier, $data): Pool {
             $product = $this->lockedProduct($supplier, (string) $data['product_id']);
-            $startAt = isset($data['start_at'])
-                ? CarbonImmutable::parse((string) $data['start_at'])
-                : CarbonImmutable::now()->startOfDay();
+            // start_at is only set when the supplier presses "Buka Pool".
+            $fallbackStart = CarbonImmutable::now()->startOfDay();
 
             return $product->pools()->create([
                 'title' => $data['title'],
@@ -39,10 +38,8 @@ class SupplierPoolService
                 'target_quantity' => (int) ($data['target_quantity'] ?? 1),
                 'current_quantity' => 0,
                 'supplier_shipping_share_percent' => (int) ($data['supplier_shipping_share_percent'] ?? 0),
-                'start_at' => $startAt,
-                'deadline' => isset($data['deadline'])
-                    ? CarbonImmutable::parse((string) $data['deadline'])
-                    : $startAt->addDays(30),
+                'start_at' => null,
+                'deadline' => $fallbackStart->addDays(30),
                 'status' => PoolStatus::Draft,
             ]);
         });
@@ -123,7 +120,6 @@ class SupplierPoolService
                 'supplier_shipping_share_percent' => isset($data['supplier_shipping_share_percent'])
                     ? (int) $data['supplier_shipping_share_percent']
                     : null,
-                'start_at' => isset($data['start_at']) ? CarbonImmutable::parse((string) $data['start_at']) : null,
                 'deadline' => isset($data['deadline']) ? CarbonImmutable::parse((string) $data['deadline']) : null,
             ], static fn ($value) => $value !== null));
 
@@ -154,6 +150,10 @@ class SupplierPoolService
 
             if ($paidQuantity >= $lockedPool->min_quantity) {
                 throw new InvalidArgumentException('Pool sudah memenuhi MOQ dan tidak dapat diperpanjang.');
+            }
+
+            if ($lockedPool->start_at === null) {
+                throw new InvalidArgumentException('Pool belum memiliki waktu mulai.');
             }
 
             $maxDeadline = CarbonImmutable::instance($lockedPool->start_at)->addDays(30);
