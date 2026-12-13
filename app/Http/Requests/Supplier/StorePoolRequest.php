@@ -23,8 +23,11 @@ class StorePoolRequest extends FormRequest
     public function rules(): array
     {
         $supplierId = $this->user()?->supplier?->getKey();
+        $presence = $this->input('intent') === 'draft' ? 'sometimes' : 'required';
 
-        return [
+        /** @var array<string, array<int, mixed>> $rules */
+        $rules = [
+            'intent' => ['required', Rule::in(['draft', 'publish'])],
             'product_id' => [
                 'required',
                 'uuid',
@@ -34,19 +37,29 @@ class StorePoolRequest extends FormRequest
             ],
             'title' => ['required', 'string', 'max:180'],
             'description' => ['nullable', 'string'],
-            'pool_price' => ['required', 'numeric', 'min:0'],
-            'min_quantity' => ['required', 'integer', 'min:1'],
-            'target_quantity' => ['required', 'integer', 'gte:min_quantity'],
-            'supplier_shipping_share_percent' => ['required', 'integer', Rule::in([0, 25, 50, 75, 100])],
-            'start_at' => ['required', 'date'],
-            'deadline' => ['required', 'date', 'after:start_at'],
+            'pool_price' => [$presence, 'numeric', 'min:0'],
+            'min_quantity' => [$presence, 'integer', 'min:1'],
+            'target_quantity' => [$presence, 'integer', 'min:1'],
+            'supplier_shipping_share_percent' => [
+                $presence,
+                'integer',
+                Rule::in([0, 25, 50, 75, 100]),
+            ],
+            'start_at' => [$presence, 'date'],
+            'deadline' => [$presence, 'date', 'after:start_at'],
         ];
+
+        if ($presence === 'required') {
+            $rules['target_quantity'][] = 'gte:min_quantity';
+        }
+
+        return $rules;
     }
 
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
-            if ($validator->errors()->isNotEmpty()) {
+            if ($this->input('intent') !== 'publish' || $validator->errors()->isNotEmpty()) {
                 return;
             }
 

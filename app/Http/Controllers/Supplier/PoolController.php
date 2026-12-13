@@ -9,13 +9,17 @@ use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
 use App\Http\Requests\Supplier\ExtendPoolDeadlineRequest;
 use App\Http\Requests\Supplier\StorePoolRequest;
+use App\Http\Requests\Supplier\UpdatePoolRequest;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
+use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Services\DeliveryAndRefundService;
 use App\Services\SupplierPoolService;
+use Brick\Math\BigDecimal;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -51,8 +55,9 @@ class PoolController extends SupplierController
             ->paginate(10)
             ->withQueryString();
 
-        return Inertia::render('supplier/placeholder', [
-            'title' => 'Kelola Pool',
+        return Inertia::render('supplier/pools/index', [
+            'title' => 'Pool Saya',
+            'businessName' => $supplier->business_name,
             'pools' => $pools,
             'filters' => [
                 'search' => $filters['search'] ?? '',
@@ -65,34 +70,91 @@ class PoolController extends SupplierController
     {
         $supplier = $this->supplier($request);
 
-        return Inertia::render('supplier/placeholder', [
+        return Inertia::render('supplier/pools/form', [
             'title' => 'Buat Pool',
+            'businessName' => $supplier->business_name,
+            'mode' => 'create',
             'canCreatePool' => $supplier->verification_status === VerificationStatus::Verified,
             'verificationStatus' => $supplier->verification_status->value,
             'products' => $supplier->products()
                 ->where('is_active', true)
                 ->orderBy('name')
                 ->get(['id', 'name', 'retail_price', 'stock_quantity', 'unit']),
+            'couriers' => $this->availableCouriers($supplier),
         ]);
     }
 
     public function store(StorePoolRequest $request, SupplierPoolService $service): RedirectResponse
     {
         $supplier = $this->supplier($request);
-
-        if ($supplier->verification_status !== VerificationStatus::Verified) {
-            throw ValidationException::withMessages([
-                'verification_status' => 'Akun supplier harus terverifikasi sebelum membuat pool.',
-            ]);
-        }
+        $data = $request->validated();
+        $isDraft = $data['intent'] === 'draft';
 
         try {
-            $pool = $service->create($supplier, $request->validated());
+            $pool = $isDraft
+                ? $service->createDraft($supplier, $data)
+                : $service->create($supplier, $data);
         } catch (InvalidArgumentException $exception) {
             throw ValidationException::withMessages(['pool' => $exception->getMessage()]);
         }
 
-        return to_route('supplier.pools.show', $pool)->with('success', 'Pool berhasil dibuat.');
+        return to_route('supplier.pools.show', $pool)->with(
+            'success',
+            $isDraft ? 'Draft pool berhasil disimpan.' : 'Pool berhasil dibuat.',
+        );
+    }
+
+    public function edit(Request $request, string $pool): Response
+    {
+        $supplier = $this->supplier($request);
+        $ownedPool = $this->supplierPoolQuery($supplier)->findOrFail($pool);
+
+        return Inertia::render('supplier/pools/form', [
+            'title' => 'Ubah Pool',
+            'businessName' => $supplier->business_name,
+            'mode' => $ownedPool->status === PoolStatus::Draft ? 'edit-draft' : 'edit-open',
+            'canCreatePool' => $supplier->verification_status === VerificationStatus::Verified,
+            'verificationStatus' => $supplier->verification_status->value,
+            'products' => $supplier->products()
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name', 'retail_price', 'stock_quantity', 'unit']),
+            'couriers' => $this->availableCouriers($supplier),
+            'pool' => [
+                'id' => $ownedPool->id,
+                'productId' => $ownedPool->product_id,
+                'title' => $ownedPool->title,
+                'description' => $ownedPool->description,
+                'poolPrice' => (string) $ownedPool->pool_price,
+                'minQuantity' => $ownedPool->min_quantity,
+                'targetQuantity' => $ownedPool->target_quantity,
+                'shippingSharePercent' => $ownedPool->supplier_shipping_share_percent,
+                'startAt' => $ownedPool->start_at->toIso8601String(),
+                'deadline' => $ownedPool->deadline->toIso8601String(),
+                'status' => $ownedPool->status->value,
+                'participantsCount' => $ownedPool->participants()
+                    ->where('status', '!=', ParticipantStatus::Cancelled)
+                    ->count(),
+            ],
+        ]);
+    }
+
+    public function update(
+        UpdatePoolRequest $request,
+        string $pool,
+        SupplierPoolService $service,
+    ): RedirectResponse {
+        $supplier = $this->supplier($request);
+        $ownedPool = $this->supplierPoolQuery($supplier)->findOrFail($pool);
+        $data = $request->validated();
+
+        try {
+            $service->update($ownedPool, $data, $data['intent']);
+        } catch (InvalidArgumentException $exception) {
+            throw ValidationException::withMessages(['pool' => $exception->getMessage()]);
+        }
+
+        return to_route('supplier.pools.show', $pool)->with('success', 'Pool berhasil diperbarui.');
     }
 
     public function show(Request $request, string $pool): Response
@@ -128,8 +190,30 @@ class PoolController extends SupplierController
             && CarbonImmutable::now()->greaterThanOrEqualTo($deadline)
             && CarbonImmutable::now()->lessThanOrEqualTo($deadline->addHours(24));
 
-        return Inertia::render('supplier/placeholder', [
+        $shippingTotal = BigDecimal::of((string) $ownedPool->participants()->sum('shipping_cost_snapshot'));
+        $share = BigDecimal::of((string) $ownedPool->supplier_shipping_share_percent)
+            ->dividedBy(100, 2);
+        $supplierShipping = $shippingTotal->multipliedBy($share)->toScale(2)->toString();
+
+        $activities = [];
+        if ($ownedPool->locked_at) {
+            $activities[] = [
+                'id' => 'locked',
+                'title' => 'Pool ditutup supplier',
+                'occurredAt' => $ownedPool->locked_at->toIso8601String(),
+            ];
+        }
+        $activities[] = [
+            'id' => 'created',
+            'title' => $ownedPool->status === PoolStatus::Draft
+                ? 'Draft pool dibuat'
+                : 'Pool dibuka',
+            'occurredAt' => $ownedPool->created_at?->toIso8601String() ?? '',
+        ];
+
+        return Inertia::render('supplier/pools/show', [
             'title' => 'Kelola Pool',
+            'businessName' => $supplier->business_name,
             'pool' => [
                 'id' => $ownedPool->id,
                 'title' => $ownedPool->title,
@@ -147,9 +231,20 @@ class PoolController extends SupplierController
                 'status' => $ownedPool->status->value,
                 'lockedAt' => $ownedPool->locked_at?->toIso8601String(),
                 'canExtendDeadline' => $canExtendDeadline,
-                'extensionWindowEndsAt' => $canExtendDeadline ? $deadline->addHours(24)->toIso8601String() : null,
+                'extensionWindowEndsAt' => $canExtendDeadline
+                    ? $deadline->addHours(24)->toIso8601String()
+                    : null,
+                'canLock' => $ownedPool->status === PoolStatus::MoqReached
+                    && $paidQuantity >= $ownedPool->min_quantity,
+                'canEdit' => true,
             ],
             'participants' => $participants,
+            'shippingSummary' => [
+                'estimatedTotal' => $shippingTotal->toScale(2)->toString(),
+                'supplierAmount' => $supplierShipping,
+                'customerAmount' => $shippingTotal->minus($supplierShipping)->toScale(2)->toString(),
+            ],
+            'activities' => $activities,
         ]);
     }
 
@@ -184,6 +279,19 @@ class PoolController extends SupplierController
         }
 
         return back()->with('success', 'Deadline pool berhasil diperpanjang.');
+    }
+
+    /** @return Collection<int, ShippingCourier> */
+    private function availableCouriers(Supplier $supplier): Collection
+    {
+        return ShippingCourier::query()
+            ->where('is_active', true)
+            ->where(function (Builder $query) use ($supplier): void {
+                $query->where('courier_type', 'PLATFORM')
+                    ->orWhere('supplier_id', $supplier->id);
+            })
+            ->orderBy('courier_name')
+            ->get(['id', 'courier_name', 'courier_type']);
     }
 
     /** @return Builder<Pool> */

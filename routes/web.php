@@ -77,6 +77,10 @@ Route::prefix('supplier')
             ->name('pools.create');
         Route::post('/pools', [SupplierPoolController::class, 'store'])
             ->name('pools.store');
+        Route::get('/pools/{pool}/edit', [SupplierPoolController::class, 'edit'])
+            ->name('pools.edit');
+        Route::put('/pools/{pool}', [SupplierPoolController::class, 'update'])
+            ->name('pools.update');
         Route::get('/pools/{pool}', [SupplierPoolController::class, 'show'])
             ->name('pools.show');
         Route::post('/pools/{pool}/lock', [SupplierPoolController::class, 'lock'])
