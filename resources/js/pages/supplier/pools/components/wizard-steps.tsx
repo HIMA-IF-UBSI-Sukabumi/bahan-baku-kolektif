@@ -1,5 +1,6 @@
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import type {
     CourierOption,
@@ -7,7 +8,7 @@ import type {
     PoolFormErrors,
     ProductOption,
 } from '../types';
-import { formatRupiah } from '../utils';
+import { formatRupiah, poolImageUrl } from '../utils';
 
 const inputClass =
     'w-full rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none';
@@ -39,22 +40,95 @@ function Field({
     );
 }
 
+const PRODUCTS_PER_PAGE = 5;
+
 export function StepProduct({
     products,
     data,
     errors,
     setData,
+    locked,
 }: {
     products: ProductOption[];
     data: PoolFormData;
     errors: PoolFormErrors;
     setData: (field: keyof PoolFormData, value: string | number) => void;
+    locked: boolean;
 }) {
+    const [query, setQuery] = useState('');
+    const [page, setPage] = useState(1);
+
+    const filtered = products.filter((product) =>
+        product.name.toLowerCase().includes(query.trim().toLowerCase()),
+    );
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filtered.length / PRODUCTS_PER_PAGE),
+    );
+    const currentPage = Math.min(page, totalPages);
+    const visible = filtered.slice(
+        (currentPage - 1) * PRODUCTS_PER_PAGE,
+        currentPage * PRODUCTS_PER_PAGE,
+    );
+    const selected = products.find((product) => product.id === data.product_id);
+
+    const selectProduct = (id: string): void => {
+        setData('product_id', id);
+    };
+
+    const productRow = (product: ProductOption) => {
+        const image = poolImageUrl(product.image_path);
+        const radio = (
+            <input
+                type="radio"
+                name="product_id"
+                value={product.id}
+                checked={data.product_id === product.id}
+                disabled={locked}
+                onChange={() => selectProduct(product.id)}
+                className="size-4 text-harvest-amber"
+                aria-label={`Pilih ${product.name}`}
+            />
+        );
+
+        return (
+            <label
+                key={product.id}
+                className={cn(
+                    'flex cursor-pointer items-center gap-3',
+                    locked && 'cursor-not-allowed opacity-70',
+                )}
+            >
+                {radio}
+                {image ? (
+                    <img
+                        src={image}
+                        alt={product.name}
+                        className="size-12 shrink-0 rounded border border-card-border object-cover"
+                    />
+                ) : (
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded border border-card-border bg-pale-cream text-warm-brown">
+                        {product.name.charAt(0).toUpperCase()}
+                    </span>
+                )}
+                <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-body text-label-lg text-warm-brown">
+                        {product.name}
+                    </span>
+                    <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                        {formatRupiah(product.retail_price)} / {product.unit} •
+                        Stok {product.stock_quantity}
+                    </span>
+                </span>
+            </label>
+        );
+    };
+
     return (
         <section className="flex flex-col gap-4 rounded-lg border border-card-border bg-light-surface-container-lowest p-4 shadow-sm lg:p-6">
             <div>
                 <h2 className="font-headline text-title-md text-warm-brown lg:text-title-lg">
-                    1. PilihProduk &amp; Detail Pool
+                    1. Pilih Produk &amp; Detail Pool
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                     Satu pool hanya berlaku untuk satu produk aktif dari
@@ -62,44 +136,225 @@ export function StepProduct({
                 </p>
             </div>
 
-            <Field label="Pilih Produk" error={errors.product_id}>
-                <select
-                    value={data.product_id}
-                    onChange={(event) =>
-                        setData('product_id', event.target.value)
-                    }
-                    className={inputClass}
-                >
-                    <option value="">Pilih produk</option>
-                    {products.map((product) => (
-                        <option key={product.id} value={product.id}>
-                            {product.name} —{' '}
-                            {formatRupiah(product.retail_price)} /{' '}
-                            {product.unit} • Stok {product.stock_quantity}
-                        </option>
-                    ))}
-                </select>
-            </Field>
+            <div className="flex flex-col gap-3 rounded-lg border border-card-border bg-pale-cream p-3 lg:p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-headline text-title-md text-warm-brown">
+                        Daftar Produk
+                    </h3>
+                    <div className="relative flex items-center">
+                        <Search
+                            className="pointer-events-none absolute left-3 size-4 text-light-on-surface-variant"
+                            aria-hidden="true"
+                        />
+                        <input
+                            type="search"
+                            value={query}
+                            onChange={(event) => {
+                                setQuery(event.target.value);
+                                setPage(1);
+                            }}
+                            placeholder="Cari produk..."
+                            aria-label="Cari produk"
+                            className="w-full rounded border border-card-border bg-light-surface-container-lowest py-2 pr-3 pl-9 font-body text-body-sm lg:w-56"
+                        />
+                    </div>
+                </div>
 
-            <Field label="Judul Pool" error={errors.title}>
-                <input
-                    type="text"
-                    value={data.title}
-                    onChange={(event) => setData('title', event.target.value)}
-                    className={inputClass}
-                />
-            </Field>
+                <ul className="flex flex-col gap-2 lg:hidden">
+                    {visible.map(productRow)}
+                    {visible.length === 0 ? (
+                        <li className="rounded border border-card-border bg-light-surface-container-lowest p-3 font-body text-body-sm text-light-on-surface-variant">
+                            Tidak ada produk yang cocok.
+                        </li>
+                    ) : null}
+                </ul>
 
-            <Field label="Deskripsi Pool" error={errors.description}>
-                <textarea
-                    rows={3}
-                    value={data.description}
-                    onChange={(event) =>
-                        setData('description', event.target.value)
-                    }
-                    className={inputClass}
-                />
-            </Field>
+                <div className="hidden overflow-x-auto lg:block">
+                    <table className="w-full border-collapse text-left">
+                        <thead>
+                            <tr className="border-b border-card-border font-body text-label-sm text-light-on-surface-variant">
+                                <th className="py-2.5 pr-3">Pilih</th>
+                                <th className="py-2.5 pr-3">Produk</th>
+                                <th className="py-2.5 pr-3">Harga Retail</th>
+                                <th className="py-2.5">Stok</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-card-border font-body text-body-sm">
+                            {visible.map((product) => {
+                                const image = poolImageUrl(product.image_path);
+
+                                return (
+                                    <tr key={product.id}>
+                                        <td className="py-2.5 pr-3">
+                                            <input
+                                                type="radio"
+                                                name="product_id"
+                                                value={product.id}
+                                                checked={
+                                                    data.product_id ===
+                                                    product.id
+                                                }
+                                                disabled={locked}
+                                                onChange={() =>
+                                                    selectProduct(product.id)
+                                                }
+                                                aria-label={`Pilih ${product.name}`}
+                                                className="size-4 text-harvest-amber"
+                                            />
+                                        </td>
+                                        <td className="py-2.5 pr-3">
+                                            <div className="flex items-center gap-2.5">
+                                                {image ? (
+                                                    <img
+                                                        src={image}
+                                                        alt={product.name}
+                                                        className="size-10 rounded border border-card-border object-cover"
+                                                    />
+                                                ) : (
+                                                    <span className="flex size-10 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest text-warm-brown">
+                                                        {product.name
+                                                            .charAt(0)
+                                                            .toUpperCase()}
+                                                    </span>
+                                                )}
+                                                <span className="font-body text-label-lg text-warm-brown">
+                                                    {product.name}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td className="py-2.5 pr-3 text-warm-brown tabular-nums">
+                                            {formatRupiah(product.retail_price)}{' '}
+                                            / {product.unit}
+                                        </td>
+                                        <td className="py-2.5 text-warm-brown tabular-nums">
+                                            {product.stock_quantity}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                    {visible.length === 0 ? (
+                        <p className="p-3 font-body text-body-sm text-light-on-surface-variant">
+                            Tidak ada produk yang cocok.
+                        </p>
+                    ) : null}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+                        {filtered.length === 0
+                            ? '0 produk'
+                            : `${(currentPage - 1) * PRODUCTS_PER_PAGE + 1}–${Math.min(currentPage * PRODUCTS_PER_PAGE, filtered.length)} dari ${filtered.length} produk`}
+                    </p>
+                    <div className="flex items-center gap-1.5">
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setPage((value) => Math.max(1, value - 1))
+                            }
+                            disabled={currentPage === 1}
+                            aria-label="Halaman sebelumnya"
+                            className="flex size-8 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest disabled:opacity-40"
+                        >
+                            <ChevronLeft
+                                className="size-4"
+                                aria-hidden="true"
+                            />
+                        </button>
+                        <span className="font-body text-label-sm text-warm-brown tabular-nums">
+                            {currentPage} / {totalPages}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setPage((value) =>
+                                    Math.min(totalPages, value + 1),
+                                )
+                            }
+                            disabled={currentPage === totalPages}
+                            aria-label="Halaman berikutnya"
+                            className="flex size-8 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest disabled:opacity-40"
+                        >
+                            <ChevronRight
+                                className="size-4"
+                                aria-hidden="true"
+                            />
+                        </button>
+                    </div>
+                </div>
+                {errors.product_id ? (
+                    <p className="font-body text-label-sm text-danger-red">
+                        {errors.product_id}
+                    </p>
+                ) : null}
+                {locked ? (
+                    <p className="font-body text-body-sm text-info-blue">
+                        Produk tidak dapat diubah karena pool sudah memiliki
+                        partisipan.
+                    </p>
+                ) : null}
+            </div>
+
+            <div className="flex flex-col gap-3 rounded-lg border border-card-border bg-light-surface-container-lowest p-3 lg:p-4">
+                <h3 className="font-headline text-title-md text-warm-brown">
+                    Detail Pool
+                </h3>
+
+                {selected ? (
+                    <div className="flex items-center gap-3 rounded border border-card-border bg-pale-cream p-3">
+                        {poolImageUrl(selected.image_path) ? (
+                            <img
+                                src={poolImageUrl(selected.image_path)}
+                                alt={selected.name}
+                                className="size-14 shrink-0 rounded border border-card-border object-cover"
+                            />
+                        ) : (
+                            <span className="flex size-14 shrink-0 items-center justify-center rounded border border-card-border bg-light-surface-container-lowest text-warm-brown">
+                                {selected.name.charAt(0).toUpperCase()}
+                            </span>
+                        )}
+                        <div className="min-w-0">
+                            <p className="font-body text-body-sm text-light-on-surface-variant">
+                                Produk dipilih
+                            </p>
+                            <p className="truncate font-headline text-title-md text-warm-brown">
+                                {selected.name}
+                            </p>
+                            <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                                {formatRupiah(selected.retail_price)} /{' '}
+                                {selected.unit} • Stok {selected.stock_quantity}
+                            </p>
+                        </div>
+                    </div>
+                ) : (
+                    <p className="rounded border border-dashed border-card-border p-3 font-body text-body-sm text-light-on-surface-variant">
+                        Pilih produk terlebih dahulu dari daftar di atas.
+                    </p>
+                )}
+
+                <Field label="Judul Pool" error={errors.title}>
+                    <input
+                        type="text"
+                        value={data.title}
+                        onChange={(event) =>
+                            setData('title', event.target.value)
+                        }
+                        className={inputClass}
+                    />
+                </Field>
+
+                <Field label="Deskripsi Pool" error={errors.description}>
+                    <textarea
+                        rows={3}
+                        value={data.description}
+                        onChange={(event) =>
+                            setData('description', event.target.value)
+                        }
+                        className={inputClass}
+                    />
+                </Field>
+            </div>
         </section>
     );
 }

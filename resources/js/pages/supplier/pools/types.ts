@@ -58,6 +58,7 @@ export interface ProductOption {
     retail_price: string;
     stock_quantity: number;
     unit: string;
+    image_path: string | null;
 }
 
 export interface CourierOption {

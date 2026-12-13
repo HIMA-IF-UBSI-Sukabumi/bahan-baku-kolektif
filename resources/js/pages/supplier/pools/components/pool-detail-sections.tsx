@@ -77,7 +77,7 @@ export function PoolIdentityCard({ pool }: { pool: PoolShowData }) {
                         </span>
                     </div>
                     <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                    {/* TODO: CODE POOL DIAMBIL DARI ID ASLI DI DB, BUTUH TINDAKAN APAKAH AKAN TETAP DITAMPILKAN ATAU DIGANTI DENGAN YANG LAIN NANTI */}
+                        {/* TODO: CODE POOL DIAMBIL DARI ID ASLI DI DB, BUTUH TINDAKAN APAKAH AKAN TETAP DITAMPILKAN ATAU DIGANTI DENGAN YANG LAIN NANTI */}
                         {pool.code} • Harga Pool {formatRupiah(pool.poolPrice)}{' '}
                         ( Retail {formatRupiah(pool.retailPriceSnapshot)})
                     </p>

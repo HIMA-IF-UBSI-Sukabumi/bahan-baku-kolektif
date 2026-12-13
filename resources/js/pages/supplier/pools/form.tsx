@@ -73,7 +73,8 @@ export default function PoolForm({
     );
     const [step, setStep] = useState(0);
     const isEdit = mode !== 'create';
-    const locked = mode === 'edit-open' && (pool?.participantsCount ?? 0) > 0;
+    const productLocked = (pool?.participantsCount ?? 0) > 0;
+    const locked = mode === 'edit-open' && productLocked;
 
     const form = useForm<PoolFormData>(initialData(pool));
     const selectedProduct =
@@ -92,7 +93,7 @@ export default function PoolForm({
             event.preventDefault();
 
             form.transform((data) => {
-                const payload: Record<string, unknown> = locked
+                const payload: Record<string, unknown> = productLocked
                     ? {
                           title: data.title,
                           description: data.description,
@@ -236,6 +237,7 @@ export default function PoolForm({
                                     data={form.data}
                                     errors={form.errors}
                                     setData={setData}
+                                    locked={productLocked}
                                 />
                             ) : null}
                             {step === 1 ? (

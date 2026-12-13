@@ -12,6 +12,7 @@ use App\Http\Requests\Supplier\StorePoolRequest;
 use App\Http\Requests\Supplier\UpdatePoolRequest;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
+use App\Models\Product;
 use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Services\DeliveryAndRefundService;
@@ -76,10 +77,7 @@ class PoolController extends SupplierController
             'mode' => 'create',
             'canCreatePool' => $supplier->verification_status === VerificationStatus::Verified,
             'verificationStatus' => $supplier->verification_status->value,
-            'products' => $supplier->products()
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->get(['id', 'name', 'retail_price', 'stock_quantity', 'unit']),
+            'products' => $this->productOptions($supplier),
             'couriers' => $this->availableCouriers($supplier),
         ]);
     }
@@ -115,10 +113,7 @@ class PoolController extends SupplierController
             'mode' => $ownedPool->status === PoolStatus::Draft ? 'edit-draft' : 'edit-open',
             'canCreatePool' => $supplier->verification_status === VerificationStatus::Verified,
             'verificationStatus' => $supplier->verification_status->value,
-            'products' => $supplier->products()
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->get(['id', 'name', 'retail_price', 'stock_quantity', 'unit']),
+            'products' => $this->productOptions($supplier),
             'couriers' => $this->availableCouriers($supplier),
             'pool' => [
                 'id' => $ownedPool->id,
@@ -308,6 +303,34 @@ class PoolController extends SupplierController
         }
 
         return back()->with('success', 'Deadline pool berhasil diperpanjang.');
+    }
+
+    /**
+     * @return list<array{id: string, name: string, retail_price: string, stock_quantity: int, unit: string, image_path: string|null}>
+     */
+    private function productOptions(Supplier $supplier): array
+    {
+        $products = $supplier->products()
+            ->where('is_active', true)
+            ->with('images:id,product_id,image_path,is_primary')
+            ->orderBy('name')
+            ->get(['id', 'name', 'retail_price', 'stock_quantity', 'unit'])
+            ->map(static function (Product $product): array {
+                $image = $product->images->firstWhere('is_primary', true)
+                    ?? $product->images->first();
+
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'retail_price' => (string) $product->retail_price,
+                    'stock_quantity' => $product->stock_quantity,
+                    'unit' => $product->unit,
+                    'image_path' => $image?->image_path,
+                ];
+            })
+            ->all();
+
+        return array_values($products);
     }
 
     /** @return Collection<int, ShippingCourier> */
