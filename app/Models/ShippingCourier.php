@@ -54,10 +54,11 @@ class ShippingCourier extends Model
         return $this->hasMany(Delivery::class, 'courier_id');
     }
 
-    /** @return BelongsToMany<Pool, $this> */
+    /** @return BelongsToMany<Pool, $this, PoolCourier> */
     public function pools(): BelongsToMany
     {
-        return $this->belongsToMany(Pool::class, 'pool_couriers')
+        return $this->belongsToMany(Pool::class, 'pool_couriers', 'courier_id', 'pool_id')
+            ->using(PoolCourier::class)
             ->withTimestamps();
     }
 }

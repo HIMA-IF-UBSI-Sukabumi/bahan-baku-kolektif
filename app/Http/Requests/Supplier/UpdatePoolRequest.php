@@ -39,11 +39,12 @@ class UpdatePoolRequest extends FormRequest
             'intent' => ['required', Rule::in(['draft', 'publish'])],
             'title' => ['required', 'string', 'max:180'],
             'description' => ['nullable', 'string'],
-            'pool_price' => [$presence, 'numeric', 'min:0'],
-            'min_quantity' => [$presence, 'integer', 'min:1'],
-            'target_quantity' => [$presence, 'integer', 'min:1'],
+            'pool_price' => [$presence, 'nullable', 'numeric', 'min:0'],
+            'min_quantity' => [$presence, 'nullable', 'integer', 'min:1'],
+            'target_quantity' => [$presence, 'nullable', 'integer', 'min:1'],
             'supplier_shipping_share_percent' => [
                 $presence,
+                'nullable',
                 'integer',
                 Rule::in([0, 25, 50, 75, 100]),
             ],
@@ -63,8 +64,8 @@ class UpdatePoolRequest extends FormRequest
                         });
                     }),
             ],
-            'start_at' => [$presence, 'date'],
-            'deadline' => [$presence, 'date', 'after:start_at'],
+            'start_at' => [$presence, 'nullable', 'date'],
+            'deadline' => [$presence, 'nullable', 'date', 'after:start_at'],
         ];
 
         if ($presence === 'required') {
