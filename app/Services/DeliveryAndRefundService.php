@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Enums\CourierType;
 use App\Enums\DeliveryStatus;
 use App\Enums\ParticipantStatus;
 use App\Enums\PaymentStatus;
@@ -89,8 +88,8 @@ class DeliveryAndRefundService
                 throw new InvalidArgumentException('Delivery hanya dapat dibuat untuk pool yang sudah dikunci.');
             }
 
-            if (! $courier->is_active || ! $this->courierBelongsToPoolSupplier($courier, $pool)) {
-                throw new InvalidArgumentException('Kurir tidak aktif atau bukan milik supplier pool ini.');
+            if (! $courier->is_active || ! $courier->pools()->whereKey($pool->id)->exists()) {
+                throw new InvalidArgumentException('Kurir harus aktif dan terdaftar pada pool ini.');
             }
 
             if ($previousDelivery === null) {
@@ -416,16 +415,6 @@ class DeliveryAndRefundService
         $this->refreshPoolCompletion($participant->pool);
 
         return true;
-    }
-
-    private function courierBelongsToPoolSupplier(ShippingCourier $courier, Pool $pool): bool
-    {
-        if ($courier->courier_type === CourierType::Platform->value) {
-            return $courier->supplier_id === null;
-        }
-
-        return $courier->courier_type === CourierType::Supplier->value
-            && $courier->supplier_id === $pool->product->supplier_id;
     }
 
     private function deliveryProgressRank(DeliveryStatus $status): ?int

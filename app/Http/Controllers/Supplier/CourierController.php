@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Supplier;
 
 use App\Enums\CourierType;
+use App\Enums\PoolStatus;
 use App\Http\Requests\Supplier\StoreCourierRequest;
 use App\Http\Requests\Supplier\UpdateCourierRequest;
 use App\Models\ShippingCourier;
@@ -114,6 +115,13 @@ class CourierController extends SupplierController
     public function toggleActive(Request $request, string $courier): RedirectResponse
     {
         $ownedCourier = $this->ownedSupplierCourier($request, $courier);
+
+        if ($ownedCourier->is_active && $ownedCourier->pools()
+            ->whereNotIn('status', [PoolStatus::Completed, PoolStatus::Expired, PoolStatus::Canceled])
+            ->exists()) {
+            abort(409, 'Kurir yang sedang digunakan pool aktif tidak dapat dinonaktifkan.');
+        }
+
         $ownedCourier->update(['is_active' => ! $ownedCourier->is_active]);
 
         return back()->with('success', 'Status kurir berhasil diperbarui.');
@@ -123,7 +131,11 @@ class CourierController extends SupplierController
     {
         $ownedCourier = $this->ownedSupplierCourier($request, $courier);
 
-        abort_if($ownedCourier->deliveries()->exists(), 409, 'Kurir yang sudah digunakan pada pengiriman tidak dapat dihapus.');
+        abort_if(
+            $ownedCourier->deliveries()->exists() || $ownedCourier->pools()->exists(),
+            409,
+            'Kurir yang sudah digunakan pada pool atau pengiriman tidak dapat dihapus.',
+        );
 
         $logoPath = $ownedCourier->logo_path;
         DB::transaction(fn () => $ownedCourier->delete());

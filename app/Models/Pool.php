@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
@@ -86,5 +87,12 @@ class Pool extends Model
     public function payouts(): HasMany
     {
         return $this->hasMany(SupplierPayout::class);
+    }
+
+    /** @return BelongsToMany<ShippingCourier, $this> */
+    public function couriers(): BelongsToMany
+    {
+        return $this->belongsToMany(ShippingCourier::class, 'pool_couriers')
+            ->withTimestamps();
     }
 }

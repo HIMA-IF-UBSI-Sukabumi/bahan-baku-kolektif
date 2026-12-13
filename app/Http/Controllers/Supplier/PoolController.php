@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Supplier;
 
+use App\Enums\CourierType;
 use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
@@ -105,7 +106,9 @@ class PoolController extends SupplierController
     public function edit(Request $request, string $pool): Response
     {
         $supplier = $this->supplier($request);
-        $ownedPool = $this->supplierPoolQuery($supplier)->findOrFail($pool);
+        $ownedPool = $this->supplierPoolQuery($supplier)
+            ->with('couriers:id')
+            ->findOrFail($pool);
 
         return Inertia::render('supplier/pools/form', [
             'title' => 'Ubah Pool',
@@ -124,6 +127,7 @@ class PoolController extends SupplierController
                 'minQuantity' => $ownedPool->min_quantity,
                 'targetQuantity' => $ownedPool->target_quantity,
                 'shippingSharePercent' => $ownedPool->supplier_shipping_share_percent,
+                'courierIds' => $ownedPool->couriers->pluck('id')->map(static fn ($id): string => (string) $id)->all(),
                 'startAt' => $ownedPool->start_at?->toIso8601String() ?? '',
                 'deadline' => $ownedPool->deadline->toIso8601String(),
                 'status' => $ownedPool->status->value,
@@ -157,6 +161,7 @@ class PoolController extends SupplierController
         $supplier = $this->supplier($request);
         $ownedPool = $this->supplierPoolQuery($supplier)
             ->with([
+                'couriers:id,courier_name,courier_type,is_active',
                 'product' => fn ($query) => $query
                     ->select('id', 'name', 'unit', 'retail_price')
                     ->with('images:id,product_id,image_path,is_primary'),
@@ -167,6 +172,7 @@ class PoolController extends SupplierController
             ->with([
                 'customer:id,full_name',
                 'address:id,city',
+                'preferredCourier:id,courier_name,courier_type',
                 'latestTransaction:id,pool_participant_id,transaction_code,payment_status,attempt_number,created_at',
             ])
             ->latest('joined_at')
@@ -174,6 +180,12 @@ class PoolController extends SupplierController
             ->map(fn (PoolParticipant $participant): array => [
                 'id' => $participant->id,
                 'customerName' => $participant->customer->full_name,
+                'preferredCourier' => $participant->preferredCourier === null
+                    ? null
+                    : [
+                        'id' => $participant->preferredCourier->id,
+                        'name' => $participant->preferredCourier->courier_name,
+                    ],
                 'quantity' => $participant->quantity,
                 'city' => $participant->address->city,
                 'totalAmount' => (string) $participant->total_amount,
@@ -238,6 +250,14 @@ class PoolController extends SupplierController
                 'title' => $ownedPool->title,
                 'description' => $ownedPool->description,
                 'product' => $ownedPool->product,
+                'couriers' => $ownedPool->couriers
+                    ->where('is_active', true)
+                    ->map(static fn (ShippingCourier $courier): array => [
+                        'id' => $courier->id,
+                        'name' => $courier->courier_name,
+                        'type' => $courier->courier_type->value,
+                    ])
+                    ->values(),
                 'imagePath' => $primaryImage?->image_path,
                 'code' => 'PL-'.strtoupper($ownedPool->id),
                 'participantsCount' => $participantsCount,
@@ -339,8 +359,13 @@ class PoolController extends SupplierController
         return ShippingCourier::query()
             ->where('is_active', true)
             ->where(function (Builder $query) use ($supplier): void {
-                $query->where('courier_type', 'PLATFORM')
-                    ->orWhere('supplier_id', $supplier->id);
+                $query->where(static function (Builder $platformQuery): void {
+                    $platformQuery->where('courier_type', CourierType::Platform)
+                        ->whereNull('supplier_id');
+                })->orWhere(static function (Builder $supplierQuery) use ($supplier): void {
+                    $supplierQuery->where('courier_type', CourierType::Supplier)
+                        ->where('supplier_id', $supplier->id);
+                });
             })
             ->orderBy('courier_name')
             ->get(['id', 'courier_name', 'courier_type']);

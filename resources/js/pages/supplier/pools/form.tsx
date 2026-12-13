@@ -38,6 +38,7 @@ function initialData(pool: PoolFormProps['pool']): PoolFormData {
             min_quantity: 1,
             target_quantity: 1,
             supplier_shipping_share_percent: 50,
+            courier_ids: [],
             start_at: toInputValue(new Date().toISOString()),
             deadline: toInputValue(
                 new Date(Date.now() + 3 * 86_400_000).toISOString(),
@@ -53,6 +54,7 @@ function initialData(pool: PoolFormProps['pool']): PoolFormData {
         min_quantity: pool.minQuantity,
         target_quantity: pool.targetQuantity,
         supplier_shipping_share_percent: pool.shippingSharePercent,
+        courier_ids: pool.courierIds,
         start_at: toInputValue(pool.startAt),
         deadline: toInputValue(pool.deadline),
     };
@@ -79,10 +81,17 @@ export default function PoolForm({
     const form = useForm<PoolFormData>(initialData(pool));
     const selectedProduct =
         products.find((product) => product.id === form.data.product_id) ?? null;
+    const stockQuantity = selectedProduct?.stock_quantity ?? 0;
+    const targetBelowMoq = form.data.target_quantity < form.data.min_quantity;
+    const targetAboveStock =
+        selectedProduct !== null && form.data.target_quantity > stockQuantity;
+    const moqAboveStock =
+        selectedProduct !== null && form.data.min_quantity > stockQuantity;
+    const pricingInvalid = targetBelowMoq || targetAboveStock || moqAboveStock;
 
     const setData = (
         field: keyof PoolFormData,
-        value: string | number,
+        value: string | number | string[],
     ): void => {
         form.setData(field, value as never);
     };
@@ -123,10 +132,22 @@ export default function PoolForm({
             form.post(supplier.pools.store.url(), { preserveScroll: true });
         };
 
-    const next = (): void => setStep((current) => Math.min(current + 1, 3));
+    const next = (): void => {
+        if (step === 1 && pricingInvalid) {
+            return;
+        }
+
+        if (step === 2 && form.data.courier_ids.length === 0) {
+            return;
+        }
+
+        setStep((current) => Math.min(current + 1, 3));
+    };
     const back = (): void => setStep((current) => Math.max(current - 1, 0));
 
-    const publishDisabled = !canCreatePool && mode !== 'edit-open';
+    const publishDisabled =
+        (!canCreatePool && mode !== 'edit-open') ||
+        form.data.courier_ids.length === 0;
 
     return (
         <>
@@ -255,6 +276,7 @@ export default function PoolForm({
                                     data={form.data}
                                     errors={form.errors}
                                     setData={setData}
+                                    locked={productLocked}
                                 />
                             ) : null}
                             {step === 3 ? (
@@ -288,12 +310,22 @@ export default function PoolForm({
                                     )}
                                 </div>
 
+                                {step === 1 && pricingInvalid ? (
+                                    <p className="w-full font-body text-label-sm text-danger-red">
+                                        Perbaiki MOQ / target kuantitas terlebih
+                                        dahulu sebelum melanjutkan.
+                                    </p>
+                                ) : null}
+
                                 <div className="flex flex-wrap gap-2">
                                     {step < 3 ? (
                                         <button
                                             type="button"
                                             onClick={next}
-                                            className="inline-flex items-center gap-1.5 rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber"
+                                            disabled={
+                                                step === 1 && pricingInvalid
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber disabled:opacity-50"
                                         >
                                             Lanjut
                                             <ArrowRight
@@ -313,7 +345,10 @@ export default function PoolForm({
                                             <button
                                                 type="submit"
                                                 onClick={submit('publish')}
-                                                disabled={publishDisabled}
+                                                disabled={
+                                                    publishDisabled ||
+                                                    pricingInvalid
+                                                }
                                                 className="rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber disabled:opacity-50"
                                             >
                                                 Buka Pool

@@ -17,18 +17,21 @@ use Illuminate\Support\Carbon;
  * @property string $id
  * @property string $pool_id
  * @property string $customer_id
+ * @property string|null $preferred_courier_id
  * @property int $quantity
  * @property ParticipantStatus $status
  * @property Carbon $joined_at
  * @property-read Pool $pool
  * @property-read Customer $customer
  * @property-read CustomerAddress $address
+ * @property-read ShippingCourier|null $preferredCourier
  * @property-read PoolParticipantTransaction|null $latestTransaction
  */
 #[Fillable([
     'pool_id',
     'customer_id',
     'customer_address_id',
+    'preferred_courier_id',
     'quantity',
     'unit_price_snapshot',
     'subtotal',
@@ -80,6 +83,12 @@ class PoolParticipant extends Model
     public function address(): BelongsTo
     {
         return $this->belongsTo(CustomerAddress::class, 'customer_address_id');
+    }
+
+    /** @return BelongsTo<ShippingCourier, $this> */
+    public function preferredCourier(): BelongsTo
+    {
+        return $this->belongsTo(ShippingCourier::class, 'preferred_courier_id');
     }
 
     /** @return HasMany<PoolParticipantTransaction, $this> */

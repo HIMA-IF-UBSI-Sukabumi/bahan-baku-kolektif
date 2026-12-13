@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\CourierType;
 use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
 use App\Models\Pool;
 use App\Models\Product;
+use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use Brick\Math\BigDecimal;
 use Carbon\CarbonImmutable;
@@ -29,7 +31,7 @@ class SupplierPoolService
             // start_at is only set when the supplier presses "Buka Pool".
             $fallbackStart = CarbonImmutable::now()->startOfDay();
 
-            return $product->pools()->create([
+            $pool = $product->pools()->create([
                 'title' => $data['title'],
                 'description' => $data['description'] ?? null,
                 'retail_price_snapshot' => $product->retail_price,
@@ -42,6 +44,9 @@ class SupplierPoolService
                 'deadline' => $fallbackStart->addDays(30),
                 'status' => PoolStatus::Draft,
             ]);
+            $this->syncCouriers($pool, $data);
+
+            return $pool;
         });
     }
 
@@ -53,7 +58,7 @@ class SupplierPoolService
             $this->assertVerified($product->supplier);
             $values = $this->validatedPublishValues($product, $data);
 
-            return $product->pools()->create([
+            $pool = $product->pools()->create([
                 ...$values,
                 'title' => $data['title'],
                 'description' => $data['description'] ?? null,
@@ -61,6 +66,9 @@ class SupplierPoolService
                 'current_quantity' => 0,
                 'status' => PoolStatus::Open,
             ]);
+            $this->syncCouriers($pool, $data);
+
+            return $pool;
         });
     }
 
@@ -82,7 +90,7 @@ class SupplierPoolService
                 ->exists();
 
             if ($hasParticipants) {
-                foreach (['pool_price', 'min_quantity', 'target_quantity', 'supplier_shipping_share_percent', 'start_at', 'deadline', 'product_id'] as $field) {
+                foreach (['pool_price', 'min_quantity', 'target_quantity', 'supplier_shipping_share_percent', 'courier_ids', 'start_at', 'deadline', 'product_id'] as $field) {
                     if (array_key_exists($field, $data)) {
                         throw new InvalidArgumentException('Harga dan kuantitas tidak dapat diubah setelah ada peserta.');
                     }
@@ -107,6 +115,7 @@ class SupplierPoolService
                     'retail_price_snapshot' => $product->retail_price,
                     'status' => PoolStatus::Open,
                 ]);
+                $this->syncCouriers($lockedPool, $data);
 
                 return $lockedPool->fresh();
             }
@@ -122,6 +131,8 @@ class SupplierPoolService
                     : null,
                 'deadline' => isset($data['deadline']) ? CarbonImmutable::parse((string) $data['deadline']) : null,
             ], static fn ($value) => $value !== null));
+
+            $this->syncCouriers($lockedPool, $data);
 
             return $lockedPool->fresh();
         });
@@ -191,12 +202,56 @@ class SupplierPoolService
         }
     }
 
+    /** @param array<string, mixed> $data */
+    private function syncCouriers(Pool $pool, array $data): void
+    {
+        if (! array_key_exists('courier_ids', $data)) {
+            return;
+        }
+
+        $rawCourierIds = $data['courier_ids'];
+
+        if (! is_array($rawCourierIds)) {
+            throw new InvalidArgumentException('Daftar kurir pool tidak valid.');
+        }
+
+        $courierIds = array_values(array_unique(array_map('strval', $rawCourierIds)));
+        $pool->loadMissing('product');
+
+        $eligibleIds = ShippingCourier::query()
+            ->whereIn('id', $courierIds)
+            ->where('is_active', true)
+            ->where(static function ($query) use ($pool): void {
+                $query->where(static function ($platformQuery): void {
+                    $platformQuery->where('courier_type', CourierType::Platform->value)
+                        ->whereNull('supplier_id');
+                })->orWhere(static function ($supplierQuery) use ($pool): void {
+                    $supplierQuery->where('courier_type', CourierType::Supplier->value)
+                        ->where('supplier_id', $pool->product->supplier_id);
+                });
+            })
+            ->lockForUpdate()
+            ->pluck('id')
+            ->map(static fn ($id): string => (string) $id)
+            ->all();
+
+        if (count($eligibleIds) !== count($courierIds)) {
+            throw new InvalidArgumentException('Pilih kurir aktif dari platform atau milik supplier ini.');
+        }
+
+        $pool->couriers()->sync($eligibleIds);
+    }
+
     /**
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
     private function validatedPublishValues(Product $product, array $data): array
     {
+        if (! isset($data['courier_ids']) || ! is_array($data['courier_ids']) || $data['courier_ids'] === []) {
+            throw new InvalidArgumentException('Pilih minimal satu kurir untuk pool.');
+        }
+
         $minQuantity = (int) ($data['min_quantity'] ?? 0);
         $targetQuantity = (int) ($data['target_quantity'] ?? 0);
         $poolPrice = (string) ($data['pool_price'] ?? '0');

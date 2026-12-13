@@ -1,7 +1,18 @@
-import { AlertCircle, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { Link } from '@inertiajs/react';
+import {
+    AlertCircle,
+    ChevronLeft,
+    ChevronRight,
+    HelpCircle,
+    Lock,
+    Package,
+    Search,
+    Tag,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import supplier from '@/routes/supplier';
 import type {
     CourierOption,
     PoolFormData,
@@ -52,7 +63,10 @@ export function StepProduct({
     products: ProductOption[];
     data: PoolFormData;
     errors: PoolFormErrors;
-    setData: (field: keyof PoolFormData, value: string | number) => void;
+    setData: (
+        field: keyof PoolFormData,
+        value: string | number | string[],
+    ) => void;
     locked: boolean;
 }) {
     const [query, setQuery] = useState('');
@@ -369,20 +383,42 @@ export function StepPricing({
     product: ProductOption | null;
     data: PoolFormData;
     errors: PoolFormErrors;
-    setData: (field: keyof PoolFormData, value: string | number) => void;
+    setData: (
+        field: keyof PoolFormData,
+        value: string | number | string[],
+    ) => void;
     locked: boolean;
 }) {
-    const savings =
-        product && Number(data.pool_price) > 0
-            ? Math.round(
-                  (1 - Number(data.pool_price) / Number(product.retail_price)) *
-                      100,
-              )
-            : 0;
+    const retail = product ? Number(product.retail_price) : 0;
+    const price = Number(data.pool_price);
+    const discountPercent =
+        retail > 0 && price > 0 ? (1 - price / retail) * 100 : 0;
+    const roundedDiscount = Math.round(discountPercent / 5) * 5;
+    const activeDiscount =
+        roundedDiscount >= 5 &&
+        roundedDiscount <= 30 &&
+        Math.abs(discountPercent - roundedDiscount) < 0.5
+            ? roundedDiscount
+            : 'manual';
+    const customerSavings = retail > price ? retail - price : 0;
+    const priceExceedsRetail = retail > 0 && price > retail;
+    const stockQuantity = product?.stock_quantity ?? 0;
+    const moqAboveStock = product !== null && data.min_quantity > stockQuantity;
+    const targetAboveStock =
+        product !== null && data.target_quantity > stockQuantity;
+    const targetBelowMoq = data.target_quantity < data.min_quantity;
+
+    const applyDiscount = (value: string): void => {
+        if (value === 'manual' || !product || retail <= 0) {
+            return;
+        }
+
+        setData('pool_price', (retail * (1 - Number(value) / 100)).toFixed(2));
+    };
 
     return (
-        <section className="flex flex-col gap-4 rounded-lg border border-card-border bg-light-surface-container-lowest p-4 shadow-sm lg:p-6">
-            <div>
+        <section className="flex flex-col gap-4 rounded-lg border border-card-border bg-light-surface-container-lowest p-4 shadow-sm lg:gap-5 lg:p-6">
+            <div className="flex flex-col gap-1">
                 <h2 className="font-headline text-title-md text-warm-brown lg:text-title-lg">
                     2. Harga &amp; Kuantitas
                 </h2>
@@ -393,20 +429,53 @@ export function StepPricing({
             </div>
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-                <Field
-                    label="Harga Retail (Snapshot)"
-                    error={errors.pool_price}
-                >
-                    <input
-                        value={
-                            product ? formatRupiah(product.retail_price) : '-'
-                        }
-                        readOnly
-                        className={cn(inputClass, 'bg-pale-cream tabular-nums')}
-                    />
-                </Field>
+                <div className="flex flex-col gap-1.5">
+                    <label className="flex items-center gap-1.5 font-body text-label-lg text-warm-brown">
+                        <span>Harga Retail (Snapshot)</span>
+                        <Lock
+                            className="size-4 text-light-on-surface-variant"
+                            aria-hidden="true"
+                        />
+                    </label>
+                    <div className="rounded border border-card-border bg-pale-cream px-3 py-2.5 font-body text-body-md text-light-on-surface-variant tabular-nums lg:px-3.5">
+                        {product ? formatRupiah(product.retail_price) : '-'}
+                    </div>
+                    <span className="hidden font-body text-body-sm text-light-on-surface-variant lg:block">
+                        Disimpan sebagai harga pembanding saat pool dibuka.
+                    </span>
+                </div>
 
-                <Field label="Harga Pool (Rp)" error={errors.pool_price}>
+                <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                        <label className="font-body text-label-lg text-warm-brown">
+                            Harga Pool (Rp)
+                        </label>
+                        {discountPercent > 0 ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-savings-bg px-2.5 py-0.5 font-body text-label-sm text-savings-green tabular-nums">
+                                <Tag className="size-3.5" aria-hidden="true" />
+                                <span>
+                                    Hemat{' '}
+                                    {Math.max(1, Math.round(discountPercent))}%
+                                </span>
+                            </span>
+                        ) : null}
+                    </div>
+
+                    <select
+                        value={String(activeDiscount)}
+                        onChange={(event) => applyDiscount(event.target.value)}
+                        disabled={locked || !product}
+                        aria-label="Pilihan diskon harga pool"
+                        className={cn(inputClass, 'disabled:opacity-60')}
+                    >
+                        <option value="manual">Input harga manual</option>
+                        {[5, 10, 15, 20, 25, 30].map((percent) => (
+                            <option key={percent} value={percent}>
+                                Diskon {percent}%
+                            </option>
+                        ))}
+                    </select>
+
                     <input
                         type="number"
                         min="0"
@@ -416,16 +485,44 @@ export function StepPricing({
                         onChange={(event) =>
                             setData('pool_price', event.target.value)
                         }
-                        className={cn(inputClass, 'tabular-nums')}
+                        className={cn(
+                            inputClass,
+                            'tabular-nums',
+                            errors.pool_price && 'border-danger-red',
+                        )}
                     />
-                    {savings > 0 ? (
-                        <p className="font-body text-label-sm text-savings-green">
-                            Hemat {savings}%
+                    {errors.pool_price ? (
+                        <p className="font-body text-label-sm text-danger-red">
+                            {errors.pool_price}
                         </p>
                     ) : null}
-                </Field>
+                    {priceExceedsRetail ? (
+                        <p className="font-body text-label-sm text-danger-red">
+                            Harga pool tidak boleh lebih mahal dari harga
+                            retail.
+                        </p>
+                    ) : null}
+                    {customerSavings > 0 && retail > price ? (
+                        <span className="font-body text-body-sm text-savings-green tabular-nums">
+                            Customer hemat{' '}
+                            {formatRupiah(customerSavings.toFixed(0))} per{' '}
+                            {product?.unit ?? 'unit'}.
+                        </span>
+                    ) : null}
+                </div>
+            </div>
 
-                <Field label="MOQ" error={errors.min_quantity}>
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
+                <div className="flex flex-col gap-1.5">
+                    <label className="flex items-center gap-1.5 font-body text-label-lg text-warm-brown">
+                        <span>MOQ (kuantitas minimum agar pool diproses)</span>
+                        <span
+                            title="Jika total pesanan mencapai MOQ sebelum deadline, pool akan diproses dan dikirim."
+                            aria-hidden="true"
+                        >
+                            <HelpCircle className="size-4 shrink-0 text-light-on-surface-variant" />
+                        </span>
+                    </label>
                     <input
                         type="number"
                         min="1"
@@ -434,11 +531,40 @@ export function StepPricing({
                         onChange={(event) =>
                             setData('min_quantity', Number(event.target.value))
                         }
-                        className={cn(inputClass, 'tabular-nums')}
+                        className={cn(
+                            inputClass,
+                            'tabular-nums',
+                            (errors.min_quantity || moqAboveStock) &&
+                                'border-danger-red',
+                        )}
                     />
-                </Field>
+                    {errors.min_quantity ? (
+                        <p className="font-body text-label-sm text-danger-red">
+                            {errors.min_quantity}
+                        </p>
+                    ) : null}
+                    {moqAboveStock ? (
+                        <p className="font-body text-label-sm text-danger-red">
+                            MOQ melebihi stok produk ({stockQuantity}{' '}
+                            {product?.unit ?? ''}).
+                        </p>
+                    ) : (
+                        <span className="font-body text-body-sm text-light-on-surface-variant">
+                            Batas minimal agar pengiriman berjalan.
+                        </span>
+                    )}
+                </div>
 
-                <Field label="Target Kuantitas" error={errors.target_quantity}>
+                <div className="flex flex-col gap-1.5">
+                    <label className="flex items-center gap-1.5 font-body text-label-lg text-warm-brown">
+                        <span>Target Kuantitas</span>
+                        <span
+                            title="Kapasitas maksimal unit yang dapat dipesan dalam pool ini. Harus minimal sama dengan MOQ."
+                            aria-hidden="true"
+                        >
+                            <HelpCircle className="size-4 shrink-0 text-light-on-surface-variant" />
+                        </span>
+                    </label>
                     <input
                         type="number"
                         min="1"
@@ -450,16 +576,55 @@ export function StepPricing({
                                 Number(event.target.value),
                             )
                         }
-                        className={cn(inputClass, 'tabular-nums')}
+                        className={cn(
+                            inputClass,
+                            'tabular-nums',
+                            (errors.target_quantity ||
+                                targetAboveStock ||
+                                targetBelowMoq) &&
+                                'border-danger-red',
+                        )}
                     />
-                </Field>
+                    {errors.target_quantity ? (
+                        <p className="font-body text-label-sm text-danger-red">
+                            {errors.target_quantity}
+                        </p>
+                    ) : null}
+                    {targetAboveStock ? (
+                        <p className="font-body text-label-sm text-danger-red tabular-nums">
+                            Target melebihi stok produk (maksimal{' '}
+                            {stockQuantity} {product?.unit ?? ''}).
+                        </p>
+                    ) : targetBelowMoq ? (
+                        <p className="font-body text-label-sm text-danger-red tabular-nums">
+                            Target minimal harus sama dengan MOQ (
+                            {data.min_quantity}).
+                        </p>
+                    ) : (
+                        <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                            Target minimal harus sama dengan MOQ (
+                            {data.min_quantity}).
+                        </span>
+                    )}
+                </div>
             </div>
 
             {product ? (
-                <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                    Stok produk: {product.stock_quantity} {product.unit}{' '}
-                    tersedia.
-                </p>
+                <div className="flex items-center gap-2.5 rounded-lg border border-card-border bg-pale-cream p-3.5">
+                    <Package
+                        className="size-4 shrink-0 text-harvest-amber"
+                        aria-hidden="true"
+                    />
+                    <span className="font-body text-body-sm text-warm-brown tabular-nums">
+                        Stok produk: {product.stock_quantity} {product.unit}{' '}
+                        tersedia
+                        <span className="hidden lg:inline">
+                            {' '}
+                            di gudang untuk dialokasikan
+                        </span>
+                        .
+                    </span>
+                </div>
             ) : null}
             {locked ? (
                 <p className="font-body text-body-sm text-info-blue">
@@ -475,20 +640,47 @@ export function StepSchedule({
     data,
     errors,
     setData,
+    locked,
 }: {
     couriers: CourierOption[];
     data: PoolFormData;
     errors: PoolFormErrors;
-    setData: (field: keyof PoolFormData, value: string | number) => void;
+    setData: (
+        field: keyof PoolFormData,
+        value: string | number | string[],
+    ) => void;
+    locked: boolean;
 }) {
+    const share = data.supplier_shipping_share_percent;
+    const customerShare = 100 - share;
+    const sharePhrase: Record<number, string> = {
+        0: 'tidak menanggung',
+        25: 'menanggung seperempat',
+        50: 'membayar setengah',
+        75: 'menanggung tiga perempat',
+        100: 'menanggung seluruh',
+    };
+
+    const toggleCourier = (id: string): void => {
+        const selected = data.courier_ids.includes(id);
+
+        setData(
+            'courier_ids',
+            selected
+                ? data.courier_ids.filter((item) => item !== id)
+                : [...data.courier_ids, id],
+        );
+    };
+
     return (
-        <section className="flex flex-col gap-4 rounded-lg border border-card-border bg-light-surface-container-lowest p-4 shadow-sm lg:p-6">
-            <div>
+        <section className="flex flex-col gap-4 rounded-lg border border-card-border bg-light-surface-container-lowest p-4 shadow-sm lg:gap-5 lg:p-6">
+            <div className="flex flex-col gap-1">
                 <h2 className="font-headline text-title-md text-warm-brown lg:text-title-lg">
                     3. Jadwal &amp; Ongkir
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Atur masa aktif pool dan pembagian subsidi ongkir.
+                    Atur masa aktif pool, pembagian subsidi ongkir, dan kurir
+                    yang tersedia.
                 </p>
             </div>
 
@@ -515,32 +707,154 @@ export function StepSchedule({
                 </Field>
             </div>
 
-            <Field
-                label="Ongkir ditanggung supplier"
-                error={errors.supplier_shipping_share_percent}
-            >
-                <select
-                    value={data.supplier_shipping_share_percent}
-                    onChange={(event) =>
-                        setData(
-                            'supplier_shipping_share_percent',
-                            Number(event.target.value),
-                        )
-                    }
-                    className={inputClass}
+            <div className="flex flex-col gap-2.5">
+                <span className="font-body text-label-lg text-warm-brown">
+                    <span className="lg:hidden">
+                        Ongkir ditanggung supplier
+                    </span>
+                    <span className="hidden lg:inline">
+                        Ongkir yang ditanggung supplier
+                    </span>
+                </span>
+                <div
+                    role="radiogroup"
+                    aria-label="Persentase ongkir ditanggung supplier"
+                    className="grid grid-cols-5 gap-1 rounded border border-card-border bg-pale-cream p-1 lg:gap-2 lg:rounded-lg lg:p-1.5"
                 >
                     {[0, 25, 50, 75, 100].map((percent) => (
-                        <option key={percent} value={percent}>
+                        <button
+                            key={percent}
+                            type="button"
+                            disabled={locked}
+                            aria-checked={share === percent}
+                            role="radio"
+                            onClick={() =>
+                                setData(
+                                    'supplier_shipping_share_percent',
+                                    percent,
+                                )
+                            }
+                            className={cn(
+                                'duration-state-change rounded py-1.5 font-body text-label-sm text-warm-brown tabular-nums transition-colors ease-state-change hover:bg-warm-cream lg:py-2 lg:text-label-lg',
+                                share === percent &&
+                                    'bg-harvest-amber text-on-harvest-amber hover:bg-harvest-amber',
+                                locked && 'cursor-not-allowed opacity-60',
+                            )}
+                        >
                             {percent}%
-                        </option>
+                        </button>
                     ))}
-                </select>
-            </Field>
+                </div>
 
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-                Kurir tersedia:{' '}
-                {couriers.map((c) => c.courier_name).join(', ') || '-'}
-            </p>
+                <div className="flex flex-col gap-2 rounded-lg border border-card-border bg-pale-cream p-3 lg:gap-2.5 lg:p-4">
+                    <div className="flex items-center justify-between font-body text-label-sm tabular-nums">
+                        <span className="text-savings-green">
+                            Supplier: {share}%
+                        </span>
+                        <span className="text-warm-brown">
+                            Customer: {customerShare}%
+                        </span>
+                    </div>
+                    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-light-surface-container lg:h-3">
+                        <div
+                            className="h-full bg-savings-green"
+                            style={{ width: `${share}%` }}
+                        />
+                        <div
+                            className="h-full bg-harvest-amber"
+                            style={{ width: `${customerShare}%` }}
+                        />
+                    </div>
+                    <p className="font-body text-body-sm text-warm-brown">
+                        Dengan {share}%, supplier{' '}
+                        {sharePhrase[share] ?? 'bagian'} ongkir tiap pesanan,
+                        sisanya dibayar customer.
+                    </p>
+                    {errors.supplier_shipping_share_percent ? (
+                        <p className="font-body text-label-sm text-danger-red">
+                            {errors.supplier_shipping_share_percent}
+                        </p>
+                    ) : null}
+                </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+                <span className="font-body text-label-lg text-warm-brown">
+                    Kurir
+                </span>
+
+                {couriers.length === 0 ? (
+                    <div className="flex flex-col items-start gap-2 rounded-lg border border-dashed border-card-border bg-pale-cream p-4">
+                        <p className="font-body text-body-sm text-warm-brown">
+                            Belum ada kurir tersedia. Tambahkan kurir di menu
+                            Kurir Saya terlebih dahulu.
+                        </p>
+                        <Link
+                            href={supplier.couriers.index.url()}
+                            className="font-body text-label-sm text-amber-hover hover:underline"
+                        >
+                            Buka Kurir Saya
+                        </Link>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-2.5">
+                        {couriers.map((courier) => {
+                            const checked = data.courier_ids.includes(
+                                courier.id,
+                            );
+                            const isSupplierCourier =
+                                courier.courier_type === 'SUPPLIER';
+
+                            return (
+                                <label
+                                    key={courier.id}
+                                    className={cn(
+                                        'duration-state-change flex cursor-pointer items-start gap-2.5 rounded border p-3 transition-colors ease-state-change',
+                                        checked
+                                            ? 'border-harvest-amber bg-harvest-amber/10'
+                                            : 'border-card-border bg-light-surface-container-lowest hover:bg-warm-cream',
+                                        locked &&
+                                            'cursor-not-allowed opacity-60',
+                                    )}
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={checked}
+                                        disabled={locked}
+                                        onChange={() =>
+                                            toggleCourier(courier.id)
+                                        }
+                                        className="mt-0.5 rounded-sm text-harvest-amber"
+                                        aria-label={`Pilih kurir ${courier.courier_name}`}
+                                    />
+                                    <span className="flex min-w-0 flex-col">
+                                        <span className="font-body text-label-lg text-warm-brown">
+                                            {courier.courier_name}
+                                        </span>
+                                        <span
+                                            className={cn(
+                                                'font-body text-body-sm',
+                                                isSupplierCourier
+                                                    ? 'text-savings-green'
+                                                    : 'text-light-on-surface-variant',
+                                            )}
+                                        >
+                                            {isSupplierCourier
+                                                ? 'Kurir Saya'
+                                                : 'Kurir Platform'}
+                                        </span>
+                                    </span>
+                                </label>
+                            );
+                        })}
+                    </div>
+                )}
+                {errors.courier_ids ? (
+                    <p className="font-body text-label-sm text-danger-red">
+                        {errors.courier_ids}
+                    </p>
+                ) : null}
+            </div>
         </section>
     );
 }

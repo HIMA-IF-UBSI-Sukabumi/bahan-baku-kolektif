@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Supplier;
 
-use App\Enums\CourierType;
 use App\Enums\DeliveryStatus;
 use App\Http\Requests\Supplier\FailDeliveryRequest;
 use App\Http\Requests\Supplier\RetryDeliveryDecisionRequest;
@@ -12,7 +11,6 @@ use App\Http\Requests\Supplier\StoreDeliveryRequest;
 use App\Http\Requests\Supplier\UpdateDeliveryStatusRequest;
 use App\Models\Delivery;
 use App\Models\Pool;
-use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Services\DeliveryAndRefundService;
 use Illuminate\Database\Eloquent\Builder;
@@ -55,8 +53,17 @@ class DeliveryController extends SupplierController
         $data = $request->validated();
 
         $participant = $ownedPool->participants()->whereKey($data['participant_id'])->firstOrFail();
-        $courier = $this->availableCourierQuery($supplier)
-            ->whereKey($data['courier_id'])
+        $courierId = $data['courier_id'] ?? $participant->preferred_courier_id;
+
+        if ($courierId === null) {
+            throw ValidationException::withMessages([
+                'courier_id' => 'Customer belum memilih kurir. Pilih salah satu kurir yang tersedia di pool.',
+            ]);
+        }
+
+        $courier = $ownedPool->couriers()
+            ->where('is_active', true)
+            ->whereKey((string) $courierId)
             ->firstOrFail();
 
         try {
@@ -164,20 +171,5 @@ class DeliveryController extends SupplierController
     {
         return Pool::query()->whereHas('product', fn (Builder $query) => $query
             ->where('supplier_id', $supplier->id));
-    }
-
-    /** @return Builder<ShippingCourier> */
-    private function availableCourierQuery(Supplier $supplier): Builder
-    {
-        return ShippingCourier::query()
-            ->where('is_active', true)
-            ->where(function (Builder $query) use ($supplier): void {
-                $query->where(fn (Builder $platformQuery) => $platformQuery
-                    ->where('courier_type', CourierType::Platform)
-                    ->whereNull('supplier_id'))
-                    ->orWhere(fn (Builder $supplierQuery) => $supplierQuery
-                        ->where('courier_type', CourierType::Supplier)
-                        ->where('supplier_id', $supplier->id));
-            });
     }
 }

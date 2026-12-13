@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Supplier;
 
+use App\Enums\CourierType;
+use App\Enums\ParticipantStatus;
+use App\Models\Pool;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Validation\Validator;
@@ -20,7 +23,16 @@ class UpdatePoolRequest extends FormRequest
     /** @return array<string, array<int, mixed>> */
     public function rules(): array
     {
-        $presence = $this->input('intent') === 'draft' ? 'sometimes' : 'required';
+        $supplierId = $this->user()?->supplier?->getKey();
+        $pool = Pool::query()
+            ->whereHas('product', fn ($query) => $query->where('supplier_id', $supplierId))
+            ->find((string) $this->route('pool'));
+        $hasParticipants = $pool?->participants()
+            ->where('status', '!=', ParticipantStatus::Cancelled)
+            ->exists() ?? false;
+        $presence = $this->input('intent') === 'draft' || $hasParticipants
+            ? 'sometimes'
+            : 'required';
 
         /** @var array<string, array<int, mixed>> $rules */
         $rules = [
@@ -35,12 +47,29 @@ class UpdatePoolRequest extends FormRequest
                 'integer',
                 Rule::in([0, 25, 50, 75, 100]),
             ],
+            'courier_ids' => [$presence, 'array', 'max:20'],
+            'courier_ids.*' => [
+                'uuid',
+                'distinct',
+                Rule::exists('shipping_couriers', 'id')
+                    ->where('is_active', true)
+                    ->where(static function ($query) use ($supplierId): void {
+                        $query->where(static function ($platformQuery): void {
+                            $platformQuery->where('courier_type', CourierType::Platform->value)
+                                ->whereNull('supplier_id');
+                        })->orWhere(static function ($supplierQuery) use ($supplierId): void {
+                            $supplierQuery->where('courier_type', CourierType::Supplier->value)
+                                ->where('supplier_id', $supplierId);
+                        });
+                    }),
+            ],
             'start_at' => [$presence, 'date'],
             'deadline' => [$presence, 'date', 'after:start_at'],
         ];
 
         if ($presence === 'required') {
             $rules['target_quantity'][] = 'gte:min_quantity';
+            $rules['courier_ids'][] = 'min:1';
         }
 
         return $rules;
@@ -49,7 +78,34 @@ class UpdatePoolRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
-            if ($this->input('intent') !== 'publish' || $validator->errors()->isNotEmpty()) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $supplierId = $this->user()?->supplier?->getKey();
+            $pool = Pool::query()
+                ->whereHas('product', fn ($query) => $query->where('supplier_id', $supplierId))
+                ->find((string) $this->route('pool'));
+
+            if ($pool !== null) {
+                $stockQuantity = $pool->product->stock_quantity;
+                $minQuantity = (int) ($this->input('min_quantity') ?? $pool->min_quantity);
+                $targetQuantity = (int) ($this->input('target_quantity') ?? $pool->target_quantity);
+
+                if ($minQuantity > 0 && $minQuantity > $stockQuantity) {
+                    $validator->errors()->add('min_quantity', 'MOQ melebihi stok produk yang tersedia.');
+                }
+
+                if ($targetQuantity > 0 && $targetQuantity > $stockQuantity) {
+                    $validator->errors()->add('target_quantity', 'Target kuantitas melebihi stok produk yang tersedia.');
+                }
+
+                if ($minQuantity > 0 && $targetQuantity > 0 && $targetQuantity < $minQuantity) {
+                    $validator->errors()->add('target_quantity', 'Target kuantitas harus minimal sama dengan MOQ.');
+                }
+            }
+
+            if ($this->input('intent') !== 'publish') {
                 return;
             }
 

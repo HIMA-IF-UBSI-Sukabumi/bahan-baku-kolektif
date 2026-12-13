@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Supplier;
 
+use App\Enums\CourierType;
 use App\Models\Product;
 use App\Models\User;
 use Brick\Math\BigDecimal;
@@ -45,12 +46,29 @@ class StorePoolRequest extends FormRequest
                 'integer',
                 Rule::in([0, 25, 50, 75, 100]),
             ],
+            'courier_ids' => [$presence, 'array', 'max:20'],
+            'courier_ids.*' => [
+                'uuid',
+                'distinct',
+                Rule::exists('shipping_couriers', 'id')
+                    ->where('is_active', true)
+                    ->where(static function ($query) use ($supplierId): void {
+                        $query->where(static function ($platformQuery): void {
+                            $platformQuery->where('courier_type', CourierType::Platform->value)
+                                ->whereNull('supplier_id');
+                        })->orWhere(static function ($supplierQuery) use ($supplierId): void {
+                            $supplierQuery->where('courier_type', CourierType::Supplier->value)
+                                ->where('supplier_id', $supplierId);
+                        });
+                    }),
+            ],
             'start_at' => [$presence, 'date'],
             'deadline' => [$presence, 'date', 'after:start_at'],
         ];
 
         if ($presence === 'required') {
             $rules['target_quantity'][] = 'gte:min_quantity';
+            $rules['courier_ids'][] = 'min:1';
         }
 
         return $rules;
@@ -59,7 +77,7 @@ class StorePoolRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
-            if ($this->input('intent') !== 'publish' || $validator->errors()->isNotEmpty()) {
+            if ($validator->errors()->isNotEmpty()) {
                 return;
             }
 
@@ -72,10 +90,23 @@ class StorePoolRequest extends FormRequest
                 return;
             }
 
+            $minQuantity = $this->integer('min_quantity');
             $targetQuantity = $this->integer('target_quantity');
 
-            if ($targetQuantity > $product->stock_quantity) {
+            if ($minQuantity > 0 && $minQuantity > $product->stock_quantity) {
+                $validator->errors()->add('min_quantity', 'MOQ melebihi stok produk yang tersedia.');
+            }
+
+            if ($targetQuantity > 0 && $targetQuantity > $product->stock_quantity) {
                 $validator->errors()->add('target_quantity', 'Target kuantitas melebihi stok produk yang tersedia.');
+            }
+
+            if ($minQuantity > 0 && $targetQuantity > 0 && $targetQuantity < $minQuantity) {
+                $validator->errors()->add('target_quantity', 'Target kuantitas harus minimal sama dengan MOQ.');
+            }
+
+            if ($this->input('intent') !== 'publish') {
+                return;
             }
 
             if (BigDecimal::of((string) $this->input('pool_price'))->isGreaterThan((string) $product->retail_price)) {

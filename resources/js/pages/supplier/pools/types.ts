@@ -76,6 +76,7 @@ export interface EditablePool {
     minQuantity: number;
     targetQuantity: number;
     shippingSharePercent: number;
+    courierIds: string[];
     startAt: string;
     deadline: string;
     status: PoolStatus;
@@ -90,6 +91,7 @@ export interface PoolFormData {
     min_quantity: number;
     target_quantity: number;
     supplier_shipping_share_percent: number;
+    courier_ids: string[];
     start_at: string;
     deadline: string;
 }
