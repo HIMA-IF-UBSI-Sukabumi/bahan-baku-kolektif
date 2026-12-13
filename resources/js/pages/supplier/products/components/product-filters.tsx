@@ -53,32 +53,44 @@ export function ProductFiltersBar({
                     />
                 </form>
 
-                <select
-                    value={filters.category_id}
-                    onChange={(event) =>
-                        apply({ category_id: event.target.value })
-                    }
-                    aria-label="Filter kategori"
-                    className="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown"
-                >
-                    <option value="">Semua Kategori</option>
-                    {categories.map((category) => (
-                        <option key={category.id} value={category.id}>
-                            {category.name}
-                        </option>
-                    ))}
-                </select>
+                <div className="grid grid-cols-2 gap-2 lg:contents">
+                    <select
+                        value={filters.category_id}
+                        onChange={(event) =>
+                            apply({ category_id: event.target.value })
+                        }
+                        aria-label="Filter kategori"
+                        className="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown"
+                    >
+                        <option value="">Semua Kategori</option>
+                        {categories.map((category) => (
+                            <option key={category.id} value={category.id}>
+                                {category.name}
+                            </option>
+                        ))}
+                    </select>
 
-                <select
-                    value={filters.status}
-                    onChange={(event) => apply({ status: event.target.value })}
-                    aria-label="Filter status aktif"
-                    className="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown"
+                    <select
+                        value={filters.status}
+                        onChange={(event) =>
+                            apply({ status: event.target.value })
+                        }
+                        aria-label="Filter status aktif"
+                        className="rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown"
+                    >
+                        <option value="">Semua Status</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Nonaktif</option>
+                    </select>
+                </div>
+
+                <Link
+                    href={supplier.products.create.url()}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-harvest-amber px-5 py-3 font-body text-label-lg text-on-harvest-amber lg:hidden"
                 >
-                    <option value="">Semua Status</option>
-                    <option value="active">Aktif</option>
-                    <option value="inactive">Nonaktif</option>
-                </select>
+                    <Plus className="size-4" aria-hidden="true" />
+                    <span>Tambah Produk</span>
+                </Link>
             </div>
 
             <Link

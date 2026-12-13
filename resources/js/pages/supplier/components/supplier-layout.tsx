@@ -172,7 +172,7 @@ function Sidebar({
     onNavigate?: () => void;
 }) {
     return (
-        <div className="flex w-72 h-full flex-col justify-between bg-warm-brown text-on-warm-brown">
+        <div className="flex h-full w-72 flex-col justify-between bg-warm-brown text-on-warm-brown">
             <div className="flex flex-col">
                 <div className="flex items-center gap-2.5 border-b border-amber-hover/40 px-5 py-5">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded bg-harvest-amber text-on-harvest-amber">
@@ -276,7 +276,7 @@ export function SupplierLayout({
                                     <span>{headerBack.label}</span>
                                 </Link>
                             ) : null}
-                            <h1 className="truncate font-headline text-title-lg text-warm-brown lg:text-headline-md">
+                            <h1 className="min-w-0 font-headline text-title-lg leading-6 wrap-break-word text-warm-brown lg:text-headline-md lg:leading-10">
                                 {title}
                             </h1>
                         </div>

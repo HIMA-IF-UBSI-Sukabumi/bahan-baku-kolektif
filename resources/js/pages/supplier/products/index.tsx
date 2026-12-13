@@ -1,6 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { cn } from '@/lib/utils';
-import supplier from '@/routes/supplier';
 import { SupplierLayout } from '../components/supplier-layout';
 import { ProductCard } from './components/product-card';
 import { ProductEmptyState } from './components/product-empty-state';
@@ -29,14 +28,6 @@ export default function ProductsIndex({
                 title={title}
                 businessName={businessName}
                 unreadNotificationsCount={unreadNotificationsCount}
-                headerAction={
-                    <Link
-                        href={supplier.products.create.url()}
-                        className="rounded bg-harvest-amber px-3 py-2 font-body text-label-sm text-on-harvest-amber"
-                    >
-                        + Tambah
-                    </Link>
-                }
             >
                 <ProductFiltersBar categories={categories} filters={filters} />
 
