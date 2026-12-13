@@ -161,12 +161,17 @@ class PoolController extends SupplierController
     {
         $supplier = $this->supplier($request);
         $ownedPool = $this->supplierPoolQuery($supplier)
-            ->with('product:id,name,unit,retail_price')
+            ->with([
+                'product' => fn ($query) => $query
+                    ->select('id', 'name', 'unit', 'retail_price')
+                    ->with('images:id,product_id,image_path,is_primary'),
+            ])
             ->findOrFail($pool);
 
         $participants = $ownedPool->participants()
             ->with([
                 'customer:id,full_name',
+                'address:id,city',
                 'latestTransaction:id,pool_participant_id,transaction_code,payment_status,attempt_number,created_at',
             ])
             ->latest('joined_at')
@@ -175,15 +180,31 @@ class PoolController extends SupplierController
                 'id' => $participant->id,
                 'customerName' => $participant->customer->full_name,
                 'quantity' => $participant->quantity,
+                'city' => $participant->address->city,
+                'totalAmount' => (string) $participant->total_amount,
                 'status' => $participant->status->value,
                 'paymentStatus' => $participant->latestTransaction?->getRawOriginal('payment_status'),
                 'transactionCode' => $participant->latestTransaction?->transaction_code,
                 'joinedAt' => $participant->joined_at->toIso8601String(),
             ]);
 
-        $paidQuantity = (int) $ownedPool->participants()
+        $participantQuery = $ownedPool->participants();
+        $paidQuantity = (int) (clone $participantQuery)
             ->where('status', ParticipantStatus::Paid)
             ->sum('quantity');
+        $participantsCount = (clone $participantQuery)->count();
+        $reservedQuantity = (int) (clone $participantQuery)
+            ->whereIn('status', [ParticipantStatus::PendingPayment, ParticipantStatus::Fulfilling])
+            ->sum('quantity');
+        $totalOrderValue = BigDecimal::of(
+            (string) (clone $participantQuery)
+                ->where('status', '!=', ParticipantStatus::Cancelled)
+                ->sum('subtotal'),
+        )->toScale(2)->toString();
+
+        $primaryImage = $ownedPool->product->images
+            ->firstWhere('is_primary', true) ?? $ownedPool->product->images->first();
+
         $deadline = CarbonImmutable::instance($ownedPool->deadline);
         $canExtendDeadline = $ownedPool->status === PoolStatus::Open
             && $paidQuantity < $ownedPool->min_quantity
@@ -222,6 +243,11 @@ class PoolController extends SupplierController
                 'title' => $ownedPool->title,
                 'description' => $ownedPool->description,
                 'product' => $ownedPool->product,
+                'imagePath' => $primaryImage?->image_path,
+                'code' => 'PL-'.strtoupper($ownedPool->id),
+                'participantsCount' => $participantsCount,
+                'reservedQuantity' => $reservedQuantity,
+                'totalOrderValue' => $totalOrderValue,
                 'retailPriceSnapshot' => $ownedPool->retail_price_snapshot,
                 'poolPrice' => $ownedPool->pool_price,
                 'minQuantity' => $ownedPool->min_quantity,

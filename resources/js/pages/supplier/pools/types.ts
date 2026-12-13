@@ -112,6 +112,8 @@ export interface Participant {
     id: string;
     customerName: string;
     quantity: number;
+    city: string;
+    totalAmount: string;
     status: string;
     paymentStatus: string | null;
     joinedAt: string;
@@ -134,6 +136,11 @@ export interface PoolShowData {
     title: string;
     description: string | null;
     product: PoolProduct | null;
+    imagePath: string | null;
+    code: string;
+    participantsCount: number;
+    reservedQuantity: number;
+    totalOrderValue: string;
     retailPriceSnapshot: string;
     poolPrice: string;
     minQuantity: number;

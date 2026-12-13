@@ -6,8 +6,10 @@ import supplier from '@/routes/supplier';
 import { SupplierLayout } from '../components/supplier-layout';
 import {
     ActivityTimeline,
+    ActionBanner,
     ParticipantTable,
     PoolActions,
+    PoolIdentityCard,
     ProgressCard,
     ShippingSummaryCard,
 } from './components/pool-detail-sections';
@@ -58,16 +60,22 @@ export default function PoolShow({
             <Head title={title} />
 
             <SupplierLayout
-                title={title}
+                title={pool.title}
                 businessName={businessName}
                 unreadNotificationsCount={unreadNotificationsCount}
                 headerBack={{
                     href: supplier.pools.index.url(),
                     label: 'Pool Saya',
                 }}
+                compactMobileHeader
             >
+                <PoolIdentityCard pool={pool} />
                 <ProgressCard pool={pool} />
-                <PoolActions pool={pool} onExtend={() => setExtendOpen(true)} />
+                <ActionBanner
+                    pool={pool}
+                    onExtend={() => setExtendOpen(true)}
+                />
+                <PoolActions pool={pool} />
 
                 {extendOpen ? (
                     <form

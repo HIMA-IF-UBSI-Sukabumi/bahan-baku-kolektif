@@ -29,6 +29,7 @@ interface SupplierLayoutProps {
     avatarUrl?: string | null;
     headerAction?: ReactNode;
     headerBack?: { href: string; label: string };
+    compactMobileHeader?: boolean;
     children: ReactNode;
 }
 
@@ -233,6 +234,7 @@ export function SupplierLayout({
     avatarUrl,
     headerAction,
     headerBack,
+    compactMobileHeader = false,
     children,
 }: SupplierLayoutProps) {
     const { url } = usePage();
@@ -276,12 +278,22 @@ export function SupplierLayout({
                                     <span>{headerBack.label}</span>
                                 </Link>
                             ) : null}
-                            <h1 className="min-w-0 font-headline text-title-lg leading-6 wrap-break-word text-warm-brown lg:text-headline-md lg:leading-10">
+                            <h1
+                                className={cn(
+                                    'min-w-0 font-headline text-title-lg leading-6 wrap-break-word text-warm-brown lg:text-headline-md lg:leading-10',
+                                    compactMobileHeader && 'hidden lg:block',
+                                )}
+                            >
                                 {title}
                             </h1>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-2.5">
+                        <div
+                            className={cn(
+                                'flex shrink-0 items-center gap-2.5',
+                                compactMobileHeader && 'hidden lg:flex',
+                            )}
+                        >
                             {headerAction ? (
                                 <span className="lg:hidden">
                                     {headerAction}
