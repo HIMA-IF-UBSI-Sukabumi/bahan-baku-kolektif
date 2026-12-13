@@ -31,7 +31,12 @@ class StoreProductRequest extends FormRequest
             'unit' => ['required', 'string', 'max:40'],
             'is_active' => ['sometimes', 'boolean'],
             'images' => ['sometimes', 'array'],
-            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'images.*' => [
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'mimetypes:image/jpeg,image/png,image/webp',
+                'max:10240',
+            ],
         ];
     }
 }

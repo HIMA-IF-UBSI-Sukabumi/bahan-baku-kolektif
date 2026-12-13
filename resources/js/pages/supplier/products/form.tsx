@@ -12,6 +12,8 @@ const inputClass =
     'w-full rounded border border-card-border bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-warm-brown placeholder:text-light-on-surface-variant focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none lg:px-3.5';
 const labelClass = 'font-body text-label-lg text-warm-brown';
 const units = ['karung', 'kg', 'liter', 'pcs', 'dus'];
+const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+const maxImageBytes = 10 * 1024 * 1024;
 
 function FieldError({ message }: { message?: string }) {
     if (!message) {
@@ -40,6 +42,7 @@ export default function ProductForm({
     const [newImages, setNewImages] = useState<File[]>([]);
     const [previews, setPreviews] = useState<string[]>([]);
     const [primaryIndex, setPrimaryIndex] = useState(0);
+    const [uploadError, setUploadError] = useState<string | null>(null);
 
     const form = useForm({
         name: product?.name ?? '',
@@ -304,20 +307,54 @@ export default function ProductForm({
                             <input
                                 type="file"
                                 multiple
-                                accept="image/*"
+                                accept="image/jpeg,image/png,image/webp"
                                 className="sr-only"
                                 onChange={(event) => {
-                                    const files = Array.from(
+                                    const picked = Array.from(
                                         event.target.files ?? [],
                                     );
+                                    const wrongType = picked.filter(
+                                        (file) =>
+                                            !allowedImageTypes.includes(
+                                                file.type,
+                                            ),
+                                    );
+                                    const tooLarge = picked.filter(
+                                        (file) => file.size > maxImageBytes,
+                                    );
+                                    const accepted = picked.filter(
+                                        (file) =>
+                                            allowedImageTypes.includes(
+                                                file.type,
+                                            ) && file.size <= maxImageBytes,
+                                    );
 
-                                    form.setData('images', files);
-                                    setNewImages(files);
+                                    const messages: string[] = [];
+                                    if (wrongType.length > 0) {
+                                        messages.push(
+                                            `${wrongType.length} file ditolak: hanya format JPG, PNG, atau WebP.`,
+                                        );
+                                    }
+                                    if (tooLarge.length > 0) {
+                                        messages.push(
+                                            `${tooLarge.length} file ditolak: ukuran maksimal 10 MB per file.`,
+                                        );
+                                    }
+                                    setUploadError(messages.join(' '));
+
+                                    form.setData('images', accepted);
+                                    setNewImages(accepted);
                                     setPrimaryIndex(0);
+                                    event.target.value = '';
                                 }}
                             />
                         </label>
                         <FieldError message={form.errors.images} />
+                        {uploadError ? (
+                            <p className="font-body text-label-sm text-danger-red">
+                                {uploadError}
+                            </p>
+                        ) : null}
 
                         {(product?.images.length ?? 0) > 0 ||
                         previews.length > 0 ? (
