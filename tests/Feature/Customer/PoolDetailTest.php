@@ -277,6 +277,46 @@ test('customer who already joined cannot join again', function () {
             ->where('purchase.disabledReason', 'JOINED'));
 });
 
+test('pool detail exposes active participant for joined customers', function () {
+    [$pool] = createPoolDetailFixture();
+    $user = createPoolDetailCustomer();
+
+    $address = CustomerAddress::query()->create([
+        'customer_id' => $user->customer->id,
+        'label' => 'Rumah',
+        'contact_name' => 'Sari Wulandari',
+        'phone' => '081234567890',
+        'province' => 'DKI Jakarta',
+        'city' => 'Jakarta Barat',
+        'district' => 'Kebon Jeruk',
+        'full_address' => 'Jl. Melati Raya No. 18',
+        'is_default' => true,
+    ]);
+
+    $participant = PoolParticipant::query()->create([
+        'pool_id' => $pool->id,
+        'customer_id' => $user->customer->id,
+        'customer_address_id' => $address->id,
+        'quantity' => 10,
+        'unit_price_snapshot' => $pool->pool_price,
+        'subtotal' => 250000,
+        'shipping_cost_snapshot' => 0,
+        'supplier_shipping_amount' => 0,
+        'customer_shipping_amount' => 0,
+        'total_amount' => 250000,
+        'status' => ParticipantStatus::PendingPayment,
+        'reservation_expires_at' => now()->addMinutes(30),
+        'joined_at' => now(),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('customer.pools.show', $pool))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('purchase.hasJoined', true)
+            ->where('purchase.activeParticipantId', $participant->id)
+            ->where('purchase.activeParticipantStatus', 'PENDING_PAYMENT'));
+});
+
 test('pool detail aggregates product reviews and limits items to five', function () {
     [$pool, $product] = createPoolDetailFixture();
     $customer = createPoolDetailCustomer();

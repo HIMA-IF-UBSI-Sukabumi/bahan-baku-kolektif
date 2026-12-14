@@ -7,7 +7,7 @@ import {
     store as storeAddress,
     update as updateAddress,
 } from '@/routes/customer/account/addresses';
-import type { AccountAddress, AddressFormValues } from '../types';
+import type { AddressFormValues, CustomerAddress } from '@/types/customer';
 
 const PROVINCES = [
     'DKI Jakarta',
@@ -40,11 +40,12 @@ export type AddressFormMode = 'create' | 'edit';
 interface AddressFormModalProps {
     open: boolean;
     mode: AddressFormMode;
-    address: AccountAddress | null;
+    address: CustomerAddress | null;
     onClose: () => void;
+    storeUrl?: string;
 }
 
-function initialValues(address: AccountAddress | null): AddressFormValues {
+function initialValues(address: CustomerAddress | null): AddressFormValues {
     return {
         label: address?.label ?? '',
         contact_name: address?.contactName ?? '',
@@ -64,6 +65,7 @@ export function AddressFormModal({
     mode,
     address,
     onClose,
+    storeUrl,
 }: AddressFormModalProps) {
     const form = useForm<AddressFormValues>(initialValues(address));
     const isEditingDefault = mode === 'edit' && address?.isDefault === true;
@@ -85,7 +87,7 @@ export function AddressFormModal({
             return;
         }
 
-        form.post(storeAddress.url(), options);
+        form.post(storeUrl ?? storeAddress.url(), options);
     };
 
     const suggestionList = (id: string, options: string[]) => (

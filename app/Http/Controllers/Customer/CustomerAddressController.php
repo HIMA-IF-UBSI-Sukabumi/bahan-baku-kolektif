@@ -20,12 +20,14 @@ class CustomerAddressController extends Controller
 
     public function store(StoreCustomerAddressRequest $request): RedirectResponse
     {
-        $this->addresses->create(
+        $address = $this->addresses->create(
             $this->customer($request),
             $request->validated(),
         );
 
-        return back()->with('success', 'Alamat berhasil disimpan.');
+        return back()
+            ->with('success', 'Alamat berhasil disimpan.')
+            ->with('createdAddressId', $address->id);
     }
 
     public function update(

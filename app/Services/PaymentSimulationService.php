@@ -15,6 +15,22 @@ use InvalidArgumentException;
 
 class PaymentSimulationService
 {
+    public function ensurePendingAttempt(
+        PoolParticipant $participant,
+        string $paymentMethod = 'QRIS',
+    ): PoolParticipantTransaction {
+        $pendingAttempt = $participant->transactions()
+            ->where('payment_status', PaymentStatus::Pending)
+            ->latest('attempt_number')
+            ->first();
+
+        if ($pendingAttempt instanceof PoolParticipantTransaction) {
+            return $pendingAttempt;
+        }
+
+        return $this->createAttempt($participant, $paymentMethod);
+    }
+
     public function createAttempt(PoolParticipant $participant, string $paymentMethod): PoolParticipantTransaction
     {
         if ($participant->status !== ParticipantStatus::PendingPayment) {
@@ -43,8 +59,9 @@ class PaymentSimulationService
         PoolParticipantTransaction $transaction,
         bool $succeed,
         ?string $reference = null,
+        ?string $paymentMethod = null,
     ): PoolParticipantTransaction {
-        return DB::transaction(function () use ($transaction, $succeed, $reference): PoolParticipantTransaction {
+        return DB::transaction(function () use ($transaction, $succeed, $reference, $paymentMethod): PoolParticipantTransaction {
             /** @var PoolParticipantTransaction $lockedTx */
             $lockedTx = PoolParticipantTransaction::query()->whereKey($transaction->id)->lockForUpdate()->firstOrFail();
 
@@ -52,11 +69,16 @@ class PaymentSimulationService
                 throw new InvalidArgumentException('Transaction is already finalized.');
             }
 
+            if ($paymentMethod !== null) {
+                $lockedTx->payment_method = $paymentMethod;
+            }
+
             /** @var PoolParticipant $participant */
             $participant = PoolParticipant::query()->whereKey($lockedTx->pool_participant_id)->lockForUpdate()->firstOrFail();
 
             if ($participant->reservation_expires_at && $participant->reservation_expires_at->isPast()) {
                 $lockedTx->update([
+                    'payment_method' => $lockedTx->payment_method,
                     'payment_status' => PaymentStatus::Expired,
                     'expired_at' => now(),
                 ]);
@@ -64,8 +86,9 @@ class PaymentSimulationService
                 throw new InvalidArgumentException('Reservation has expired.');
             }
 
-            if (!$succeed) {
+            if (! $succeed) {
                 $lockedTx->update([
+                    'payment_method' => $lockedTx->payment_method,
                     'payment_status' => PaymentStatus::Failed,
                     'failed_at' => now(),
                     'payment_reference' => $reference,
@@ -75,6 +98,7 @@ class PaymentSimulationService
             }
 
             $lockedTx->update([
+                'payment_method' => $lockedTx->payment_method,
                 'payment_status' => PaymentStatus::Paid,
                 'paid_at' => now(),
                 'payment_reference' => $reference ?? 'SIM-'.strtoupper(Str::random(10)),

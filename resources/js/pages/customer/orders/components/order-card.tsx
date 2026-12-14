@@ -1,7 +1,9 @@
+import { Link } from '@inertiajs/react';
 import { AlertTriangle, Clock, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrderCardItem } from '../types';
 import { formatRemainingTime, useCountdown } from '@/hooks/use-countdown';
+import { payment as paymentRoute } from '@/routes/customer/orders';
 import { OrderStatusBadge } from './order-status-badge';
 
 interface OrderCardProps {
@@ -180,16 +182,17 @@ export function OrderCard({ order }: OrderCardProps) {
                                     : 'Waktu pembayaran habis'}
                             </span>
                         </span>
-                        <a
-                            href={placeholderHref('bayar', order.id)}
-                            title="Halaman pembayaran segera tersedia"
+                        <Link
+                            href={paymentRoute.url({
+                                participant: order.id,
+                            })}
                             className={cn(
                                 primaryActionClass,
                                 'w-full sm:w-auto',
                             )}
                         >
                             Bayar Sekarang
-                        </a>
+                        </Link>
                     </div>
                 ) : null}
 

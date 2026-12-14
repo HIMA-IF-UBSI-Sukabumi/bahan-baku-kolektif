@@ -116,44 +116,56 @@ class PoolReservationService
         });
     }
 
+    public function expireParticipant(PoolParticipant $participant): bool
+    {
+        return DB::transaction(function () use ($participant): bool {
+            /** @var PoolParticipant|null $lockedParticipant */
+            $lockedParticipant = PoolParticipant::query()->whereKey($participant->id)->lockForUpdate()->first();
+
+            if (
+                ! $lockedParticipant
+                || $lockedParticipant->status !== ParticipantStatus::PendingPayment
+                || $lockedParticipant->reservation_expires_at === null
+                || $lockedParticipant->reservation_expires_at->isFuture()
+            ) {
+                return false;
+            }
+
+            /** @var Pool $pool */
+            $pool = Pool::query()->whereKey($lockedParticipant->pool_id)->lockForUpdate()->firstOrFail();
+
+            $lockedParticipant->update([
+                'status' => ParticipantStatus::Cancelled,
+                'cancelled_at' => now(),
+                'cancellation_reason' => 'Reservation expired before payment.',
+            ]);
+
+            $pool->decrement('current_quantity', min($pool->current_quantity, $lockedParticipant->quantity));
+
+            $lockedParticipant->transactions()
+                ->where('payment_status', PaymentStatus::Pending)
+                ->update([
+                    'payment_status' => PaymentStatus::Expired,
+                    'expired_at' => now(),
+                ]);
+
+            return true;
+        });
+    }
+
     public function expireReservations(): int
     {
-        $expiredIds = PoolParticipant::query()
+        $expiredParticipants = PoolParticipant::query()
             ->where('status', ParticipantStatus::PendingPayment)
             ->where('reservation_expires_at', '<=', now())
-            ->pluck('id');
+            ->get();
 
         $count = 0;
 
-        foreach ($expiredIds as $participantId) {
-            DB::transaction(function () use ($participantId, &$count): void {
-                /** @var PoolParticipant|null $participant */
-                $participant = PoolParticipant::query()->whereKey($participantId)->lockForUpdate()->first();
-
-                if (! $participant || $participant->status !== ParticipantStatus::PendingPayment) {
-                    return;
-                }
-
-                /** @var Pool $pool */
-                $pool = Pool::query()->whereKey($participant->pool_id)->lockForUpdate()->firstOrFail();
-
-                $participant->update([
-                    'status' => ParticipantStatus::Cancelled,
-                    'cancelled_at' => now(),
-                    'cancellation_reason' => 'Reservation expired before payment.',
-                ]);
-
-                $pool->decrement('current_quantity', min($pool->current_quantity, $participant->quantity));
-
-                $participant->transactions()
-                    ->where('payment_status', PaymentStatus::Pending)
-                    ->update([
-                        'payment_status' => PaymentStatus::Expired,
-                        'expired_at' => now(),
-                    ]);
-
+        foreach ($expiredParticipants as $participant) {
+            if ($this->expireParticipant($participant)) {
                 $count++;
-            });
+            }
         }
 
         return $count;
