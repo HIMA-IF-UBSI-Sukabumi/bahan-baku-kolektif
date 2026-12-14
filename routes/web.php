@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
 use App\Http\Controllers\Customer\CustomerAddressController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
+use App\Http\Controllers\Customer\PaymentController as CustomerPaymentController;
 use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
 use App\Http\Controllers\LandingPageController;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +52,18 @@ Route::get('/jelajah-pool/{pool}', [CustomerPoolController::class, 'show'])
 Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.index');
+
+Route::get('/customer/orders/{participant}/payment', [CustomerPaymentController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.payment');
+
+Route::post('/customer/orders/{participant}/payment', [CustomerPaymentController::class, 'store'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.payment.store');
+
+Route::post('/customer/orders/{participant}/payment/retry', [CustomerPaymentController::class, 'retry'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.payment.retry');
 
 Route::get('/customer/account', [CustomerAccountController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
