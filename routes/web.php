@@ -54,6 +54,10 @@ Route::get('/jelajah-pool/{pool}/checkout', [CustomerCheckoutController::class, 
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.pools.checkout');
 
+Route::post('/jelajah-pool/{pool}/checkout', [CustomerCheckoutController::class, 'store'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.pools.checkout.store');
+
 Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.index');
