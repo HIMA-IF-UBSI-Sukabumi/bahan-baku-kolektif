@@ -14,7 +14,7 @@ final class DashboardRedirect
         return match ($role) {
             UserRole::Admin => route('dashboard', absolute: false),
             UserRole::Supplier => route('supplier.dashboard', absolute: false),
-            UserRole::Customer => route('home', absolute: false),
+            UserRole::Customer => route('customer.pools.index', absolute: false),
         };
     }
 }
