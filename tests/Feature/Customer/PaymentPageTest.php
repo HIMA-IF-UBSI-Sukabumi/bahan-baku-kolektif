@@ -14,6 +14,8 @@ use App\Models\PoolParticipantTransaction;
 use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Services\CustomerPaymentService;
+use App\Services\PaymentSimulationService;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -192,7 +194,59 @@ test('expired reservation exposes expired state and rejects payment', function (
         ->assertRedirect(route('customer.orders.payment', $participant))
         ->assertSessionHas('error');
 
-    expect($transaction->fresh()->payment_status)->toBe(PaymentStatus::Pending);
+    expect($participant->fresh()->status)->toBe(ParticipantStatus::Cancelled)
+        ->and($transaction->fresh()->payment_status)->toBe(PaymentStatus::Expired);
+
+    $this->assertDatabaseHas('pools', [
+        'id' => $participant->pool_id,
+        'current_quantity' => 0,
+    ])->assertDatabaseMissing('pool_participant_transactions', [
+        'pool_participant_id' => $participant->id,
+        'attempt_number' => 2,
+    ]);
+});
+
+test('payment redirects when reservation expires while the attempt is being processed', function () {
+    [$user, $participant, $transaction] = createPaymentPageFixture();
+
+    app()->instance(CustomerPaymentService::class, new class(app(PaymentSimulationService::class)) extends CustomerPaymentService
+    {
+        public function pay(PoolParticipant $participant, string $paymentMethod, bool $succeed): PoolParticipantTransaction
+        {
+            $participant->update(['reservation_expires_at' => now()->subSecond()]);
+
+            return parent::pay($participant, $paymentMethod, $succeed);
+        }
+    });
+
+    $this->actingAs($user)->post(route('customer.orders.payment.store', $participant), [
+        'payment_method' => 'QRIS',
+    ])->assertRedirect(route('customer.orders.payment', $participant))
+        ->assertSessionHas('error');
+
+    expect($participant->fresh()->status)->toBe(ParticipantStatus::Cancelled)
+        ->and($transaction->fresh()->payment_status)->toBe(PaymentStatus::Expired);
+});
+
+test('retry redirects when reservation expires while creating the next attempt', function () {
+    [$user, $participant, $transaction] = createPaymentPageFixture(transactionStatus: PaymentStatus::Failed);
+
+    app()->instance(CustomerPaymentService::class, new class(app(PaymentSimulationService::class)) extends CustomerPaymentService
+    {
+        public function retry(PoolParticipant $participant): PoolParticipantTransaction
+        {
+            $participant->update(['reservation_expires_at' => now()->subSecond()]);
+
+            return parent::retry($participant);
+        }
+    });
+
+    $this->actingAs($user)->post(route('customer.orders.payment.retry', $participant))
+        ->assertRedirect(route('customer.orders.payment', $participant))
+        ->assertSessionHas('error');
+
+    expect($participant->fresh()->status)->toBe(ParticipantStatus::Cancelled)
+        ->and($transaction->fresh()->payment_status)->toBe(PaymentStatus::Failed);
 
     $this->assertDatabaseMissing('pool_participant_transactions', [
         'pool_participant_id' => $participant->id,

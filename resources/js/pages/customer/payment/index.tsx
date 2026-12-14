@@ -6,7 +6,7 @@ import {
     retry as paymentRetry,
     store as paymentStore,
 } from '@/routes/customer/orders/payment';
-import { checkout as checkoutRoute } from '@/routes/customer/pools';
+import { show as poolShow } from '@/routes/customer/pools';
 import { PaymentCountdownBanner } from './components/payment-countdown-banner';
 import { PaymentExpired } from './components/payment-expired';
 import { PaymentFailed } from './components/payment-failed';
@@ -83,8 +83,7 @@ export default function Payment({
         router.reload();
     };
 
-    const backUrl =
-        pool.id === null ? null : checkoutRoute.url({ pool: pool.id });
+    const backUrl = pool.id === null ? null : poolShow.url({ pool: pool.id });
 
     const activeState = processing ? 'processing' : state;
 
@@ -100,7 +99,7 @@ export default function Payment({
                             className="inline-flex w-fit items-center gap-2 rounded-sm font-body text-label-lg text-warm-brown underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
                         >
                             <ArrowLeft className="size-4" aria-hidden="true" />
-                            <span>Kembali ke Rincian</span>
+                            <span>Kembali ke Detail Pool</span>
                         </Link>
                     ) : null}
 

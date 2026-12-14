@@ -9,16 +9,19 @@ use App\Models\PoolParticipant;
 use App\Models\User;
 use App\Services\CustomerAccountService;
 use App\Services\CustomerPaymentService;
+use App\Services\PoolReservationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use InvalidArgumentException;
 
 class PaymentController extends Controller
 {
     public function __construct(
         private readonly CustomerPaymentService $payments,
         private readonly CustomerAccountService $account,
+        private readonly PoolReservationService $reservations,
     ) {}
 
     public function show(Request $request, PoolParticipant $participant): Response
@@ -39,6 +42,8 @@ class PaymentController extends Controller
         $redirect = redirect()->route('customer.orders.payment', $participant);
 
         if ($state === 'expired') {
+            $this->releaseExpiredReservation($participant);
+
             return $redirect->with('error', 'Reservasi sudah kedaluwarsa. Silakan gabung pool kembali.');
         }
 
@@ -48,7 +53,13 @@ class PaymentController extends Controller
 
         $succeed = $request->query('simulate') !== 'failed';
 
-        $this->payments->pay($participant, (string) $request->validated()['payment_method'], $succeed);
+        try {
+            $this->payments->pay($participant, (string) $request->validated()['payment_method'], $succeed);
+        } catch (InvalidArgumentException) {
+            $this->releaseExpiredReservation($participant);
+
+            return $redirect->with('error', 'Reservasi sudah kedaluwarsa. Silakan gabung pool kembali.');
+        }
 
         return $succeed
             ? $redirect->with('success', 'Pembayaran berhasil.')
@@ -61,13 +72,36 @@ class PaymentController extends Controller
 
         $redirect = redirect()->route('customer.orders.payment', $participant);
 
-        if ($this->payments->resolveState($participant) !== 'failed') {
+        $state = $this->payments->resolveState($participant);
+
+        if ($state === 'expired') {
+            $this->releaseExpiredReservation($participant);
+
+            return $redirect->with('error', 'Reservasi sudah kedaluwarsa. Silakan gabung pool kembali.');
+        }
+
+        if ($state !== 'failed') {
             return $redirect->with('error', 'Percobaan pembayaran tidak dapat diulang.');
         }
 
-        $this->payments->retry($participant);
+        try {
+            $this->payments->retry($participant);
+        } catch (InvalidArgumentException) {
+            $this->releaseExpiredReservation($participant);
+
+            return $redirect->with('error', 'Reservasi sudah kedaluwarsa. Silakan gabung pool kembali.');
+        }
 
         return $redirect->with('success', 'Percobaan pembayaran baru dibuat.');
+    }
+
+    private function releaseExpiredReservation(PoolParticipant $participant): void
+    {
+        if ($this->payments->resolveState($participant) !== 'expired') {
+            return;
+        }
+
+        $this->reservations->expireParticipant($participant);
     }
 
     private function ensureOwnership(Request $request, PoolParticipant $participant): void
