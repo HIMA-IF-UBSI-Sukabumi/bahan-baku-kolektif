@@ -69,6 +69,10 @@ Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.index');
 
+Route::get('/customer/orders/{participant}', [CustomerOrderController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.show');
+
 Route::get('/customer/orders/{participant}/payment', [CustomerPaymentController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.payment');

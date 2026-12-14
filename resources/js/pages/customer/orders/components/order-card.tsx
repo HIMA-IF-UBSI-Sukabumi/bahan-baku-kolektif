@@ -3,7 +3,7 @@ import { AlertTriangle, Clock, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrderCardItem } from '../types';
 import { formatRemainingTime, useCountdown } from '@/hooks/use-countdown';
-import { payment as paymentRoute } from '@/routes/customer/orders';
+import { payment as paymentRoute, show as orderShowRoute } from '@/routes/customer/orders';
 import { OrderStatusBadge } from './order-status-badge';
 
 interface OrderCardProps {
@@ -30,8 +30,8 @@ const primaryActionClass =
 const secondaryActionClass =
     'inline-flex cursor-pointer items-center justify-center rounded border border-card-border bg-pale-cream px-4 py-2 font-body text-label-sm text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:px-5 sm:py-2.5 sm:text-label-lg';
 
-// TODO: Replace these hash placeholders once the payment, tracking, retry
-// decision, refund, review, and order detail pages are implemented.
+// TODO: Replace these hash placeholders once the retry decision, refund,
+// and review pages are implemented.
 function placeholderHref(action: string, orderId: string): string {
     return `#${action}-${orderId}`;
 }
@@ -232,30 +232,51 @@ export function OrderCard({ order }: OrderCardProps) {
                                     'Belum tersedia'}
                             </p>
                         </div>
+                        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5">
+                            <Link
+                                href={`${orderShowRoute.url({ participant: order.id })}#pelacakan`}
+                                className={cn(
+                                    primaryActionClass,
+                                    'w-full sm:w-auto',
+                                )}
+                            >
+                                Lacak Pengiriman
+                            </Link>
+                            <Link
+                                href={orderShowRoute.url({ participant: order.id })}
+                                className={cn(
+                                    secondaryActionClass,
+                                    'w-full sm:w-auto',
+                                )}
+                            >
+                                Lihat Detail
+                            </Link>
+                        </div>
+                    </div>
+                ) : null}
+
+                {order.state === 'delivery_issue' ? (
+                    <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5">
                         <a
-                            href={placeholderHref('lacak', order.id)}
-                            title="Halaman pelacakan segera tersedia"
+                            href={placeholderHref('keputusan', order.id)}
+                            title="Halaman keputusan pengiriman segera tersedia"
+                            className={cn(
+                                primaryActionClass,
+                                'w-full sm:w-auto',
+                            )}
+                        >
+                            Lihat Keputusan
+                        </a>
+                        <Link
+                            href={orderShowRoute.url({ participant: order.id })}
                             className={cn(
                                 secondaryActionClass,
                                 'w-full sm:w-auto',
                             )}
                         >
-                            Lacak Pengiriman
-                        </a>
+                            Lihat Detail
+                        </Link>
                     </div>
-                ) : null}
-
-                {order.state === 'delivery_issue' ? (
-                    <a
-                        href={placeholderHref('keputusan', order.id)}
-                        title="Halaman keputusan pengiriman segera tersedia"
-                        className={cn(
-                            primaryActionClass,
-                            'w-full shrink-0 sm:w-auto',
-                        )}
-                    >
-                        Lihat Keputusan
-                    </a>
                 ) : null}
 
                 {order.state === 'completed' ? (
@@ -267,27 +288,37 @@ export function OrderCard({ order }: OrderCardProps) {
                         >
                             Tulis Ulasan
                         </a>
-                        <a
-                            href={placeholderHref('detail', order.id)}
-                            title="Halaman detail pesanan segera tersedia"
+                        <Link
+                            href={orderShowRoute.url({ participant: order.id })}
                             className={secondaryActionClass}
                         >
                             Lihat Detail
-                        </a>
+                        </Link>
                     </div>
                 ) : null}
 
                 {order.state === 'refund' ? (
-                    <a
-                        href={placeholderHref('refund', order.id)}
-                        title="Halaman refund segera tersedia"
-                        className={cn(
-                            secondaryActionClass,
-                            'w-full shrink-0 sm:w-auto',
-                        )}
-                    >
-                        Lihat Refund
-                    </a>
+                    <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5">
+                        <a
+                            href={placeholderHref('refund', order.id)}
+                            title="Halaman refund segera tersedia"
+                            className={cn(
+                                primaryActionClass,
+                                'w-full sm:w-auto',
+                            )}
+                        >
+                            Lihat Refund
+                        </a>
+                        <Link
+                            href={orderShowRoute.url({ participant: order.id })}
+                            className={cn(
+                                secondaryActionClass,
+                                'w-full sm:w-auto',
+                            )}
+                        >
+                            Lihat Detail
+                        </Link>
+                    </div>
                 ) : null}
             </div>
         </article>
