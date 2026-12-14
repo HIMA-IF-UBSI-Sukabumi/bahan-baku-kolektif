@@ -44,11 +44,14 @@ class CustomerPoolDetailService
         $deadlineState = $this->presenter->deadlineState($pool->deadline);
 
         $maxOrderableQuantity = max(0, $summary['targetQuantity'] - $summary['currentQuantity']);
-        $hasJoined = PoolParticipant::query()
+        $activeParticipant = PoolParticipant::query()
             ->where('pool_id', $pool->id)
             ->where('customer_id', $customer->id)
             ->where('status', '!=', ParticipantStatus::Cancelled)
-            ->exists();
+            ->latest('joined_at')
+            ->first();
+
+        $hasJoined = $activeParticipant instanceof PoolParticipant;
 
         $disabledReason = match (true) {
             $pool->status === PoolStatus::Canceled => 'CANCELED',
@@ -151,6 +154,8 @@ class CustomerPoolDetailService
                 'isJoinable' => $disabledReason === null,
                 'disabledReason' => $disabledReason,
                 'hasJoined' => $hasJoined,
+                'activeParticipantId' => $activeParticipant?->id,
+                'activeParticipantStatus' => $activeParticipant?->status?->value,
             ],
             'reviews' => [
                 'average' => $reviewAverage,

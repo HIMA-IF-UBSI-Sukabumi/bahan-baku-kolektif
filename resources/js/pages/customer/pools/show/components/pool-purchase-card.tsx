@@ -8,6 +8,7 @@ import { PoolProgress } from './pool-progress';
 import { PoolQuantityStepper } from './pool-quantity-stepper';
 
 interface PoolPurchaseCardProps {
+    poolId: string;
     price: PoolDetailProps['price'];
     progress: PoolDetailProps['progress'];
     pool: PoolDetailProps['pool'];
@@ -24,6 +25,7 @@ const currencyFormatter = new Intl.NumberFormat('id-ID', {
 });
 
 export function PoolPurchaseCard({
+    poolId,
     price,
     progress,
     pool,
@@ -66,7 +68,7 @@ export function PoolPurchaseCard({
                 </span>
             </div>
 
-            <p className="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums">
+            <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums line-through">
                 Harga normal {currencyFormatter.format(price.retailPrice)} /{' '}
                 {pool.unit}
             </p>
@@ -113,7 +115,12 @@ export function PoolPurchaseCard({
             </div>
 
             {showJoinButton ? (
-                <PoolJoinButton purchase={purchase} className="w-full" />
+                <PoolJoinButton
+                    poolId={poolId}
+                    quantity={quantity.quantity}
+                    purchase={purchase}
+                    className="w-full"
+                />
             ) : null}
 
             <div className="flex items-center justify-center gap-6 pt-1 text-warm-brown">

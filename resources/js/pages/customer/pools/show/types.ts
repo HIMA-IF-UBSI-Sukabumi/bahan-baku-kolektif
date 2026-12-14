@@ -77,6 +77,8 @@ export interface PoolDetailProps {
         isJoinable: boolean;
         disabledReason: PoolDisabledReason | null;
         hasJoined: boolean;
+        activeParticipantId: string | null;
+        activeParticipantStatus: string | null;
     };
     notificationCount: number;
 }

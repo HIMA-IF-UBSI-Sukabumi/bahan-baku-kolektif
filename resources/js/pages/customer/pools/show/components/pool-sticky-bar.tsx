@@ -3,6 +3,7 @@ import type { PoolDetailProps } from '../types';
 import { PoolJoinButton } from './pool-join-button';
 
 interface PoolStickyBarProps {
+    poolId: string;
     unit: string;
     purchase: PoolDetailProps['purchase'];
     quantity: number;
@@ -17,6 +18,7 @@ const currencyFormatter = new Intl.NumberFormat('id-ID', {
 });
 
 export function PoolStickyBar({
+    poolId,
     unit,
     purchase,
     quantity,
@@ -39,7 +41,12 @@ export function PoolStickyBar({
                 </span>
             </div>
 
-            <PoolJoinButton purchase={purchase} className="shrink-0" />
+            <PoolJoinButton
+                poolId={poolId}
+                quantity={quantity}
+                purchase={purchase}
+                className="shrink-0"
+            />
         </div>
     );
 }

@@ -1,9 +1,15 @@
 import { Link } from '@inertiajs/react';
 import { cn } from '@/lib/utils';
-import { index as ordersIndex } from '@/routes/customer/orders';
+import {
+    index as ordersIndex,
+    payment as paymentRoute,
+} from '@/routes/customer/orders';
+import { checkout as checkoutRoute } from '@/routes/customer/pools';
 import type { PoolDetailProps, PoolDisabledReason } from '../types';
 
 interface PoolJoinButtonProps {
+    poolId: string;
+    quantity: number;
     purchase: PoolDetailProps['purchase'];
     className?: string;
 }
@@ -20,7 +26,36 @@ const disabledLabels: Record<PoolDisabledReason, string> = {
 const baseClass =
     'inline-flex items-center justify-center rounded px-6 py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber';
 
-export function PoolJoinButton({ purchase, className }: PoolJoinButtonProps) {
+export function PoolJoinButton({
+    poolId,
+    quantity,
+    purchase,
+    className,
+}: PoolJoinButtonProps) {
+    if (purchase.hasJoined && purchase.activeParticipantId !== null) {
+        const isPendingPayment =
+            purchase.activeParticipantStatus === 'PENDING_PAYMENT';
+
+        return (
+            <Link
+                href={
+                    isPendingPayment
+                        ? paymentRoute.url({
+                              participant: purchase.activeParticipantId,
+                          })
+                        : ordersIndex.url()
+                }
+                className={cn(
+                    baseClass,
+                    'bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover',
+                    className,
+                )}
+            >
+                {isPendingPayment ? 'Lanjutkan Pembayaran' : 'Sudah Bergabung'}
+            </Link>
+        );
+    }
+
     if (purchase.hasJoined) {
         return (
             <Link
@@ -52,19 +87,16 @@ export function PoolJoinButton({ purchase, className }: PoolJoinButtonProps) {
         );
     }
 
-    // TODO: aktifkan aksi join setelah halaman checkout tersedia.
     return (
-        <button
-            type="button"
-            disabled
-            title="Checkout segera tersedia"
+        <Link
+            href={checkoutRoute.url({ pool: poolId }, { query: { quantity } })}
             className={cn(
                 baseClass,
-                'cursor-not-allowed bg-harvest-amber text-on-harvest-amber opacity-90',
+                'bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover',
                 className,
             )}
         >
             Gabung Pool
-        </button>
+        </Link>
     );
 }
