@@ -6,6 +6,7 @@ import {
     LogOut,
     MapPin,
     Package,
+    RotateCcw,
     Truck,
     WalletCards,
 } from 'lucide-react';
@@ -44,6 +45,11 @@ export function getSupplierNavigation(
             label: 'Pengiriman',
             href: supplier.deliveries.index.url(),
             icon: Truck,
+        },
+        {
+            label: 'Keputusan Kirim Ulang',
+            href: supplier.retryDecisions.index.url(),
+            icon: RotateCcw,
         },
         {
             label: 'Kurir Saya',

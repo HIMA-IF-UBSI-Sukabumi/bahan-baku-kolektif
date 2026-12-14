@@ -67,12 +67,9 @@ function navItems(retryDecisionCount: number): NavItem[] {
         },
         {
             label: 'Keputusan Kirim Ulang',
-            href: supplier.deliveries.index.url({
-                query: { status: 'FAILED' },
-            }),
+            href: supplier.retryDecisions.index.url(),
             icon: RotateCcw,
             badge: retryDecisionCount,
-            neverActive: true,
         },
         {
             label: 'Kurir Saya',

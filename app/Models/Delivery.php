@@ -94,4 +94,29 @@ class Delivery extends Model
     {
         return $this->hasOne(Refund::class, 'failed_delivery_id');
     }
+
+    /**
+     * Ambil status keputusan kirim ulang milik supplier.
+     *
+     * Sumber kebenarannya adalah dua kolom pada delivery ini:
+     * - supplier_retry_approved_at  -> supplier menyetujui kirim ulang
+     * - supplier_retry_rejected_at  -> supplier menolak kirim ulang
+     * - keduanya null               -> supplier belum memutuskan
+     *
+     * Kolom customer_retry_* sengaja hanya dibaca (tidak ada endpoint customer
+     * yang dibuat di halaman ini); nilainya dipakai sebagai informasi status
+     * bersama dengan keputusan supplier.
+     */
+    public function supplierRetryDecision(): string
+    {
+        if ($this->supplier_retry_approved_at !== null) {
+            return 'APPROVED';
+        }
+
+        if ($this->supplier_retry_rejected_at !== null) {
+            return 'REJECTED';
+        }
+
+        return 'PENDING';
+    }
 }

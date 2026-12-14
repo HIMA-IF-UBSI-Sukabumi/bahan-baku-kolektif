@@ -21,6 +21,7 @@ use App\Http\Controllers\Supplier\DeliveryController as SupplierDeliveryControll
 use App\Http\Controllers\Supplier\PayoutController as SupplierPayoutController;
 use App\Http\Controllers\Supplier\PoolController as SupplierPoolController;
 use App\Http\Controllers\Supplier\ProductController as SupplierProductController;
+use App\Http\Controllers\Supplier\RetryDecisionController as SupplierRetryDecisionController;
 use App\Http\Controllers\Supplier\SupplierAreaController;
 use Illuminate\Support\Facades\Route;
 
@@ -157,6 +158,8 @@ Route::prefix('supplier')
 
         Route::get('/deliveries', [SupplierDeliveryController::class, 'index'])
             ->name('deliveries.index');
+        Route::get('/retry-decisions', [SupplierRetryDecisionController::class, 'index'])
+            ->name('retry-decisions.index');
         Route::post('/pools/{pool}/deliveries', [SupplierDeliveryController::class, 'store'])
             ->name('deliveries.store');
         Route::patch('/deliveries/{delivery}/details', [SupplierDeliveryController::class, 'updateDetails'])
