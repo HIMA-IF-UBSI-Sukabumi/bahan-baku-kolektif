@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Notification;
 use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -42,7 +43,13 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $user instanceof User ? $this->userData($user) : null,
+                'user' => $request->user(),
+                'unreadNotificationsCount' => fn (): int => $request->user()
+                    ? Notification::query()
+                        ->where('user_id', $request->user()->getKey())
+                        ->where('is_read', false)
+                        ->count()
+                    : 0,
             ],
             'flash' => [
                 'success' => function () use ($request): ?string {

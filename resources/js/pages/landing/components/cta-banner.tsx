@@ -3,6 +3,7 @@ import { register } from '@/routes';
 
 interface CtaBannerProps {
     isAuthenticated: boolean;
+    dashboardHref: string;
     authenticatedHref: string;
 }
 
@@ -23,6 +24,7 @@ export function CtaBanner({
                     </p>
                 </div>
                 <Link
+                    href={isAuthenticated ? dashboardHref : register.url()}
                     href={isAuthenticated ? authenticatedHref : register.url()}
                     className="duration-state-change inline-flex w-full shrink-0 items-center justify-center gap-2 rounded bg-pale-cream px-5 py-3 font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:bg-light-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pale-cream lg:w-auto lg:self-auto lg:px-6 lg:py-3.5"
                 >

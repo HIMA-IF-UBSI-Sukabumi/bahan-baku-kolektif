@@ -4,6 +4,7 @@ import { register } from '@/routes';
 
 interface ActivePoolsSectionProps {
     isAuthenticated: boolean;
+    dashboardHref: string;
     authenticatedHref: string;
 }
 
@@ -52,6 +53,7 @@ const SAMPLE_POOLS = [
 
 export function ActivePoolsSection({
     isAuthenticated,
+    dashboardHref,
     authenticatedHref,
 }: ActivePoolsSectionProps) {
     const targetUrl = isAuthenticated ? authenticatedHref : register.url();

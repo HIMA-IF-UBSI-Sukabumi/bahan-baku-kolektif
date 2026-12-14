@@ -4,11 +4,13 @@ import { register } from '@/routes';
 
 interface SupplierSectionProps {
     isAuthenticated: boolean;
+    dashboardHref: string;
     authenticatedHref: string;
 }
 
 export function SupplierSection({
     isAuthenticated,
+    dashboardHref,
     authenticatedHref,
 }: SupplierSectionProps) {
     return (
@@ -46,6 +48,7 @@ export function SupplierSection({
                     <div className="flex items-center lg:col-span-4 lg:justify-end">
                         <Link
                             href={
+                                isAuthenticated ? dashboardHref : register.url()
                                 isAuthenticated
                                     ? authenticatedHref
                                     : register.url()

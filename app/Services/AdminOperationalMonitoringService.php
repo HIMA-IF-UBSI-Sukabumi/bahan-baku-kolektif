@@ -685,6 +685,7 @@ class AdminOperationalMonitoringService
 
     private function formatRupiah(string $amount): string
     {
+        // Konversi float ini hanya untuk tampilan tanpa pecahan; jangan gunakan hasilnya untuk hitungan uang aktual.
         return 'Rp '.number_format((float) $amount, 0, ',', '.');
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Enums\DeliveryStatus;
@@ -14,6 +16,9 @@ use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\Refund;
 use App\Models\ShippingCourier;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -26,8 +31,20 @@ class DeliveryAndRefundService
             /** @var Pool $lockedPool */
             $lockedPool = Pool::query()->whereKey($pool->id)->lockForUpdate()->firstOrFail();
 
+            if ($lockedPool->status === PoolStatus::Locked) {
+                return $lockedPool;
+            }
+
             if ($lockedPool->status !== PoolStatus::MoqReached) {
                 throw new InvalidArgumentException('Pool can only be closed when status is MOQ_REACHED.');
+            }
+
+            $paidQuantity = (int) $lockedPool->participants()
+                ->where('status', ParticipantStatus::Paid)
+                ->sum('quantity');
+
+            if ($paidQuantity < $lockedPool->min_quantity) {
+                throw new InvalidArgumentException('Paid participant quantity does not meet the pool MOQ.');
             }
 
             $lockedPool->update([
@@ -42,20 +59,81 @@ class DeliveryAndRefundService
     public function createDelivery(
         PoolParticipant $participant,
         ShippingCourier $courier,
-        float $shippingCost,
+        string $shippingCost,
         ?Delivery $previousDelivery = null,
+        ?string $trackingNumber = null,
+        ?string $estimatedArrival = null,
     ): Delivery {
-        return DB::transaction(function () use ($participant, $courier, $shippingCost, $previousDelivery): Delivery {
-            $attemptNumber = (int) $participant->deliveries()->max('attempt_number') + 1;
+        return DB::transaction(function () use (
+            $participant,
+            $courier,
+            $shippingCost,
+            $previousDelivery,
+            $trackingNumber,
+            $estimatedArrival,
+        ): Delivery {
+            /** @var PoolParticipant $lockedParticipant */
+            $lockedParticipant = PoolParticipant::query()
+                ->whereKey($participant->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            /** @var Pool $pool */
+            $pool = Pool::query()
+                ->whereKey($lockedParticipant->pool_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            $pool->loadMissing('product');
+
+            if (! in_array($pool->status, [PoolStatus::Locked, PoolStatus::Processing], true)) {
+                throw new InvalidArgumentException('Delivery hanya dapat dibuat untuk pool yang sudah dikunci.');
+            }
+
+            if (! $courier->is_active || ! $courier->pools()->whereKey($pool->id)->exists()) {
+                throw new InvalidArgumentException('Kurir harus aktif dan terdaftar pada pool ini.');
+            }
+
+            if ($previousDelivery === null) {
+                if ($lockedParticipant->status !== ParticipantStatus::Paid
+                    || $lockedParticipant->deliveries()->exists()) {
+                    throw new InvalidArgumentException('Delivery awal hanya dapat dibuat sekali untuk participant yang sudah dibayar.');
+                }
+            } else {
+                /** @var Delivery $lockedPreviousDelivery */
+                $lockedPreviousDelivery = Delivery::query()
+                    ->whereKey($previousDelivery->id)
+                    ->where('pool_participant_id', $lockedParticipant->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($lockedParticipant->status !== ParticipantStatus::DeliveryIssue
+                    || $lockedPreviousDelivery->delivery_status !== DeliveryStatus::Failed
+                    || ! $lockedPreviousDelivery->customer_retry_approved_at
+                    || ! $lockedPreviousDelivery->supplier_retry_approved_at) {
+                    throw new InvalidArgumentException('Delivery ulang memerlukan persetujuan kedua pihak.');
+                }
+
+                if (Delivery::query()->where('previous_delivery_id', $lockedPreviousDelivery->id)->exists()) {
+                    return Delivery::query()->where('previous_delivery_id', $lockedPreviousDelivery->id)->firstOrFail();
+                }
+
+                $previousDelivery = $lockedPreviousDelivery;
+            }
+
+            $attemptNumber = (int) $lockedParticipant->deliveries()->max('attempt_number') + 1;
 
             $delivery = Delivery::query()->create([
-                'pool_participant_id' => $participant->id,
+                'pool_participant_id' => $lockedParticipant->id,
                 'courier_id' => $courier->id,
                 'previous_delivery_id' => $previousDelivery?->id,
-                'tracking_number' => 'TRK-'.strtoupper(Str::random(10)),
+                'tracking_number' => $trackingNumber ?? 'TRK-'.strtoupper(Str::random(10)),
                 'attempt_number' => $attemptNumber,
-                'shipping_cost' => round($shippingCost, 2),
+                'shipping_cost' => BigDecimal::of($shippingCost)
+                    ->toScale(2, RoundingMode::HalfUp)
+                    ->toString(),
                 'delivery_status' => DeliveryStatus::Pending,
+                'estimated_arrival' => $estimatedArrival === null
+                    ? null
+                    : CarbonImmutable::parse($estimatedArrival),
             ]);
 
             DeliveryTrackingHistory::query()->create([
@@ -64,8 +142,10 @@ class DeliveryAndRefundService
                 'description' => 'Delivery created.',
             ]);
 
-            if ($participant->status === ParticipantStatus::Paid) {
-                $participant->update(['status' => ParticipantStatus::Fulfilling]);
+            $lockedParticipant->update(['status' => ParticipantStatus::Fulfilling]);
+
+            if ($pool->status === PoolStatus::Locked) {
+                $pool->update(['status' => PoolStatus::Processing]);
             }
 
             return $delivery;
@@ -83,9 +163,24 @@ class DeliveryAndRefundService
             $lockedDelivery = Delivery::query()->whereKey($delivery->id)->lockForUpdate()->firstOrFail();
             $lockedDelivery->loadMissing('participant.customer', 'participant.pool.product.supplier');
 
+            if ($lockedDelivery->delivery_status === $status) {
+                return $lockedDelivery;
+            }
+
+            if (in_array($lockedDelivery->delivery_status, [DeliveryStatus::Delivered, DeliveryStatus::Failed], true)) {
+                throw new InvalidArgumentException('Status pengiriman terminal tidak dapat diubah.');
+            }
+
+            $currentProgress = $this->deliveryProgressRank($lockedDelivery->delivery_status);
+            $nextProgress = $this->deliveryProgressRank($status);
+
+            if ($currentProgress !== null && $nextProgress !== null && $nextProgress < $currentProgress) {
+                throw new InvalidArgumentException('Status pengiriman tidak dapat mundur ke tahap sebelumnya.');
+            }
+
             $updates = ['delivery_status' => $status];
 
-            if ($status === DeliveryStatus::Shipped && !$lockedDelivery->shipped_at) {
+            if ($status === DeliveryStatus::Shipped && ! $lockedDelivery->shipped_at) {
                 $updates['shipped_at'] = now();
             }
 
@@ -132,6 +227,15 @@ class DeliveryAndRefundService
         });
     }
 
+    public function markDeliveryFailed(Delivery $delivery, string $reason, ?string $location = null): Delivery
+    {
+        if (trim($reason) === '') {
+            throw new InvalidArgumentException('Alasan pengiriman gagal wajib diisi.');
+        }
+
+        return $this->updateDeliveryStatus($delivery, DeliveryStatus::Failed, $reason, $location);
+    }
+
     public function approveRetry(Delivery $delivery, bool $isCustomer): Delivery
     {
         return DB::transaction(function () use ($delivery, $isCustomer): Delivery {
@@ -154,7 +258,7 @@ class DeliveryAndRefundService
                 $this->createDelivery(
                     $lockedDelivery->participant,
                     $lockedDelivery->courier,
-                    (float) $lockedDelivery->shipping_cost,
+                    (string) $lockedDelivery->shipping_cost,
                     $lockedDelivery,
                 );
             }
@@ -175,6 +279,63 @@ class DeliveryAndRefundService
 
             $field = $isCustomer ? 'customer_retry_rejected_at' : 'supplier_retry_rejected_at';
             $lockedDelivery->update([$field => now()]);
+
+            return $lockedDelivery->fresh();
+        });
+    }
+
+    public function decideRetryAsSupplier(Delivery $delivery, bool $approve): Delivery
+    {
+        return DB::transaction(function () use ($delivery, $approve): Delivery {
+            /** @var Delivery $lockedDelivery */
+            $lockedDelivery = Delivery::query()->whereKey($delivery->id)->lockForUpdate()->firstOrFail();
+
+            if ($lockedDelivery->delivery_status !== DeliveryStatus::Failed) {
+                throw new InvalidArgumentException('Keputusan retry hanya tersedia untuk pengiriman gagal.');
+            }
+
+            if (! $approve && $lockedDelivery->supplier_retry_rejected_at !== null) {
+                return $lockedDelivery;
+            }
+
+            if ($approve && $lockedDelivery->supplier_retry_approved_at !== null) {
+                return $lockedDelivery;
+            }
+
+            if ($lockedDelivery->retry_decision_deadline === null
+                || now()->greaterThan($lockedDelivery->retry_decision_deadline)) {
+                throw new InvalidArgumentException('Batas waktu keputusan retry telah lewat.');
+            }
+
+            if ($lockedDelivery->supplier_retry_rejected_at !== null
+                || $lockedDelivery->supplier_retry_approved_at !== null) {
+                throw new InvalidArgumentException('Keputusan supplier untuk pengiriman ini sudah diberikan.');
+            }
+
+            if ($approve) {
+                $lockedDelivery->update(['supplier_retry_approved_at' => $lockedDelivery->supplier_retry_approved_at ?? now()]);
+                $lockedDelivery->refresh();
+
+                if ($lockedDelivery->customer_retry_approved_at !== null) {
+                    $retryExists = Delivery::query()
+                        ->where('previous_delivery_id', $lockedDelivery->id)
+                        ->exists();
+
+                    if (! $retryExists) {
+                        $this->createDelivery(
+                            $lockedDelivery->participant,
+                            $lockedDelivery->courier,
+                            (string) $lockedDelivery->shipping_cost,
+                            $lockedDelivery,
+                        );
+                    }
+                }
+
+                return $lockedDelivery;
+            }
+
+            $lockedDelivery->update(['supplier_retry_rejected_at' => now()]);
+            $this->createRefundForFailedDelivery($lockedDelivery);
 
             return $lockedDelivery->fresh();
         });
@@ -203,47 +364,69 @@ class DeliveryAndRefundService
                     return;
                 }
 
-                $participant = $lockedDelivery->participant;
-                $paidTx = $participant->transactions()
-                    ->where('payment_status', PaymentStatus::Paid)
-                    ->latest('paid_at')
-                    ->first();
-
-                if (!$paidTx) {
-                    return;
-                }
-
-                $refundSubtotal = (float) $participant->subtotal;
-                $refundShipping = (float) $participant->customer_shipping_amount;
-                $refundAmount = round($refundSubtotal + $refundShipping, 2);
-
-                $refund = Refund::query()->firstOrCreate(
-                    ['failed_delivery_id' => $lockedDelivery->id],
-                    [
-                        'pool_participant_id' => $participant->id,
-                        'transaction_id' => $paidTx->id,
-                        'refund_code' => 'RFD-'.strtoupper(Str::random(12)),
-                        'refund_subtotal' => $refundSubtotal,
-                        'refund_shipping_amount' => $refundShipping,
-                        'refund_amount' => $refundAmount,
-                        'refund_reason' => 'Delivery failed and retry was rejected or deadline expired.',
-                        'refund_status' => RefundStatus::Completed,
-                        'requested_at' => now(),
-                        'processed_at' => now(),
-                        'completed_at' => now(),
-                        'refund_reference' => 'SIM-RFD-'.strtoupper(Str::random(10)),
-                    ]
-                );
-
-                if ($refund->wasRecentlyCreated) {
-                    $participant->update(['status' => ParticipantStatus::Refunded]);
-                    $this->refreshPoolCompletion($participant->pool);
+                if ($this->createRefundForFailedDelivery($lockedDelivery)) {
                     $processed++;
                 }
             });
         }
 
         return $processed;
+    }
+
+    private function createRefundForFailedDelivery(Delivery $delivery): bool
+    {
+        $participant = $delivery->participant;
+        $paidTx = $participant->transactions()
+            ->where('payment_status', PaymentStatus::Paid)
+            ->latest('paid_at')
+            ->first();
+
+        if (! $paidTx) {
+            throw new InvalidArgumentException('Tidak ditemukan transaksi pembayaran berhasil untuk refund.');
+        }
+
+        $refundSubtotal = BigDecimal::of((string) $participant->subtotal)->toScale(2, RoundingMode::HalfUp);
+        $refundShipping = BigDecimal::of((string) $participant->customer_shipping_amount)->toScale(2, RoundingMode::HalfUp);
+        $refundAmount = $refundSubtotal->plus($refundShipping)->toScale(2, RoundingMode::HalfUp);
+
+        $refund = Refund::query()->firstOrCreate(
+            ['failed_delivery_id' => $delivery->id],
+            [
+                'pool_participant_id' => $participant->id,
+                'transaction_id' => $paidTx->id,
+                'refund_code' => 'RFD-'.strtoupper(Str::random(12)),
+                'refund_subtotal' => $refundSubtotal->toString(),
+                'refund_shipping_amount' => $refundShipping->toString(),
+                'refund_amount' => $refundAmount->toString(),
+                'refund_reason' => 'Delivery failed and retry was rejected or deadline expired.',
+                'refund_status' => RefundStatus::Completed,
+                'requested_at' => now(),
+                'processed_at' => now(),
+                'completed_at' => now(),
+                'refund_reference' => 'SIM-RFD-'.strtoupper(Str::random(10)),
+            ],
+        );
+
+        if (! $refund->wasRecentlyCreated) {
+            return false;
+        }
+
+        $participant->update(['status' => ParticipantStatus::Refunded]);
+        $this->refreshPoolCompletion($participant->pool);
+
+        return true;
+    }
+
+    private function deliveryProgressRank(DeliveryStatus $status): ?int
+    {
+        return match ($status) {
+            DeliveryStatus::Pending => 0,
+            DeliveryStatus::ReadyToShip => 1,
+            DeliveryStatus::Shipped => 2,
+            DeliveryStatus::InTransit => 3,
+            DeliveryStatus::Delivered => 4,
+            DeliveryStatus::Failed => null,
+        };
     }
 
     private function refreshPoolCompletion(Pool $pool): void
@@ -256,7 +439,7 @@ class DeliveryAndRefundService
             ])
             ->exists();
 
-        if (!$hasNonTerminal && in_array($pool->status, [PoolStatus::Locked, PoolStatus::Processing], true)) {
+        if (! $hasNonTerminal && in_array($pool->status, [PoolStatus::Locked, PoolStatus::Processing], true)) {
             $pool->update([
                 'status' => PoolStatus::Completed,
                 'completed_at' => now(),

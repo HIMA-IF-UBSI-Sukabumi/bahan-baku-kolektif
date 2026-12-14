@@ -7,6 +7,7 @@ use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\StoreRegisterRequest;
 use App\Models\User;
+use App\Support\DashboardRedirect;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -67,7 +68,7 @@ class RegisterController extends Controller
             : 'dashboard';
 
         return redirect()
-            ->route($redirectRoute)
+            ->to(DashboardRedirect::for($user->role))
             ->with('success', 'Akun berhasil dibuat.');
     }
 }

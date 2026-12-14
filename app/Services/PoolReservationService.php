@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Enums\ParticipantStatus;
@@ -9,6 +11,8 @@ use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -19,8 +23,9 @@ class PoolReservationService
         Pool $pool,
         CustomerAddress $address,
         int $quantity,
-        float $shippingCost = 0.0,
+        string $shippingCost = '0.00',
         int $reservationMinutes = 30,
+        ?string $preferredCourierId = null,
     ): PoolParticipant {
         if ($quantity <= 0) {
             throw new InvalidArgumentException('Quantity must be greater than zero.');
@@ -30,7 +35,15 @@ class PoolReservationService
             throw new InvalidArgumentException('Address does not belong to customer.');
         }
 
-        return DB::transaction(function () use ($customer, $pool, $address, $quantity, $shippingCost, $reservationMinutes): PoolParticipant {
+        return DB::transaction(function () use (
+            $customer,
+            $pool,
+            $address,
+            $quantity,
+            $shippingCost,
+            $reservationMinutes,
+            $preferredCourierId,
+        ): PoolParticipant {
             /** @var Pool $lockedPool */
             $lockedPool = Pool::query()->whereKey($pool->id)->lockForUpdate()->firstOrFail();
 
@@ -56,24 +69,42 @@ class PoolReservationService
                 throw new InvalidArgumentException('Customer already has an active participation in this pool.');
             }
 
-            $unitPrice = (float) $lockedPool->pool_price;
-            $subtotal = round($quantity * $unitPrice, 2);
-            $shippingSnapshot = round($shippingCost, 2);
-            $supplierShipping = round($shippingSnapshot * ($lockedPool->supplier_shipping_share_percent / 100), 2);
-            $customerShipping = round($shippingSnapshot - $supplierShipping, 2);
-            $totalAmount = round($subtotal + $customerShipping, 2);
+            $hasPoolCouriers = $lockedPool->couriers()
+                ->where('shipping_couriers.is_active', true)
+                ->exists();
+
+            if ($hasPoolCouriers && $preferredCourierId === null) {
+                throw new InvalidArgumentException('Pilih kurir yang tersedia pada pool ini.');
+            }
+
+            if ($preferredCourierId !== null && ! $lockedPool->couriers()
+                ->where('shipping_couriers.id', $preferredCourierId)
+                ->where('shipping_couriers.is_active', true)
+                ->exists()) {
+                throw new InvalidArgumentException('Kurir pilihan tidak tersedia untuk pool ini.');
+            }
+
+            $unitPrice = BigDecimal::of((string) $lockedPool->pool_price)->toScale(2, RoundingMode::HalfUp);
+            $subtotal = $unitPrice->multipliedBy($quantity)->toScale(2, RoundingMode::HalfUp);
+            $shippingSnapshot = BigDecimal::of($shippingCost)->toScale(2, RoundingMode::HalfUp);
+            $supplierShipping = $shippingSnapshot
+                ->multipliedBy($lockedPool->supplier_shipping_share_percent)
+                ->dividedBy(100, 2, RoundingMode::HalfUp);
+            $customerShipping = $shippingSnapshot->minus($supplierShipping)->toScale(2, RoundingMode::HalfUp);
+            $totalAmount = $subtotal->plus($customerShipping)->toScale(2, RoundingMode::HalfUp);
 
             $participant = PoolParticipant::query()->create([
                 'pool_id' => $lockedPool->id,
                 'customer_id' => $customer->id,
                 'customer_address_id' => $address->id,
+                'preferred_courier_id' => $preferredCourierId,
                 'quantity' => $quantity,
-                'unit_price_snapshot' => $unitPrice,
-                'subtotal' => $subtotal,
-                'shipping_cost_snapshot' => $shippingSnapshot,
-                'supplier_shipping_amount' => $supplierShipping,
-                'customer_shipping_amount' => $customerShipping,
-                'total_amount' => $totalAmount,
+                'unit_price_snapshot' => $unitPrice->toString(),
+                'subtotal' => $subtotal->toString(),
+                'shipping_cost_snapshot' => $shippingSnapshot->toString(),
+                'supplier_shipping_amount' => $supplierShipping->toString(),
+                'customer_shipping_amount' => $customerShipping->toString(),
+                'total_amount' => $totalAmount->toString(),
                 'status' => ParticipantStatus::PendingPayment,
                 'reservation_expires_at' => now()->addMinutes($reservationMinutes),
                 'joined_at' => now(),

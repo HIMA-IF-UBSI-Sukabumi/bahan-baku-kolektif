@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { getDashboardHref } from '@/config/dashboard-navigation';
 import { dashboard } from '@/routes';
 import { index as poolsIndex } from '@/routes/customer/pools';
 import type { Auth } from '@/types';
@@ -20,6 +21,7 @@ interface LandingProps {
 
 export default function Landing({ appName, summary, auth }: LandingProps) {
     const isAuthenticated = Boolean(auth?.user);
+    const dashboardHref = getDashboardHref(auth?.user?.role);
     const authenticatedHref =
         auth?.user?.role === 'CUSTOMER' ? poolsIndex.url() : dashboard.url();
     const authenticatedLabel =
@@ -32,6 +34,7 @@ export default function Landing({ appName, summary, auth }: LandingProps) {
             <LandingLayout
                 appName={appName}
                 isAuthenticated={isAuthenticated}
+                dashboardHref={dashboardHref}
                 authenticatedHref={authenticatedHref}
                 authenticatedLabel={authenticatedLabel}
             >
@@ -40,16 +43,19 @@ export default function Landing({ appName, summary, auth }: LandingProps) {
                 <HowItWorksSection />
                 <ActivePoolsSection
                     isAuthenticated={isAuthenticated}
+                    dashboardHref={dashboardHref}
                     authenticatedHref={authenticatedHref}
                 />
                 <BenefitsSection />
                 <SupplierSection
                     isAuthenticated={isAuthenticated}
+                    dashboardHref={dashboardHref}
                     authenticatedHref={authenticatedHref}
                 />
                 <TestimonialsFaqSection />
                 <CtaBanner
                     isAuthenticated={isAuthenticated}
+                    dashboardHref={dashboardHref}
                     authenticatedHref={authenticatedHref}
                 />
             </LandingLayout>

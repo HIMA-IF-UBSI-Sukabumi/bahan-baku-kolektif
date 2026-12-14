@@ -5,6 +5,7 @@ import { LandingNavbar } from './landing-navbar';
 interface LandingLayoutProps {
     appName: string;
     isAuthenticated: boolean;
+    dashboardHref: string;
     authenticatedHref: string;
     authenticatedLabel: string;
     children: ReactNode;
@@ -13,6 +14,7 @@ interface LandingLayoutProps {
 export function LandingLayout({
     appName,
     isAuthenticated,
+    dashboardHref,
     authenticatedHref,
     authenticatedLabel,
     children,
@@ -22,6 +24,7 @@ export function LandingLayout({
             <LandingNavbar
                 appName={appName}
                 isAuthenticated={isAuthenticated}
+                dashboardHref={dashboardHref}
                 authenticatedHref={authenticatedHref}
                 authenticatedLabel={authenticatedLabel}
             />

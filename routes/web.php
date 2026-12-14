@@ -13,6 +13,13 @@ use App\Http\Controllers\Customer\CustomerAddressController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\Supplier\CourierController as SupplierCourierController;
+use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
+use App\Http\Controllers\Supplier\DeliveryController as SupplierDeliveryController;
+use App\Http\Controllers\Supplier\PayoutController as SupplierPayoutController;
+use App\Http\Controllers\Supplier\PoolController as SupplierPoolController;
+use App\Http\Controllers\Supplier\ProductController as SupplierProductController;
+use App\Http\Controllers\Supplier\SupplierAreaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingPageController::class)->name('home');
@@ -83,6 +90,89 @@ Route::patch('/customer/account/addresses/{address}/make-default', [CustomerAddr
 Route::delete('/customer/account/addresses/{address}', [CustomerAddressController::class, 'destroy'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.account.addresses.destroy');
+
+Route::prefix('supplier')
+    ->name('supplier.')
+    ->middleware(['auth', 'role:SUPPLIER'])
+    ->group(function (): void {
+        Route::get('/dashboard', SupplierDashboardController::class)
+            ->name('dashboard');
+
+        Route::get('/profile', [SupplierAreaController::class, 'profile'])
+            ->name('profile.show');
+
+        Route::get('/products', [SupplierProductController::class, 'index'])
+            ->name('products.index');
+        Route::get('/products/create', [SupplierProductController::class, 'create'])
+            ->name('products.create');
+        Route::post('/products', [SupplierProductController::class, 'store'])
+            ->name('products.store');
+        Route::get('/products/{product}/edit', [SupplierProductController::class, 'edit'])
+            ->name('products.edit');
+        Route::put('/products/{product}', [SupplierProductController::class, 'update'])
+            ->name('products.update');
+        Route::patch('/products/{product}/toggle-active', [SupplierProductController::class, 'toggleActive'])
+            ->name('products.toggle-active');
+        Route::delete('/products/{product}', [SupplierProductController::class, 'destroy'])
+            ->name('products.destroy');
+
+        Route::get('/pools', [SupplierPoolController::class, 'index'])
+            ->name('pools.index');
+        Route::get('/pools/create', [SupplierPoolController::class, 'create'])
+            ->name('pools.create');
+        Route::post('/pools', [SupplierPoolController::class, 'store'])
+            ->name('pools.store');
+        Route::get('/pools/{pool}/edit', [SupplierPoolController::class, 'edit'])
+            ->name('pools.edit');
+        Route::put('/pools/{pool}', [SupplierPoolController::class, 'update'])
+            ->name('pools.update');
+        Route::get('/pools/{pool}', [SupplierPoolController::class, 'show'])
+            ->name('pools.show');
+        Route::post('/pools/{pool}/lock', [SupplierPoolController::class, 'lock'])
+            ->name('pools.lock');
+        Route::patch('/pools/{pool}/extend-deadline', [SupplierPoolController::class, 'extendDeadline'])
+            ->name('pools.extend-deadline');
+
+        Route::get('/deliveries', [SupplierDeliveryController::class, 'index'])
+            ->name('deliveries.index');
+        Route::post('/pools/{pool}/deliveries', [SupplierDeliveryController::class, 'store'])
+            ->name('deliveries.store');
+        Route::patch('/deliveries/{delivery}/details', [SupplierDeliveryController::class, 'updateDetails'])
+            ->name('deliveries.update-details');
+        Route::post('/deliveries/{delivery}/tracking', [SupplierDeliveryController::class, 'addTracking'])
+            ->name('deliveries.add-tracking');
+        Route::post('/deliveries/bulk-ready', [SupplierDeliveryController::class, 'bulkReady'])
+            ->name('deliveries.bulk-ready');
+        Route::patch('/deliveries/bulk-courier', [SupplierDeliveryController::class, 'bulkCourier'])
+            ->name('deliveries.bulk-courier');
+        Route::get('/deliveries/{delivery}', [SupplierDeliveryController::class, 'show'])
+            ->name('deliveries.show');
+        Route::patch('/deliveries/{delivery}/status', [SupplierDeliveryController::class, 'updateStatus'])
+            ->name('deliveries.update-status');
+        Route::post('/deliveries/{delivery}/fail', [SupplierDeliveryController::class, 'fail'])
+            ->name('deliveries.fail');
+        Route::post('/deliveries/{delivery}/retry-decision', [SupplierDeliveryController::class, 'retryDecision'])
+            ->name('deliveries.retry-decision');
+
+        Route::get('/couriers', [SupplierCourierController::class, 'index'])
+            ->name('couriers.index');
+        Route::post('/couriers', [SupplierCourierController::class, 'store'])
+            ->name('couriers.store');
+        Route::put('/couriers/{courier}', [SupplierCourierController::class, 'update'])
+            ->name('couriers.update');
+        Route::patch('/couriers/{courier}/toggle-active', [SupplierCourierController::class, 'toggleActive'])
+            ->name('couriers.toggle-active');
+        Route::delete('/couriers/{courier}', [SupplierCourierController::class, 'destroy'])
+            ->name('couriers.destroy');
+
+        Route::get('/payouts', [SupplierPayoutController::class, 'index'])
+            ->name('payouts.index');
+        Route::post('/payouts', [SupplierPayoutController::class, 'store'])
+            ->name('payouts.store');
+
+        Route::get('/notifications', [SupplierAreaController::class, 'notificationsIndex'])
+            ->name('notifications.index');
+    });
 
 Route::prefix('admin')
     ->name('admin.')
