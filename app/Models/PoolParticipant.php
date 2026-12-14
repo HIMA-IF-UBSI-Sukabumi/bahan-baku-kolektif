@@ -100,7 +100,11 @@ class PoolParticipant extends Model
     /** @return HasOne<PoolParticipantTransaction, $this> */
     public function latestTransaction(): HasOne
     {
-        return $this->hasOne(PoolParticipantTransaction::class)->latestOfMany('attempt_number');
+        // latestOfMany() emits MAX(uuid) in its subquery, which PostgreSQL
+        // cannot execute. Use an ordered hasOne instead.
+        return $this->hasOne(PoolParticipantTransaction::class)
+            ->orderByDesc('attempt_number')
+            ->orderByDesc('created_at');
     }
 
     /** @return HasMany<Delivery, $this> */

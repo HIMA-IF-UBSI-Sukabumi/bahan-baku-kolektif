@@ -68,6 +68,7 @@ export default function PoolShow({
                     label: 'Pool Saya',
                 }}
                 compactMobileHeader
+                hideMobileTitle
             >
                 <PoolIdentityCard pool={pool} />
                 <ProgressCard pool={pool} />

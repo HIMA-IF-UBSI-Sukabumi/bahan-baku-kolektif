@@ -38,6 +38,9 @@ class DatabaseSeeder extends Seeder
             DeliveryTrackingHistorySeeder::class,
             RefundSeeder::class,
             NotificationSeeder::class,
+
+            // Data QA: transaksi & pengiriman pool yang sudah diedit.
+            EditedPoolTransactionSeeder::class,
         ]);
     }
 }

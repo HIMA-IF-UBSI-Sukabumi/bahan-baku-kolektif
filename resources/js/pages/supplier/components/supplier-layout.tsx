@@ -30,6 +30,7 @@ interface SupplierLayoutProps {
     headerAction?: ReactNode;
     headerBack?: { href: string; label: string };
     compactMobileHeader?: boolean;
+    hideMobileTitle?: boolean;
     children: ReactNode;
 }
 
@@ -39,6 +40,7 @@ interface NavItem {
     icon: typeof LayoutDashboard;
     badge?: number;
     method?: 'post';
+    neverActive?: boolean;
 }
 
 function navItems(retryDecisionCount: number): NavItem[] {
@@ -70,6 +72,7 @@ function navItems(retryDecisionCount: number): NavItem[] {
             }),
             icon: RotateCcw,
             badge: retryDecisionCount,
+            neverActive: true,
         },
         {
             label: 'Kurir Saya',
@@ -172,6 +175,9 @@ function Sidebar({
     activePath: string;
     onNavigate?: () => void;
 }) {
+    const itemActive = (item: NavItem): boolean =>
+        item.neverActive !== true && isActive(item.href, activePath);
+
     return (
         <div className="flex h-full w-72 flex-col justify-between bg-warm-brown text-on-warm-brown">
             <div className="flex flex-col">
@@ -197,11 +203,11 @@ function Sidebar({
                         <NavLink
                             key={item.label}
                             item={item}
-                            active={isActive(item.href, activePath)}
+                            active={itemActive(item)}
                             onNavigate={onNavigate}
                             className={cn(
                                 'duration-state-change flex items-center gap-3 border-l-4 px-5 py-3 font-body text-label-lg transition-colors ease-state-change',
-                                isActive(item.href, activePath)
+                                itemActive(item)
                                     ? 'border-amber-accent bg-amber-hover/40 text-on-warm-brown'
                                     : 'border-transparent text-on-warm-brown hover:bg-amber-hover/30',
                             )}
@@ -235,6 +241,7 @@ export function SupplierLayout({
     headerAction,
     headerBack,
     compactMobileHeader = false,
+    hideMobileTitle = false,
     children,
 }: SupplierLayoutProps) {
     const { url } = usePage();
@@ -281,49 +288,51 @@ export function SupplierLayout({
                             <h1
                                 className={cn(
                                     'min-w-0 font-headline text-title-lg leading-6 wrap-break-word text-warm-brown lg:text-headline-md lg:leading-10',
-                                    compactMobileHeader && 'hidden lg:block',
+                                    hideMobileTitle && 'hidden lg:block',
                                 )}
                             >
                                 {title}
                             </h1>
                         </div>
 
-                        <div
-                            className={cn(
-                                'flex shrink-0 items-center gap-2.5',
-                                compactMobileHeader && 'hidden lg:flex',
-                            )}
-                        >
+                        <div className="flex shrink-0 items-center gap-2.5">
                             {headerAction ? (
                                 <span className="lg:hidden">
                                     {headerAction}
                                 </span>
                             ) : null}
-                            <Link
-                                href={supplier.notifications.index.url()}
-                                aria-label={`Notifikasi (${unreadNotificationsCount} belum dibaca)`}
-                                className="relative flex size-9 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber lg:size-10"
+                            <div
+                                className={cn(
+                                    'flex items-center gap-2.5',
+                                    compactMobileHeader && 'hidden lg:flex',
+                                )}
                             >
-                                <Bell
-                                    className="size-4 lg:size-5"
-                                    aria-hidden="true"
-                                />
-                                {unreadNotificationsCount > 0 ? (
-                                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums lg:h-5 lg:min-w-5">
-                                        {unreadNotificationsCount}
-                                    </span>
-                                ) : null}
-                            </Link>
+                                <Link
+                                    href={supplier.notifications.index.url()}
+                                    aria-label={`Notifikasi (${unreadNotificationsCount} belum dibaca)`}
+                                    className="relative flex size-9 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber lg:size-10"
+                                >
+                                    <Bell
+                                        className="size-4 lg:size-5"
+                                        aria-hidden="true"
+                                    />
+                                    {unreadNotificationsCount > 0 ? (
+                                        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums lg:h-5 lg:min-w-5">
+                                            {unreadNotificationsCount}
+                                        </span>
+                                    ) : null}
+                                </Link>
 
-                            <div className="flex items-center gap-2.5 rounded-full border border-card-border bg-light-surface-container-lowest py-1 pr-3 pl-1.5">
-                                <img
-                                    src={avatar}
-                                    alt={businessName}
-                                    className="size-7 shrink-0 rounded-full border border-card-border object-cover lg:size-7"
-                                />
-                                <span className="hidden truncate font-body text-label-lg text-warm-brown lg:block">
-                                    {businessName}
-                                </span>
+                                <div className="flex items-center gap-2.5 rounded-full border border-card-border bg-light-surface-container-lowest py-1 pr-3 pl-1.5">
+                                    <img
+                                        src={avatar}
+                                        alt={businessName}
+                                        className="size-7 shrink-0 rounded-full border border-card-border object-cover lg:size-7"
+                                    />
+                                    <span className="hidden truncate font-body text-label-lg text-warm-brown lg:block">
+                                        {businessName}
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>

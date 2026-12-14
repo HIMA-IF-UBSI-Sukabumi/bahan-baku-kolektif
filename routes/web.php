@@ -92,6 +92,14 @@ Route::prefix('supplier')
             ->name('deliveries.index');
         Route::post('/pools/{pool}/deliveries', [SupplierDeliveryController::class, 'store'])
             ->name('deliveries.store');
+        Route::patch('/deliveries/{delivery}/details', [SupplierDeliveryController::class, 'updateDetails'])
+            ->name('deliveries.update-details');
+        Route::post('/deliveries/{delivery}/tracking', [SupplierDeliveryController::class, 'addTracking'])
+            ->name('deliveries.add-tracking');
+        Route::post('/deliveries/bulk-ready', [SupplierDeliveryController::class, 'bulkReady'])
+            ->name('deliveries.bulk-ready');
+        Route::patch('/deliveries/bulk-courier', [SupplierDeliveryController::class, 'bulkCourier'])
+            ->name('deliveries.bulk-courier');
         Route::get('/deliveries/{delivery}', [SupplierDeliveryController::class, 'show'])
             ->name('deliveries.show');
         Route::patch('/deliveries/{delivery}/status', [SupplierDeliveryController::class, 'updateStatus'])
