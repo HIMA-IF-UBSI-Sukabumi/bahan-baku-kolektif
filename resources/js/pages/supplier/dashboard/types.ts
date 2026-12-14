@@ -1,17 +1,18 @@
-export type VerificationStatus = 'PENDING' | 'VERIFIED' | 'REJECTED';
+export type VerificationStatus = "PENDING" | "VERIFIED" | "REJECTED";
 
 export type PoolStatus =
-    | 'OPEN'
-    | 'MOQ_REACHED'
-    | 'LOCKED'
-    | 'PROCESSING'
-    | 'COMPLETED'
-    | 'EXPIRED'
-    | 'CANCELED';
+    | "DRAFT"
+    | "OPEN"
+    | "MOQ_REACHED"
+    | "LOCKED"
+    | "PROCESSING"
+    | "COMPLETED"
+    | "EXPIRED"
+    | "CANCELED";
 
-export type PayoutStatus = 'PENDING' | 'PROCESSING' | 'PAID' | 'FAILED';
+export type PayoutStatus = "PENDING" | "PROCESSING" | "PAID" | "FAILED";
 
-export type ActivityType = 'product' | 'pool' | 'delivery';
+export type ActivityType = "product" | "pool" | "delivery";
 
 export interface SupplierSummary {
     businessName: string;
