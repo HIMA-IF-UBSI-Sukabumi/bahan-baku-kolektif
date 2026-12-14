@@ -399,11 +399,11 @@ class DeliveryAndRefundService
                 'refund_shipping_amount' => $refundShipping->toString(),
                 'refund_amount' => $refundAmount->toString(),
                 'refund_reason' => 'Delivery failed and retry was rejected or deadline expired.',
-                'refund_status' => RefundStatus::Completed,
+                'refund_status' => RefundStatus::Processing,
                 'requested_at' => now(),
                 'processed_at' => now(),
-                'completed_at' => now(),
-                'refund_reference' => 'SIM-RFD-'.strtoupper(Str::random(10)),
+                'completed_at' => null,
+                'refund_reference' => null,
             ],
         );
 
