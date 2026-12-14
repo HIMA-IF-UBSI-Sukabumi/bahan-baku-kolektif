@@ -7,7 +7,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 /**
- * Tabel pool_participants sengaja tidak diisi karena tidak ada pool.
+ * Tabel pool_participants sengaja tidak diisi agar seed pool tidak membuat transaksi customer.
  */
 final class PoolParticipantSeeder extends Seeder
 {

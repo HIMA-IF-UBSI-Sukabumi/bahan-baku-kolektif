@@ -6,6 +6,8 @@ interface LandingLayoutProps {
     appName: string;
     isAuthenticated: boolean;
     dashboardHref: string;
+    authenticatedHref: string;
+    authenticatedLabel: string;
     children: ReactNode;
 }
 
@@ -13,6 +15,8 @@ export function LandingLayout({
     appName,
     isAuthenticated,
     dashboardHref,
+    authenticatedHref,
+    authenticatedLabel,
     children,
 }: LandingLayoutProps) {
     return (
@@ -21,6 +25,8 @@ export function LandingLayout({
                 appName={appName}
                 isAuthenticated={isAuthenticated}
                 dashboardHref={dashboardHref}
+                authenticatedHref={authenticatedHref}
+                authenticatedLabel={authenticatedLabel}
             />
 
             <main className="flex-1">{children}</main>

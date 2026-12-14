@@ -7,6 +7,8 @@ interface LandingNavbarProps {
     appName: string;
     isAuthenticated: boolean;
     dashboardHref: string;
+    authenticatedHref: string;
+    authenticatedLabel: string;
 }
 
 const NAV_LINKS = [
@@ -19,6 +21,8 @@ export function LandingNavbar({
     appName,
     isAuthenticated,
     dashboardHref,
+    authenticatedHref,
+    authenticatedLabel,
 }: LandingNavbarProps) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -59,9 +63,10 @@ export function LandingNavbar({
                     {isAuthenticated ? (
                         <Link
                             href={dashboardHref}
+                            href={authenticatedHref}
                             className="duration-state-change inline-flex items-center justify-center gap-2 rounded bg-harvest-amber px-3 py-1.5 font-body text-label-sm text-on-harvest-amber transition-colors ease-state-change hover:bg-warm-brown hover:text-on-warm-brown focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harvest-amber lg:px-5 lg:py-2.5 lg:text-label-lg"
                         >
-                            Dashboard
+                            {authenticatedLabel}
                         </Link>
                     ) : (
                         <>

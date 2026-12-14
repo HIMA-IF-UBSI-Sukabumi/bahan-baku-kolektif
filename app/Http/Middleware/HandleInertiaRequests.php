@@ -3,7 +3,10 @@
 namespace App\Http\Middleware;
 
 use App\Models\Notification;
+use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -30,12 +33,12 @@ class HandleInertiaRequests extends Middleware
     /**
      * Define the props that are shared by default.
      *
-     * @see https://inertiajs.com/shared-data
-     *
      * @return array<string, mixed>
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -56,5 +59,41 @@ class HandleInertiaRequests extends Middleware
                 },
             ],
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function userData(User $user): array
+    {
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+            'username' => $user->username,
+            'email' => $user->email,
+            'role' => $user->role,
+            'created_at' => $user->created_at?->toIso8601String(),
+            'updated_at' => $user->updated_at?->toIso8601String(),
+            'avatar_url' => $this->avatarUrl($user),
+        ];
+    }
+
+    private function avatarUrl(User $user): ?string
+    {
+        $path = match ($user->role) {
+            UserRole::Customer => $user->customer?->profile_img,
+            UserRole::Supplier => $user->supplier?->profile_img,
+            default => null,
+        };
+
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        if (filter_var($path, FILTER_VALIDATE_URL) !== false) {
+            return $path;
+        }
+
+        return Storage::disk('public')->url($path);
     }
 }

@@ -5,11 +5,13 @@ import { register } from '@/routes';
 interface SupplierSectionProps {
     isAuthenticated: boolean;
     dashboardHref: string;
+    authenticatedHref: string;
 }
 
 export function SupplierSection({
     isAuthenticated,
     dashboardHref,
+    authenticatedHref,
 }: SupplierSectionProps) {
     return (
         <section
@@ -47,6 +49,9 @@ export function SupplierSection({
                         <Link
                             href={
                                 isAuthenticated ? dashboardHref : register.url()
+                                isAuthenticated
+                                    ? authenticatedHref
+                                    : register.url()
                             }
                             className="duration-state-change inline-flex w-full items-center justify-center gap-2 rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors ease-state-change hover:bg-amber-hover hover:text-pale-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harvest-amber lg:w-auto lg:px-5"
                         >

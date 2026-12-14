@@ -30,6 +30,8 @@ test('users are redirected to the destination for their role after login', funct
     'supplier' => [UserRole::Supplier, 'supplier.dashboard'],
     'customer' => [UserRole::Customer, 'home'],
 ]);
+    $response->assertRedirect(route('customer.pools.index', absolute: false));
+});
 
 test('users are redirected to intended page after login', function () {
     $user = User::factory()->create([
@@ -116,6 +118,7 @@ test('authenticated suppliers are redirected to the supplier dashboard from logi
     $response = $this->actingAs($user)->get(route('login'));
 
     $response->assertRedirect(route('supplier.dashboard', absolute: false));
+    $response->assertRedirect(route('customer.pools.index', absolute: false));
 });
 
 test('users can logout', function () {

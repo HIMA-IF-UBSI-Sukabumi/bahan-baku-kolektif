@@ -8,6 +8,7 @@ it('redirects authenticated users away from the login page', function (): void {
     $this->actingAs($user)
         ->get(route('login'))
         ->assertRedirect(route('home', absolute: false));
+        ->assertRedirect(route('customer.pools.index'));
 });
 
 it('redirects authenticated users away from the register page', function (): void {
@@ -16,6 +17,7 @@ it('redirects authenticated users away from the register page', function (): voi
     $this->actingAs($user)
         ->get(route('register'))
         ->assertRedirect(route('home', absolute: false));
+        ->assertRedirect(route('customer.pools.index'));
 });
 
 it('redirects authenticated users away from the register endpoint', function (): void {
@@ -24,6 +26,7 @@ it('redirects authenticated users away from the register endpoint', function ():
     $this->actingAs($user)
         ->post(route('register.store'))
         ->assertRedirect(route('home', absolute: false));
+        ->assertRedirect(route('customer.pools.index'));
 });
 
 it('logs out the authenticated user', function (): void {

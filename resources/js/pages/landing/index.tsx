@@ -1,5 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { getDashboardHref } from '@/config/dashboard-navigation';
+import { dashboard } from '@/routes';
+import { index as poolsIndex } from '@/routes/customer/pools';
 import type { Auth } from '@/types';
 import { ActivePoolsSection } from './components/active-pools-section';
 import { BenefitsSection } from './components/benefits-section';
@@ -20,6 +22,10 @@ interface LandingProps {
 export default function Landing({ appName, summary, auth }: LandingProps) {
     const isAuthenticated = Boolean(auth?.user);
     const dashboardHref = getDashboardHref(auth?.user?.role);
+    const authenticatedHref =
+        auth?.user?.role === 'CUSTOMER' ? poolsIndex.url() : dashboard.url();
+    const authenticatedLabel =
+        auth?.user?.role === 'CUSTOMER' ? 'Jelajah Pool' : 'Dashboard';
 
     return (
         <>
@@ -29,6 +35,8 @@ export default function Landing({ appName, summary, auth }: LandingProps) {
                 appName={appName}
                 isAuthenticated={isAuthenticated}
                 dashboardHref={dashboardHref}
+                authenticatedHref={authenticatedHref}
+                authenticatedLabel={authenticatedLabel}
             >
                 <HeroSection />
                 <StatsStrip summary={summary} />
@@ -36,16 +44,19 @@ export default function Landing({ appName, summary, auth }: LandingProps) {
                 <ActivePoolsSection
                     isAuthenticated={isAuthenticated}
                     dashboardHref={dashboardHref}
+                    authenticatedHref={authenticatedHref}
                 />
                 <BenefitsSection />
                 <SupplierSection
                     isAuthenticated={isAuthenticated}
                     dashboardHref={dashboardHref}
+                    authenticatedHref={authenticatedHref}
                 />
                 <TestimonialsFaqSection />
                 <CtaBanner
                     isAuthenticated={isAuthenticated}
                     dashboardHref={dashboardHref}
+                    authenticatedHref={authenticatedHref}
                 />
             </LandingLayout>
         </>

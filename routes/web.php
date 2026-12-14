@@ -8,6 +8,10 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
+use App\Http\Controllers\Customer\CustomerAddressController;
+use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
+use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Supplier\CourierController as SupplierCourierController;
 use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
@@ -43,8 +47,49 @@ Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'role:ADMIN'])
     ->name('dashboard');
 
-Route::inertia('/customer/layout-preview', 'customer/layout-preview')
-    ->name('customer.layout-preview');
+Route::get('/jelajah-pool', [CustomerPoolController::class, 'index'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.pools.index');
+
+Route::get('/jelajah-pool/{pool}', [CustomerPoolController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.pools.show');
+
+Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.index');
+
+Route::get('/customer/account', [CustomerAccountController::class, 'index'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.index');
+
+Route::put('/customer/account/profile', [CustomerAccountController::class, 'updateProfile'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.profile.update');
+
+Route::post('/customer/account/photo', [CustomerAccountController::class, 'updatePhoto'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.photo.update');
+
+Route::put('/customer/account/password', [CustomerAccountController::class, 'updatePassword'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.password.update');
+
+Route::post('/customer/account/addresses', [CustomerAddressController::class, 'store'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.store');
+
+Route::put('/customer/account/addresses/{address}', [CustomerAddressController::class, 'update'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.update');
+
+Route::patch('/customer/account/addresses/{address}/make-default', [CustomerAddressController::class, 'setDefault'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.make-default');
+
+Route::delete('/customer/account/addresses/{address}', [CustomerAddressController::class, 'destroy'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.account.addresses.destroy');
 
 Route::prefix('supplier')
     ->name('supplier.')
