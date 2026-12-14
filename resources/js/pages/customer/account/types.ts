@@ -1,3 +1,5 @@
+import type { CustomerAddress } from '@/types/customer';
+
 export type AccountTab = 'profil' | 'alamat';
 
 export interface AccountProfile {
@@ -9,19 +11,8 @@ export interface AccountProfile {
     joinedAt: string | null;
 }
 
-export interface AccountAddress {
-    id: string;
-    label: string;
-    contactName: string;
-    phone: string;
-    province: string;
-    city: string;
-    district: string;
-    postalCode: string | null;
-    fullAddress: string;
-    note: string | null;
-    isDefault: boolean;
-}
+export type AccountAddress = CustomerAddress;
+export type { AddressFormValues } from '@/types/customer';
 
 export interface AccountPageProps {
     tab: AccountTab;
@@ -29,18 +20,4 @@ export interface AccountPageProps {
     addresses: AccountAddress[];
     notificationCount: number;
     [key: string]: unknown;
-}
-
-export interface AddressFormValues {
-    label: string;
-    contact_name: string;
-    phone: string;
-    province: string;
-    city: string;
-    district: string;
-    postal_code: string;
-    full_address: string;
-    note: string;
-    is_default: boolean;
-    [key: string]: string | boolean;
 }

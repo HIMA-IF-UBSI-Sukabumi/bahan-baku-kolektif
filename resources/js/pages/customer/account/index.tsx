@@ -1,6 +1,10 @@
 import { router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
+import {
+    AddressFormModal,
+    type AddressFormMode,
+} from '@/components/address-form-modal';
 import { CustomerLayout } from '@/components/customer-layout';
 import { index as accountIndex } from '@/routes/customer/account';
 import {
@@ -10,10 +14,6 @@ import {
 import { AccountEmptyState } from './components/account-empty-state';
 import { AccountTabs } from './components/account-tabs';
 import { AddressCard } from './components/address-card';
-import {
-    AddressFormModal,
-    type AddressFormMode,
-} from './components/address-form-modal';
 import { DeleteAddressDialog } from './components/delete-address-dialog';
 import { PasswordForm } from './components/password-form';
 import { ProfilePanel } from './components/profile-panel';
