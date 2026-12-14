@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
+use App\Http\Controllers\Customer\CheckoutController as CustomerCheckoutController;
 use App\Http\Controllers\Customer\CustomerAddressController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PaymentController as CustomerPaymentController;
@@ -48,6 +49,10 @@ Route::get('/jelajah-pool', [CustomerPoolController::class, 'index'])
 Route::get('/jelajah-pool/{pool}', [CustomerPoolController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.pools.show');
+
+Route::get('/jelajah-pool/{pool}/checkout', [CustomerCheckoutController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.pools.checkout');
 
 Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
