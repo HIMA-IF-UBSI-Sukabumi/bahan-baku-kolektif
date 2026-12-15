@@ -16,6 +16,7 @@ use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PaymentController as CustomerPaymentController;
 use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
 use App\Http\Controllers\Customer\RefundController as CustomerRefundController;
+use App\Http\Controllers\Customer\ReviewController as CustomerReviewController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Supplier\CourierController as SupplierCourierController;
 use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
@@ -75,6 +76,10 @@ Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
 Route::get('/customer/orders/{participant}', [CustomerOrderController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.show');
+
+Route::get('/customer/orders/{participant}/review', [CustomerReviewController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.review');
 
 Route::get('/customer/orders/{participant}/delivery-retry', [CustomerDeliveryRetryController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
