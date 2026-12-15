@@ -190,6 +190,15 @@ class DeliveryAndRefundService
             if ($status === DeliveryStatus::Delivered) {
                 $updates['delivered_at'] = now();
                 $lockedDelivery->participant->update(['status' => ParticipantStatus::Completed]);
+
+                $pool = $lockedDelivery->participant->pool;
+                Notification::query()->create([
+                    'user_id' => $lockedDelivery->participant->customer->user_id,
+                    'pool_id' => $pool->id,
+                    'title' => 'Pesanan Diterima',
+                    'message' => 'Pesanan Anda telah diterima. Bagikan pengalaman Anda dengan menulis ulasan.',
+                    'notification_type' => 'ORDER_RECEIVED',
+                ]);
             }
 
             if ($status === DeliveryStatus::Failed) {

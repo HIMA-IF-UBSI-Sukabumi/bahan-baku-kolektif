@@ -33,7 +33,16 @@ export default function WriteReviewPage({
         images: [],
     });
     const { errors } = usePage<{ errors: { review?: string } }>().props;
-    const serverReviewError = errors.review ?? null;
+    const [dismissedReviewError, setDismissedReviewError] = useState(false);
+    const serverReviewError = dismissedReviewError
+        ? null
+        : (errors.review ?? null);
+    const imagesError =
+        form.errors.images ??
+        Object.entries(form.errors).find(([key]) =>
+            key.startsWith('images.'),
+        )?.[1] ??
+        undefined;
     const [ratingError, setRatingError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
     const starGroupRef = useRef<HTMLDivElement | null>(null);
@@ -45,13 +54,14 @@ export default function WriteReviewPage({
             starGroupRef.current?.focus();
         } else if (form.errors.description) {
             textareaRef.current?.focus();
-        } else if (form.errors.images) {
+        } else if (imagesError) {
             photoInputRef.current?.focus();
         }
-    }, [form.errors, serverReviewError]);
+    }, [form.errors, serverReviewError, imagesError]);
 
     const handleRatingChange = (value: number): void => {
         setRatingError(null);
+        setDismissedReviewError(true);
         form.setData('rate', value);
         form.clearErrors('rate');
     };
@@ -189,7 +199,7 @@ export default function WriteReviewPage({
                                     form.setData('images', images)
                                 }
                                 maxImages={maxImages}
-                                error={form.errors.images}
+                                error={imagesError}
                                 inputRef={photoInputRef}
                             />
 

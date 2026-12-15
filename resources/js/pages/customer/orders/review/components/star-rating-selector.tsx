@@ -86,8 +86,10 @@ export function StarRatingSelector({
                 <div
                     ref={groupRef}
                     role="radiogroup"
+                    tabIndex={-1}
                     aria-labelledby="review-rating-label"
-                    aria-label="Pilih rating bintang 1 sampai 5"
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={error ? 'review-rating-error' : undefined}
                     className="flex items-center gap-1 sm:gap-2"
                     onMouseLeave={() => setHovered(0)}
                     onKeyDown={(event) => handleKeyDown(event, value || 1)}

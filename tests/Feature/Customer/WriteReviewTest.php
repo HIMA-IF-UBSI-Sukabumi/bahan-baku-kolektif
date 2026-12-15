@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Delivery;
+use App\Models\Notification;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\Product;
@@ -18,6 +19,7 @@ use App\Models\ReviewImage;
 use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Services\DeliveryAndRefundService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -460,4 +462,58 @@ test('rejects post from a participant that is not completed', function () {
     expect(ProductReview::query()->count())->toBe(0)
         ->and(ReviewImage::query()->count())->toBe(0)
         ->and(Storage::disk('public')->allFiles())->toBe([]);
+});
+
+test('delivery acceptance creates a customer notification with a review action', function () {
+    [$user, $customer, $address] = createReviewCustomer();
+    $participant = createReviewParticipant($customer, $address, createReviewPool(), [
+        'status' => ParticipantStatus::Fulfilling,
+    ]);
+    $delivery = createReviewDelivery($participant, [
+        'delivery_status' => DeliveryStatus::Shipped,
+        'delivered_at' => null,
+    ]);
+
+    app(DeliveryAndRefundService::class)->updateDeliveryStatus(
+        $delivery,
+        DeliveryStatus::Delivered,
+        'Pesanan diterima.',
+    );
+
+    $notification = Notification::query()->sole();
+
+    expect($notification->user_id)->toBe($user->id)
+        ->and($notification->pool_id)->toBe($participant->pool_id)
+        ->and($notification->notification_type)->toBe('ORDER_RECEIVED');
+
+    $this->actingAs($user)
+        ->get(route('customer.notifications.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('customer/notifications/index')
+            ->where('notifications.0.title', 'Pesanan Diterima')
+            ->where('notifications.0.actionLabel', 'Tulis Ulasan')
+            ->where('notifications.0.actionUrl', route('customer.orders.review', $participant))
+            ->where('notificationCount', 1));
+});
+
+test('customer notifications do not expose another customers records', function () {
+    [$user, $customer] = createReviewCustomer();
+    [, $otherCustomer] = createReviewCustomer('Customer Lain');
+    $pool = createReviewPool();
+
+    Notification::query()->create([
+        'user_id' => $otherCustomer->user_id,
+        'pool_id' => $pool->id,
+        'title' => 'Pesanan Diterima',
+        'message' => 'Pesanan sudah diterima.',
+        'notification_type' => 'ORDER_RECEIVED',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('customer.notifications.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('customer/notifications/index')
+            ->has('notifications', 0));
 });

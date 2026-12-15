@@ -12,6 +12,7 @@ use App\Http\Controllers\Customer\AccountController as CustomerAccountController
 use App\Http\Controllers\Customer\CheckoutController as CustomerCheckoutController;
 use App\Http\Controllers\Customer\CustomerAddressController;
 use App\Http\Controllers\Customer\DeliveryRetryController as CustomerDeliveryRetryController;
+use App\Http\Controllers\Customer\NotificationController as CustomerNotificationController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PaymentController as CustomerPaymentController;
 use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
@@ -72,6 +73,10 @@ Route::post('/jelajah-pool/{pool}/checkout', [CustomerCheckoutController::class,
 Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.index');
+
+Route::get('/customer/notifications', [CustomerNotificationController::class, 'index'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.notifications.index');
 
 Route::get('/customer/orders/{participant}', [CustomerOrderController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])

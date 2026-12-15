@@ -44,6 +44,7 @@ export function ReviewPhotoUploader({
     const handleFiles = (event: ChangeEvent<HTMLInputElement>): void => {
         const selected = Array.from(event.target.files ?? []);
         event.target.value = '';
+        setClientError(null);
 
         if (selected.length === 0) {
             return;
