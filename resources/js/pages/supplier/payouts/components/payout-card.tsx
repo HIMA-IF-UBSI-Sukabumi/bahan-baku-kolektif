@@ -64,7 +64,7 @@ export function PayoutCard({ payout, selected, onOpen }: PayoutCardProps) {
                     {formatCurrency(payout.amount)}
                 </span>
                 <span className="rounded-full border border-card-border bg-light-primary-container px-2 py-0.5 font-body text-label-sm whitespace-nowrap text-warm-brown tabular-nums">
-                    {payout.sequenceLabel} •{' '}
+                    {/* {payout.sequenceLabel} •{' '} */}
                     {formatShortDate(payout.requestedAt)}
                 </span>
             </div>

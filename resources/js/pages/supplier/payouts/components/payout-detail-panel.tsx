@@ -25,9 +25,9 @@ export function PayoutDetailPanel({ payout, onClose }: PayoutDetailPanelProps) {
                     </h3>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-card-border bg-light-primary-container px-2.5 py-1 font-body text-label-sm whitespace-nowrap text-warm-brown tabular-nums">
+                    {/* <span className="rounded-full border border-card-border bg-light-primary-container px-2.5 py-1 font-body text-label-sm whitespace-nowrap text-warm-brown tabular-nums">
                         {payout.sequenceLabel}
-                    </span>
+                    </span> */}
                     {onClose ? (
                         <button
                             type="button"

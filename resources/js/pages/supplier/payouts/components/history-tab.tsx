@@ -120,13 +120,13 @@ export function HistoryTab({
                                                     <span className="font-body text-body-sm text-warm-brown">
                                                         {payout.poolTitle}
                                                     </span>
-                                                    <span className="font-body text-body-sm text-medium-brown tabular-nums">
+                                                    {/* <span className="font-body text-body-sm text-medium-brown tabular-nums">
                                                         {formatShortDate(
                                                             payout.requestedAt,
                                                         )}
                                                         {' • '}
                                                         {payout.sequenceLabel}
-                                                    </span>
+                                                    </span> */}
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3.5 align-top">
