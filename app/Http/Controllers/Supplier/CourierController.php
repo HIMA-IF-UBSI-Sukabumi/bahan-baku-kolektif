@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Supplier;
 
 use App\Enums\CourierType;
+use App\Enums\DeliveryStatus;
 use App\Enums\PoolStatus;
 use App\Http\Requests\Supplier\StoreCourierRequest;
 use App\Http\Requests\Supplier\UpdateCourierRequest;
 use App\Models\ShippingCourier;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,24 +26,42 @@ class CourierController extends SupplierController
     {
         $supplier = $this->supplier($request);
 
-        $couriers = $supplier->shippingCouriers()
-            ->where('courier_type', CourierType::Supplier)
-            ->orderByDesc('is_active')
+        $platformCouriers = ShippingCourier::query()
+            ->where('courier_type', CourierType::Platform)
+            ->whereNull('supplier_id')
             ->orderBy('courier_name')
             ->get()
             ->map(fn (ShippingCourier $courier): array => [
                 'id' => $courier->id,
                 'courierName' => $courier->courier_name,
                 'courierCode' => $courier->courier_code,
-                'logoUrl' => $courier->logo_path === null
-                    ? null
-                    : Storage::disk('public')->url($courier->logo_path),
                 'description' => $courier->description,
-                'isActive' => $courier->is_active,
             ]);
 
-        return Inertia::render('supplier/placeholder', [
+        $couriers = $supplier->shippingCouriers()
+            ->where('courier_type', CourierType::Supplier)
+            ->withCount([
+                'deliveries as active_delivery_count' => fn (Builder $query): Builder => $query
+                    ->whereNotIn('delivery_status', [
+                        DeliveryStatus::Delivered,
+                        DeliveryStatus::Failed,
+                    ]),
+                'pools as active_pool_count' => fn (Builder $query): Builder => $query
+                    ->whereNotIn('status', [
+                        PoolStatus::Completed,
+                        PoolStatus::Expired,
+                        PoolStatus::Canceled,
+                    ]),
+            ])
+            ->orderByDesc('is_active')
+            ->orderBy('courier_name')
+            ->get()
+            ->map(fn (ShippingCourier $courier): array => $this->mapCourier($courier));
+
+        return Inertia::render('supplier/couriers/index', [
             'title' => 'Kurir Saya',
+            'businessName' => $supplier->business_name,
+            'platformCouriers' => $platformCouriers,
             'couriers' => $couriers,
         ]);
     }
@@ -116,10 +136,8 @@ class CourierController extends SupplierController
     {
         $ownedCourier = $this->ownedSupplierCourier($request, $courier);
 
-        if ($ownedCourier->is_active && $ownedCourier->pools()
-            ->whereNotIn('status', [PoolStatus::Completed, PoolStatus::Expired, PoolStatus::Canceled])
-            ->exists()) {
-            abort(409, 'Kurir yang sedang digunakan pool aktif tidak dapat dinonaktifkan.');
+        if ($ownedCourier->is_active && $this->hasActiveUsage($ownedCourier)) {
+            return back()->with('info', 'Kurir sedang dipakai pool atau pengiriman aktif dan tidak dapat dinonaktifkan.');
         }
 
         $ownedCourier->update(['is_active' => ! $ownedCourier->is_active]);
@@ -131,11 +149,9 @@ class CourierController extends SupplierController
     {
         $ownedCourier = $this->ownedSupplierCourier($request, $courier);
 
-        abort_if(
-            $ownedCourier->deliveries()->exists() || $ownedCourier->pools()->exists(),
-            409,
-            'Kurir yang sudah digunakan pada pool atau pengiriman tidak dapat dihapus.',
-        );
+        if ($this->hasActiveUsage($ownedCourier)) {
+            return back()->with('info', 'Kurir sedang dipakai pool atau pengiriman aktif dan tidak dapat dihapus.');
+        }
 
         $logoPath = $ownedCourier->logo_path;
         DB::transaction(fn () => $ownedCourier->delete());
@@ -145,6 +161,40 @@ class CourierController extends SupplierController
         }
 
         return to_route('supplier.couriers.index')->with('success', 'Kurir berhasil dihapus.');
+    }
+
+    /** @return array<string, mixed> */
+    private function mapCourier(ShippingCourier $courier): array
+    {
+        $activeDeliveryCount = (int) $courier->getAttribute('active_delivery_count');
+        $activePoolCount = (int) $courier->getAttribute('active_pool_count');
+
+        return [
+            'id' => $courier->id,
+            'courierName' => $courier->courier_name,
+            'courierCode' => $courier->courier_code,
+            'logoUrl' => $courier->logo_path === null
+                ? null
+                : Storage::disk('public')->url($courier->logo_path),
+            'description' => $courier->description,
+            'isActive' => $courier->is_active,
+            'activeDeliveryCount' => $activeDeliveryCount,
+            'canDelete' => $activeDeliveryCount === 0 && $activePoolCount === 0,
+        ];
+    }
+
+    private function hasActiveUsage(ShippingCourier $courier): bool
+    {
+        return $courier->deliveries()
+            ->whereNotIn('delivery_status', [DeliveryStatus::Delivered, DeliveryStatus::Failed])
+            ->exists()
+            || $courier->pools()
+                ->whereNotIn('status', [
+                    PoolStatus::Completed,
+                    PoolStatus::Expired,
+                    PoolStatus::Canceled,
+                ])
+                ->exists();
     }
 
     private function ownedSupplierCourier(Request $request, string $courier): ShippingCourier
