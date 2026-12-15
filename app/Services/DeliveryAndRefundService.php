@@ -22,6 +22,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use Throwable;
 
 class DeliveryAndRefundService
 {
@@ -385,32 +386,42 @@ class DeliveryAndRefundService
         $completed = 0;
 
         foreach ($refunds as $refund) {
-            DB::transaction(function () use ($refund, &$completed): void {
-                /** @var Refund $lockedRefund */
-                $lockedRefund = Refund::query()->whereKey($refund->id)->lockForUpdate()->firstOrFail();
+            try {
+                $wasCompleted = DB::transaction(function () use ($refund): bool {
+                    /** @var Refund $lockedRefund */
+                    $lockedRefund = Refund::query()->whereKey($refund->id)->lockForUpdate()->firstOrFail();
 
-                if ($lockedRefund->refund_status !== RefundStatus::Processing) {
-                    return;
-                }
+                    if ($lockedRefund->refund_status !== RefundStatus::Processing) {
+                        return false;
+                    }
 
-                $lockedRefund->update([
-                    'refund_status' => RefundStatus::Completed,
-                    'completed_at' => now(),
-                    'refund_reference' => 'SIM-RFD-'.strtoupper(Str::random(10)),
-                ]);
+                    $lockedRefund->update([
+                        'refund_status' => RefundStatus::Completed,
+                        'completed_at' => now(),
+                        'refund_reference' => 'SIM-RFD-'.strtoupper(Str::random(10)),
+                    ]);
 
-                /** @var PoolParticipant $participant */
-                $participant = PoolParticipant::query()
-                    ->whereKey($lockedRefund->pool_participant_id)
-                    ->lockForUpdate()
-                    ->firstOrFail();
+                    /** @var PoolParticipant $participant */
+                    $participant = PoolParticipant::query()
+                        ->whereKey($lockedRefund->pool_participant_id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
 
-                $participant->update(['status' => ParticipantStatus::Refunded]);
-                $this->refreshPoolCompletion($participant->pool);
-                $this->notifyRefundCompleted($lockedRefund->fresh(), $participant);
+                    $participant->update(['status' => ParticipantStatus::Refunded]);
+                    $this->refreshPoolCompletion($participant->pool);
+                    $this->notifyRefundCompleted($lockedRefund->fresh(), $participant);
 
+                    return true;
+                });
+            } catch (Throwable $exception) {
+                report($exception);
+
+                continue;
+            }
+
+            if ($wasCompleted) {
                 $completed++;
-            });
+            }
         }
 
         return $completed;

@@ -250,6 +250,35 @@ it('does not touch recent processing refunds', function (): void {
         ->and($participant->fresh()->status)->toBe(ParticipantStatus::RefundPending);
 });
 
+it('completes a refund that is exactly at the simulation boundary', function (): void {
+    [, $customer, $address] = createRefundCustomer();
+    $pool = createRefundPool(['status' => PoolStatus::Processing]);
+    $participant = createRefundParticipant($customer, $address, $pool);
+    $transaction = createRefundTransaction($participant);
+    $delivery = createRefundDelivery($participant);
+    $refund = createProcessingRefund($participant, $delivery, $transaction, [
+        'processed_at' => now()->subMinutes(2),
+    ]);
+
+    expect(app(DeliveryAndRefundService::class)->completeProcessingRefunds())->toBe(1)
+        ->and($refund->fresh()->refund_status)->toBe(RefundStatus::Completed);
+});
+
+it('completes processing refunds through the scheduled command', function (): void {
+    [, $customer, $address] = createRefundCustomer();
+    $pool = createRefundPool(['status' => PoolStatus::Processing]);
+    $participant = createRefundParticipant($customer, $address, $pool);
+    $transaction = createRefundTransaction($participant);
+    $delivery = createRefundDelivery($participant);
+    $refund = createProcessingRefund($participant, $delivery, $transaction);
+
+    $this->artisan('app:process-refunds')->assertSuccessful();
+
+    expect($refund->fresh()->refund_status)->toBe(RefundStatus::Completed)
+        ->and($participant->fresh()->status)->toBe(ParticipantStatus::Refunded)
+        ->and(Notification::query()->count())->toBe(1);
+});
+
 it('is idempotent for completed refunds', function (): void {
     [, $customer, $address] = createRefundCustomer();
     $pool = createRefundPool(['status' => PoolStatus::Processing]);

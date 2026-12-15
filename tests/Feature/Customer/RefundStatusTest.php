@@ -276,9 +276,10 @@ test('the refund page exposes processing refund data and timeline', function () 
 test('the refund page exposes completed refund reference and timeline', function () {
     [$user, $customer, $address] = createRefundStatusCustomer();
     $participant = createRefundStatusParticipant($customer, $address, createRefundStatusPool());
+    $completedAt = now()->subMinute();
     createRefundStatusRefund($participant, null, [
         'refund_status' => RefundStatus::Completed,
-        'completed_at' => now()->subMinute(),
+        'completed_at' => $completedAt,
         'refund_reference' => 'SIM-RFD-ABCDEFGHIJ',
     ]);
 
@@ -289,7 +290,7 @@ test('the refund page exposes completed refund reference and timeline', function
             ->where('state', 'completed')
             ->where('refund.status', 'COMPLETED')
             ->where('refund.reference', 'SIM-RFD-ABCDEFGHIJ')
-            ->where('refund.completedAt', fn ($value) => is_string($value) && $value !== '')
+            ->where('refund.completedAt', $completedAt->toIso8601String())
             ->where('timeline.0.status', 'done')
             ->where('timeline.1.status', 'done')
             ->where('timeline.2.status', 'done'));

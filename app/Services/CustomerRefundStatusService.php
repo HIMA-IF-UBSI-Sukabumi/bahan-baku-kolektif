@@ -24,16 +24,14 @@ final class CustomerRefundStatusService
     public function getStatus(PoolParticipant $participant): ?array
     {
         $participant->loadMissing([
-            'refund.transaction',
-            'refund.participant.address',
+            'latestRefund.transaction',
             'pool.product.supplier:id,business_name',
             'pool.product.images' => fn ($query) => $query
                 ->orderByDesc('is_primary')
                 ->orderBy('created_at'),
-            'address',
         ]);
 
-        $refund = $participant->refund;
+        $refund = $participant->latestRefund;
 
         if (! $refund instanceof Refund) {
             return null;

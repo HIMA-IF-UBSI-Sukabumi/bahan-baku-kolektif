@@ -22,4 +22,4 @@ Artisan::command('app:process-refunds', function (DeliveryAndRefundService $serv
 
 Schedule::command('app:expire-reservations')->everyMinute();
 Schedule::command('app:process-delivery-retries-and-refunds')->everyFiveMinutes();
-Schedule::command('app:process-refunds')->everyMinute();
+Schedule::command('app:process-refunds')->everyMinute()->withoutOverlapping();

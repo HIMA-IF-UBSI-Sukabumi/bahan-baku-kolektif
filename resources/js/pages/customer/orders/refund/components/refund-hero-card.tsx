@@ -120,7 +120,7 @@ export function RefundHeroCard({
                     <StateIcon state={state} />
                 </span>
                 <div className="min-w-0 flex-1">
-                    <p className="font-heading text-title-md text-warm-brown">{copy.title}</p>
+                    <p className="font-headline text-title-md text-warm-brown">{copy.title}</p>
                     <p className="mt-1 font-body text-body-sm text-medium-brown">{copy.description}</p>
                     {state === 'processing' ? (
                         <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">
