@@ -230,6 +230,14 @@ Route::prefix('supplier')
             ->name('payouts.index');
         Route::post('/payouts', [SupplierPayoutController::class, 'store'])
             ->name('payouts.store');
+        Route::post('/payout-accounts', [SupplierPayoutController::class, 'storeAccount'])
+            ->name('payout-accounts.store');
+        Route::put('/payout-accounts/{payoutAccount}', [SupplierPayoutController::class, 'updateAccount'])
+            ->name('payout-accounts.update');
+        Route::delete('/payout-accounts/{payoutAccount}', [SupplierPayoutController::class, 'destroyAccount'])
+            ->name('payout-accounts.destroy');
+        Route::patch('/payout-accounts/{payoutAccount}/default', [SupplierPayoutController::class, 'setDefaultAccount'])
+            ->name('payout-accounts.set-default');
 
         Route::get('/notifications', [SupplierAreaController::class, 'notificationsIndex'])
             ->name('notifications.index');

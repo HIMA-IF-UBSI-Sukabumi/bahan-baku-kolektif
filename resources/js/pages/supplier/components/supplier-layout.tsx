@@ -28,6 +28,7 @@ interface SupplierLayoutProps {
     retryDecisionCount?: number;
     avatarUrl?: string | null;
     headerAction?: ReactNode;
+    headerActionClassName?: string;
     headerBack?: { href: string; label: string };
     compactMobileHeader?: boolean;
     hideMobileTitle?: boolean;
@@ -236,6 +237,7 @@ export function SupplierLayout({
     retryDecisionCount = 0,
     avatarUrl,
     headerAction,
+    headerActionClassName,
     headerBack,
     compactMobileHeader = false,
     hideMobileTitle = false,
@@ -294,7 +296,11 @@ export function SupplierLayout({
 
                         <div className="flex shrink-0 items-center gap-2.5">
                             {headerAction ? (
-                                <span className="lg:hidden">
+                                <span
+                                    className={cn(
+                                        headerActionClassName ?? 'lg:hidden',
+                                    )}
+                                >
                                     {headerAction}
                                 </span>
                             ) : null}
