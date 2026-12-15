@@ -93,15 +93,20 @@ export function OrderActionsCard({
                             </p>
                         </div>
                     </div>
-                    <button
-                        type="button"
-                        disabled
-                        title="Halaman keputusan pengiriman segera tersedia"
-                        className={cn(primaryActionClass, 'disabled:hover:bg-harvest-amber')}
-                    >
-                        Lihat Keputusan
-                    </button>
-                    {/* TODO: [CUSTOMER-6] replace disabled button with retryUrl link when available. */}
+                    {retry.retryUrl ? (
+                        <Link href={retry.retryUrl} className={primaryActionClass}>
+                            Lihat Keputusan
+                        </Link>
+                    ) : (
+                        <button
+                            type="button"
+                            disabled
+                            title="Halaman keputusan pengiriman belum tersedia"
+                            className={cn(primaryActionClass, 'disabled:hover:bg-harvest-amber')}
+                        >
+                            Lihat Keputusan
+                        </button>
+                    )}
                 </div>
             ) : null}
 
