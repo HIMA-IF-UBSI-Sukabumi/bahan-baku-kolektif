@@ -20,7 +20,7 @@ class UpdateCourierRequest extends FormRequest
         return [
             'courier_name' => ['sometimes', 'required', 'string', 'max:120'],
             'courier_code' => ['sometimes', 'nullable', 'string', 'max:40'],
-            'logo' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'logo' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:2048'],
             'description' => ['sometimes', 'nullable', 'string'],
             'is_active' => ['sometimes', 'boolean'],
         ];
