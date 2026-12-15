@@ -1,0 +1,71 @@
+services:
+  web:
+    container_name: bahan-baku-kolektif.web.production
+#    image: ${DOCKER_REGISTRY}/web:${IMAGE_VERSION}
+    build:
+      context: .
+      dockerfile: ops/production/Dockerfile
+      target: web
+    restart: always
+    ports:
+      - "${DOCKER_PORT:-127.0.0.1:8000}:80"
+    volumes:
+      - .:/opt/apps/bahan-baku-kolektif:ro
+    depends_on:
+      - fpm
+    networks:
+      - bahan-baku-kolektif
+
+  fpm:
+    container_name: bahan-baku-kolektif.fpm.production
+#    image: ${DOCKER_REGISTRY}/fpm:${IMAGE_VERSION}
+    build:
+      context: .
+      dockerfile: ops/production/Dockerfile
+      target: fpm
+    restart: always
+    volumes:
+      - .:/opt/apps/bahan-baku-kolektif
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - bahan-baku-kolektif
+
+  postgres:
+    restart: always
+    container_name: bahan-baku-kolektif.postgres.local
+    image: postgres:16
+    environment:
+        POSTGRES_USER: root
+        POSTGRES_PASSWORD: root
+        POSTGRES_DB: bahan-baku-kolektif
+    volumes:
+        - 'postgres:/var/lib/postgresql/data'
+    networks:
+        - bahan-baku-kolektif
+    healthcheck:
+        test: ['CMD-SHELL', 'pg_isready -U root']
+        retries: 3
+        timeout: 5s
+
+  redis:
+    container_name: bahan-baku-kolektif.redis.production
+    image: redis:6.0
+    restart: always
+    volumes:
+      - redis:/data
+    networks:
+      - bahan-baku-kolektif
+
+networks:
+  bahan-baku-kolektif:
+    driver: bridge
+
+volumes:
+  postgres:
+    name: bahan-baku-kolektif.postgres.production
+  redis:
+    name: bahan-baku-kolektif.redis.production
