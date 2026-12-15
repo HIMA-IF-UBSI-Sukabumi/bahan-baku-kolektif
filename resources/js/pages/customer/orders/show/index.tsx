@@ -24,7 +24,9 @@ export default function OrderDetailPage({
     retry,
     notificationCount,
 }: OrderDetailPageProps) {
-    const { flash } = usePage<{ flash: { info: string | null } }>().props;
+    const { flash } = usePage<{
+        flash: { success: string | null; info: string | null };
+    }>().props;
 
     return (
         <>
@@ -32,6 +34,7 @@ export default function OrderDetailPage({
 
             <CustomerLayout title="Detail Pesanan" notificationCount={notificationCount}>
                 <div className="flex flex-col gap-4 sm:gap-6">
+                    <FlashNotice message={flash.success} tone="success" />
                     <FlashNotice message={flash.info} tone="info" />
                     <nav
                         aria-label="Breadcrumb"

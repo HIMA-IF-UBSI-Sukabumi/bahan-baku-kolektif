@@ -118,20 +118,25 @@ export function OrderActionsCard({
                         </p>
                     </div>
                     {!review.isReviewed ? (
-                        <button
-                            type="button"
-                            disabled
-                            title="Halaman ulasan segera tersedia"
-                            className={primaryActionClass}
-                        >
-                            Tulis Ulasan
-                        </button>
+                        review.reviewUrl ? (
+                            <Link href={review.reviewUrl} className={primaryActionClass}>
+                                Tulis Ulasan
+                            </Link>
+                        ) : (
+                            <button
+                                type="button"
+                                disabled
+                                title="Halaman ulasan segera tersedia"
+                                className={primaryActionClass}
+                            >
+                                Tulis Ulasan
+                            </button>
+                        )
                     ) : (
                         <p className="font-body text-body-sm text-light-on-surface-variant">
                             Kamu sudah memberikan ulasan untuk pesanan ini.
                         </p>
                     )}
-                    {/* TODO: [CUSTOMER-8] replace disabled button with reviewUrl link when available. */}
                 </div>
             ) : null}
 

@@ -8,6 +8,7 @@ import {
 } from '@/config/customer-navigation';
 import { cn } from '@/lib/utils';
 import { home, logout } from '@/routes';
+import { index as notificationsIndex } from '@/routes/customer/notifications';
 
 interface CustomerLayoutProps {
     title?: string;
@@ -272,10 +273,10 @@ export function CustomerLayout({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                        <button
-                            type="button"
+                        <Link
+                            href={notificationsIndex.url()}
                             aria-label={`Notifikasi (${notificationCount} belum dibaca)`}
-                            className="relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:size-10"
+                            className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:size-10"
                         >
                             <Bell
                                 className="size-4 sm:size-5"
@@ -287,7 +288,7 @@ export function CustomerLayout({
                                     {notificationCount}
                                 </span>
                             ) : null}
-                        </button>
+                        </Link>
 
                         <div ref={menuContainerRef} className="relative">
                             <button

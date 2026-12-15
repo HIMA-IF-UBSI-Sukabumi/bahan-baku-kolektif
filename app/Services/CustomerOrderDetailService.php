@@ -111,8 +111,7 @@ class CustomerOrderDetailService
             ],
             'review' => [
                 'isReviewed' => $isReviewed,
-                // TODO: [CUSTOMER-8] wire reviewUrl to the review page route.
-                'reviewUrl' => null,
+                'reviewUrl' => $isReviewed ? null : route('customer.orders.review', $participant),
             ],
             'refund' => $participant->latestRefund === null ? null : [
                 'refundCode' => $participant->latestRefund->refund_code,
