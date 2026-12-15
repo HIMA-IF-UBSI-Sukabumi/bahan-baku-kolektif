@@ -1,7 +1,7 @@
 # FPM: PHP-FPM container
-FROM php:8.5-fpm-alpine AS fpm
+FROM docker.io/library/php:8.5-fpm-alpine AS fpm
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=docker.io/library/composer:2 /usr/bin/composer /usr/bin/composer
 
 ARG PHP_EXTS="bcmath ctype intl fileinfo mbstring pdo pdo_mysql pdo_pgsql pgsql gd pcntl zip"
 ARG PHP_PECL_EXTS="redis"
@@ -41,7 +41,7 @@ RUN rm -f bootstrap/cache/*.php \
     php artisan wayfinder:generate --with-form
 
 # Frontend: Node.js container to build frontend assets
-FROM node:22-alpine AS frontend
+FROM docker.io/library/node:22-alpine AS frontend
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -54,7 +54,7 @@ COPY --from=wayfinder /opt/apps/bahan-baku-kolektif/resources/js/wayfinder ./res
 RUN WAYFINDER_SKIP=true npm run build
 
 # Web: Nginx container to serve the application
-FROM nginx:1.26-alpine AS web
+FROM docker.io/library/nginx:1.26-alpine AS web
 
 WORKDIR /opt/apps/bahan-baku-kolektif
 
