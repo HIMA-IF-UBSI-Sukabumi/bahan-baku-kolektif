@@ -25,6 +25,8 @@ use InvalidArgumentException;
 
 class DeliveryAndRefundService
 {
+    private const REFUND_SIMULATION_DELAY_MINUTES = 2;
+
     public function closePoolManually(Pool $pool): Pool
     {
         return DB::transaction(function () use ($pool): Pool {
@@ -373,6 +375,60 @@ class DeliveryAndRefundService
         return $processed;
     }
 
+    public function completeProcessingRefunds(): int
+    {
+        $refunds = Refund::query()
+            ->where('refund_status', RefundStatus::Processing)
+            ->where('processed_at', '<=', now()->subMinutes(self::REFUND_SIMULATION_DELAY_MINUTES))
+            ->get();
+
+        $completed = 0;
+
+        foreach ($refunds as $refund) {
+            DB::transaction(function () use ($refund, &$completed): void {
+                /** @var Refund $lockedRefund */
+                $lockedRefund = Refund::query()->whereKey($refund->id)->lockForUpdate()->firstOrFail();
+
+                if ($lockedRefund->refund_status !== RefundStatus::Processing) {
+                    return;
+                }
+
+                $lockedRefund->update([
+                    'refund_status' => RefundStatus::Completed,
+                    'completed_at' => now(),
+                    'refund_reference' => 'SIM-RFD-'.strtoupper(Str::random(10)),
+                ]);
+
+                /** @var PoolParticipant $participant */
+                $participant = PoolParticipant::query()
+                    ->whereKey($lockedRefund->pool_participant_id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                $participant->update(['status' => ParticipantStatus::Refunded]);
+                $this->refreshPoolCompletion($participant->pool);
+                $this->notifyRefundCompleted($lockedRefund->fresh(), $participant);
+
+                $completed++;
+            });
+        }
+
+        return $completed;
+    }
+
+    private function notifyRefundCompleted(Refund $refund, PoolParticipant $participant): void
+    {
+        $participant->loadMissing('customer', 'pool');
+
+        Notification::query()->create([
+            'user_id' => $participant->customer->user_id,
+            'pool_id' => $participant->pool_id,
+            'title' => 'Refund Selesai',
+            'message' => 'Refund '.$refund->refund_code.' telah selesai diproses. Dana dikembalikan ke metode pembayaran awal kamu.',
+            'notification_type' => 'REFUND_COMPLETED',
+        ]);
+    }
+
     private function createRefundForFailedDelivery(Delivery $delivery): bool
     {
         $participant = $delivery->participant;
@@ -411,8 +467,7 @@ class DeliveryAndRefundService
             return false;
         }
 
-        $participant->update(['status' => ParticipantStatus::Refunded]);
-        $this->refreshPoolCompletion($participant->pool);
+        $participant->update(['status' => ParticipantStatus::RefundPending]);
 
         return true;
     }

@@ -191,14 +191,22 @@ it('handles delivery failure, 24h retry approval, idempotent refund, and supplie
     expect($deliveryService->processRetriesAndRefunds())->toBe(1)
         ->and($deliveryService->processRetriesAndRefunds())->toBe(0)
         ->and(Refund::query()->count())->toBe(1)
-        ->and($p2->fresh()->status)->toBe(ParticipantStatus::Refunded)
-        ->and($pool->fresh()->status)->toBe(PoolStatus::Completed);
+        ->and($p2->fresh()->status)->toBe(ParticipantStatus::RefundPending)
+        ->and($pool->fresh()->status)->toBe(PoolStatus::Processing);
 
     $refund = Refund::query()->first();
     expect($refund->refund_status)->toBe(RefundStatus::Processing)
         ->and($refund->completed_at)->toBeNull()
         ->and($refund->refund_reference)->toBeNull()
         ->and((float) $refund->refund_amount)->toBe(1810000.0); // 3 * 600k + 10k customer shipping
+
+    Refund::query()->update(['processed_at' => now()->subMinutes(5)]);
+
+    expect($deliveryService->completeProcessingRefunds())->toBe(1)
+        ->and($refund->fresh()->refund_status)->toBe(RefundStatus::Completed)
+        ->and($refund->fresh()->refund_reference)->not->toBeNull()
+        ->and($p2->fresh()->status)->toBe(ParticipantStatus::Refunded)
+        ->and($pool->fresh()->status)->toBe(PoolStatus::Completed);
 
     // Payout only counts p1 (completed), not p2 (refunded)
     $payoutAccount = SupplierPayoutAccount::query()->create([
