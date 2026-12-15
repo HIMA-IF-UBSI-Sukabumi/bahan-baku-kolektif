@@ -377,6 +377,20 @@ test('order detail exposes review refund and cancelled state data', function () 
     [$user, $customer, $address] = createDetailCustomer();
     $pool = createDetailPool();
 
+    $unreviewed = createDetailParticipant($customer, $address, $pool, [
+        'status' => ParticipantStatus::Completed,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('customer.orders.show', $unreviewed))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('customer/orders/show/index')
+            ->where('order.state', 'completed')
+            ->where('review.isReviewed', false)
+            ->where('review.reviewUrl', route('customer.orders.review', $unreviewed))
+        );
+
     $completed = createDetailParticipant($customer, $address, $pool, [
         'status' => ParticipantStatus::Completed,
     ]);
