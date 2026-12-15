@@ -309,7 +309,7 @@ test('retry page treats expired deadline as rejected or expired and creates refu
             ->where('deadline.isExpired', true)
             ->where('state', 'rejected_or_expired')
             ->where('refund.refundCode', fn ($code) => is_string($code) && str_starts_with($code, 'RFD-'))
-            ->where('refund.url', null));
+            ->where('refund.url', route('customer.orders.refund', $participant)));
 
     expect(Refund::query()->count())->toBe(1)
         ->and(Refund::query()->first()->refund_status)->toBe(RefundStatus::Processing);

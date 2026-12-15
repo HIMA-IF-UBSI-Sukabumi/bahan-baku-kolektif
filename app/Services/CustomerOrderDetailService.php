@@ -24,7 +24,7 @@ class CustomerOrderDetailService
      *     payment: array<string, mixed>,
      *     product: array<string, mixed>,
      *     review: array{isReviewed: bool, reviewUrl: string|null},
-     *     refund: array{refundCode: string, amount: float, refundUrl: string|null}|null,
+     *     refund: array{refundCode: string, amount: float, refundUrl: string}|null,
      *     retry: array{deadline: string|null, retryUrl: string|null}
      * }
      */
@@ -117,8 +117,7 @@ class CustomerOrderDetailService
             'refund' => $participant->latestRefund === null ? null : [
                 'refundCode' => $participant->latestRefund->refund_code,
                 'amount' => (float) $participant->latestRefund->refund_amount,
-                // TODO: [CUSTOMER-7] wire refundUrl to the refund status page route.
-                'refundUrl' => null,
+                'refundUrl' => route('customer.orders.refund', $participant),
             ],
             'retry' => [
                 'deadline' => $latestDelivery?->retry_decision_deadline?->toIso8601String(),
