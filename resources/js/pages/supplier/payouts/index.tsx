@@ -72,6 +72,7 @@ export default function PayoutIndex({
                 title={title}
                 businessName={businessName}
                 unreadNotificationsCount={unreadNotificationsCount}
+                compactMobileHeader
                 headerAction={
                     <span className="inline-flex items-center gap-1 rounded-full border border-card-border bg-light-primary-container px-2.5 py-1 font-body text-label-sm whitespace-nowrap text-warm-brown">
                         <FlaskConical className="size-3.5" aria-hidden="true" />
@@ -85,21 +86,21 @@ export default function PayoutIndex({
 
                 <PayoutTabs active={activeTab} onChange={setActiveTab} />
 
-                {activeTab === 'summary' ? (
+                {activeTab === "summary" ? (
                     <SummaryTab
                         summary={summary}
                         onRequest={() => setRequestOpen(true)}
                     />
                 ) : null}
 
-                {activeTab === 'accounts' ? (
+                {activeTab === "accounts" ? (
                     <AccountTab
                         accounts={accounts}
                         onAdd={() =>
-                            setAccountForm({ mode: 'create', account: null })
+                            setAccountForm({ mode: "create", account: null })
                         }
                         onEdit={(account) =>
-                            setAccountForm({ mode: 'edit', account })
+                            setAccountForm({ mode: "edit", account })
                         }
                         onDelete={setDeleteAccount}
                         onSetDefault={(account) =>
@@ -112,7 +113,7 @@ export default function PayoutIndex({
                     />
                 ) : null}
 
-                {activeTab === 'history' ? (
+                {activeTab === "history" ? (
                     <HistoryTab
                         payouts={payouts}
                         sort={filters.sort}
@@ -132,7 +133,7 @@ export default function PayoutIndex({
 
             {accountForm ? (
                 <AccountFormModal
-                    key={`${accountForm.mode}-${accountForm.account?.id ?? 'new'}`}
+                    key={`${accountForm.mode}-${accountForm.account?.id ?? "new"}`}
                     open
                     mode={accountForm.mode}
                     account={accountForm.account}

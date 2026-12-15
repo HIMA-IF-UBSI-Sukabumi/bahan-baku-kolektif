@@ -69,6 +69,7 @@ export function AccountFormModal({
     const [preview, setPreview] = useState<string | null>(null);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const isQris = form.data.payment_type === 'QRIS';
+    const isEWallet = form.data.payment_type === 'E_WALLET';
 
     useEffect(() => {
         const file = form.data.qris_image;
@@ -202,7 +203,7 @@ export function AccountFormModal({
                             readOnly={isQris}
                             aria-invalid={Boolean(form.errors.provider_name)}
                             className={inputClass}
-                            placeholder="Contoh: Bank Mandiri"
+                            placeholder={isEWallet ? 'Contoh: DANA' : 'Contoh: Bank Mandiri'}
                         />
                         <FieldError message={form.errors.provider_name} />
                     </div>
@@ -217,7 +218,7 @@ export function AccountFormModal({
                         <input
                             id="account-identifier"
                             type="text"
-                            inputMode={isQris ? 'text' : 'numeric'}
+                            inputMode='numeric'
                             value={form.data.account_identifier}
                             onChange={(event) => {
                                 const value = event.target.value;
@@ -229,11 +230,8 @@ export function AccountFormModal({
                                 form.errors.account_identifier,
                             )}
                             className={inputClass}
-                            placeholder={
-                                isQris
-                                    ? 'Contoh: ID10200394851'
-                                    : 'Contoh: 13200099182'
-                            }
+                            placeholder='Contoh: 13200099182'
+
                         />
                         <FieldError message={form.errors.account_identifier} />
                     </div>
