@@ -20,6 +20,7 @@ final class CustomerReviewService
 {
     /**
      * @return array{
+     *     participantId: string,
      *     product: array{title: string, supplierName: string, imageUrl: string|null, quantity: int, unit: string, quantityLabel: string},
      *     receivedAt: string|null,
      *     isEligible: bool,
@@ -46,6 +47,7 @@ final class CustomerReviewService
         $unit = $product?->unit ?? 'unit';
 
         return [
+            'participantId' => $participant->id,
             'product' => [
                 'title' => $pool?->title ?? $product?->name ?? 'Pesanan',
                 'supplierName' => $product?->supplier?->business_name ?? 'Supplier',
