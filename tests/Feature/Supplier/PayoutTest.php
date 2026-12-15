@@ -23,8 +23,6 @@ use App\Models\SupplierPayout;
 use App\Models\SupplierPayoutAccount;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -168,7 +166,7 @@ it('menampilkan ringkasan dana dan akun milik supplier', function (): void {
             ->where('filters.sort', 'desc'));
 });
 
-it('menerima akun bank numerik dan menolak akun non-numerik serta qris tanpa gambar', function (): void {
+it('hanya menerima rekening bank/e-wallet dengan nomor numerik', function (): void {
     [$user] = payoutFixture();
 
     $this->actingAs($user)
@@ -183,30 +181,25 @@ it('menerima akun bank numerik dan menolak akun non-numerik serta qris tanpa gam
         ->post(route('supplier.payout-accounts.store'), [
             'payment_type' => 'QRIS',
             'provider_name' => 'QRIS',
-            'account_identifier' => 'ID10200394851',
+            'account_identifier' => '123456789',
         ])
-        ->assertSessionHasErrors('qris_image');
-
-    Storage::fake('public');
-    $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2eSwAAAAASUVORK5CYII=');
+        ->assertSessionHasErrors('payment_type');
 
     $this->actingAs($user)
         ->post(route('supplier.payout-accounts.store'), [
-            'payment_type' => 'QRIS',
-            'provider_name' => 'QRIS',
-            'account_identifier' => 'ID10200394851',
-            'qris_image' => UploadedFile::fake()->createWithContent('qris.png', $png),
+            'payment_type' => 'E_WALLET',
+            'provider_name' => 'DANA',
+            'account_identifier' => '999888777666',
         ])
         ->assertRedirect();
 
-    $qris = SupplierPayoutAccount::query()
-        ->where('account_identifier', 'ID10200394851')
+    $account = SupplierPayoutAccount::query()
+        ->where('account_identifier', '999888777666')
         ->firstOrFail();
 
-    expect($qris->payment_type)->toBe(PayoutMethod::Qris)
-        ->and($qris->provider_name)->toBe('QRIS')
-        ->and($qris->verification_status)->toBe(VerificationStatus::Pending)
-        ->and($qris->qris_image_path)->not->toBeNull();
+    expect($account->payment_type)->toBe(PayoutMethod::EWallet)
+        ->and($account->verification_status)->toBe(VerificationStatus::Pending)
+        ->and($account->qris_image_path)->toBeNull();
 });
 
 it('membuat payout dengan kode harian dan idempoten per pool', function (): void {

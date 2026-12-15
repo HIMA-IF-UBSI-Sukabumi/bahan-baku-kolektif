@@ -222,7 +222,6 @@ final class EditedPoolTransactionSeeder extends Seeder
         $accounts = [
             ['BANK', 'BCA', '1234567890', 'CV Sumber Pangan Jaya', true],
             ['E_WALLET', 'GoPay', '081234567891', 'CV Sumber Pangan Jaya', false],
-            ['QRIS', 'QRIS Merchant', 'QRIS-SUMBER-PANGAN', 'CV Sumber Pangan Jaya', false],
         ];
 
         foreach ($accounts as [$method, $provider, $identifier, $holder, $isDefault]) {

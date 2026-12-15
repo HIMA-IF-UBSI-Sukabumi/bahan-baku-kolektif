@@ -29,7 +29,7 @@ export function AccountTab({
                         Rekening Payout
                     </h2>
                     <p className="font-body text-body-sm text-medium-brown">
-                        Kelola tujuan pencairan dana (Bank, E-Wallet, atau QRIS)
+                        Kelola tujuan pencairan dana (Bank atau E-Wallet)
                     </p>
                 </div>
                 <button

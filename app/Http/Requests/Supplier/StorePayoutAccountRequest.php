@@ -20,36 +20,18 @@ class StorePayoutAccountRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'payment_type' => ['required', Rule::enum(PayoutMethod::class)],
+            'payment_type' => [
+                'required',
+                Rule::in([PayoutMethod::Bank->value, PayoutMethod::EWallet->value]),
+            ],
             'provider_name' => ['required', 'string', 'max:100'],
             'account_identifier' => [
                 'required',
                 'string',
                 'max:160',
-                function (string $attribute, mixed $value, callable $fail): void {
-                    if ($this->input('payment_type') !== PayoutMethod::Qris->value
-                        && ! preg_match('/^\d+$/', (string) $value)) {
-                        $fail('Nomor rekening/akun wajib berupa angka.');
-                    }
-                },
-            ],
-            'qris_image' => [
-                Rule::requiredIf(fn (): bool => $this->input('payment_type') === PayoutMethod::Qris->value),
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png',
-                'mimetypes:image/jpeg,image/png',
-                'max:2048',
+                'regex:/^\d+$/',
             ],
             'is_default' => ['sometimes', 'boolean'],
         ];
-    }
-
-    /** @return void */
-    protected function prepareForValidation(): void
-    {
-        if ($this->input('payment_type') === PayoutMethod::Qris->value) {
-            $this->merge(['provider_name' => 'QRIS']);
-        }
     }
 }

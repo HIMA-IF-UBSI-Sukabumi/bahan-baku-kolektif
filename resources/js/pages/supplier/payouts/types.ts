@@ -20,7 +20,6 @@ export interface PayoutAccount {
     providerName: string;
     accountIdentifier: string;
     accountHolderName: string | null;
-    qrisImageUrl: string | null;
     isDefault: boolean;
     verificationStatus: VerificationValue;
 }

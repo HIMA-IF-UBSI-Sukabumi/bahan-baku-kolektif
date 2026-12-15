@@ -1,7 +1,6 @@
 import { useForm } from '@inertiajs/react';
-import { AlertCircle, ImageUp } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import type { FormEvent } from 'react';
-import { useEffect, useState } from 'react';
 import {
     storeAccount,
     updateAccount,
@@ -21,7 +20,6 @@ interface AccountFormFields {
     payment_type: PaymentMethodValue;
     provider_name: string;
     account_identifier: string;
-    qris_image: File | null;
     is_default: boolean;
     [key: string]: string | boolean | File | null;
 }
@@ -32,10 +30,7 @@ const labelClass = 'font-body text-label-lg text-warm-brown';
 const methods: Array<{ value: PaymentMethodValue; label: string }> = [
     { value: 'BANK', label: 'Bank' },
     { value: 'E_WALLET', label: 'E-Wallet' },
-    { value: 'QRIS', label: 'QRIS' },
 ];
-const allowedImageTypes = ['image/jpeg', 'image/png'];
-const maxImageBytes = 2 * 1024 * 1024;
 
 function FieldError({ message }: { message?: string }) {
     if (!message) {
@@ -60,80 +55,30 @@ export function AccountFormModal({
     onClose,
 }: AccountFormModalProps) {
     const form = useForm<AccountFormFields>({
-        payment_type: account?.paymentType ?? 'BANK',
+        payment_type: account?.paymentType === 'E_WALLET' ? 'E_WALLET' : 'BANK',
         provider_name: account?.providerName ?? '',
         account_identifier: account?.accountIdentifier ?? '',
-        qris_image: null,
         is_default: account?.isDefault ?? false,
     });
-    const [preview, setPreview] = useState<string | null>(null);
-    const [uploadError, setUploadError] = useState<string | null>(null);
-    const isQris = form.data.payment_type === 'QRIS';
-    const isEWallet = form.data.payment_type === 'E_WALLET';
-
-    useEffect(() => {
-        const file = form.data.qris_image;
-
-        if (!file) {
-            setPreview(null);
-            return;
-        }
-
-        const url = URL.createObjectURL(file);
-        setPreview(url);
-
-        return () => URL.revokeObjectURL(url);
-    }, [form.data.qris_image]);
 
     const selectMethod = (method: PaymentMethodValue): void => {
         form.setData('payment_type', method);
-        form.setData('provider_name', method === 'QRIS' ? 'QRIS' : '');
+        form.setData('provider_name', '');
         form.setData('account_identifier', '');
-        form.setData('qris_image', null);
-        setUploadError(null);
-    };
-
-    const selectImage = (file: File | null): void => {
-        if (file === null) {
-            setUploadError(null);
-            form.setData('qris_image', null);
-            return;
-        }
-
-        if (!allowedImageTypes.includes(file.type)) {
-            setUploadError('Format gambar QRIS harus JPG atau PNG.');
-            return;
-        }
-
-        if (file.size > maxImageBytes) {
-            setUploadError('Ukuran gambar QRIS maksimal 2 MB.');
-            return;
-        }
-
-        setUploadError(null);
-        form.setData('qris_image', file);
     };
 
     const submit = (event: FormEvent<HTMLFormElement>): void => {
         event.preventDefault();
 
-        if (!isQris && !/^\d+$/.test(form.data.account_identifier)) {
-            setUploadError('Nomor rekening/akun wajib berupa angka.');
-            return;
-        }
-
-        if (
-            isQris &&
-            !preview &&
-            !account?.qrisImageUrl &&
-            !form.data.qris_image
-        ) {
-            setUploadError('Gambar QRIS wajib diunggah.');
+        if (!/^\d+$/.test(form.data.account_identifier)) {
+            form.setError(
+                'account_identifier',
+                'Nomor rekening/akun wajib berupa angka.',
+            );
             return;
         }
 
         const options = {
-            forceFormData: true,
             preserveScroll: true,
             onSuccess: () => {
                 form.reset();
@@ -150,8 +95,6 @@ export function AccountFormModal({
         form.post(storeAccount.url(), options);
     };
 
-    const currentQris = preview ?? account?.qrisImageUrl ?? null;
-
     return (
         <Modal
             open={open}
@@ -164,7 +107,7 @@ export function AccountFormModal({
             width="lg"
         >
             <form onSubmit={submit} className="flex flex-col gap-4">
-                <div className="grid grid-cols-3 gap-2 rounded-lg border border-card-border bg-pale-cream p-1">
+                <div className="grid grid-cols-2 gap-2 rounded-lg border border-card-border bg-pale-cream p-1">
                     {methods.map((method) => (
                         <button
                             key={method.value}
@@ -200,10 +143,9 @@ export function AccountFormModal({
                                     event.target.value,
                                 )
                             }
-                            readOnly={isQris}
                             aria-invalid={Boolean(form.errors.provider_name)}
                             className={inputClass}
-                            placeholder={isEWallet ? 'Contoh: DANA' : 'Contoh: Bank Mandiri'}
+                            placeholder="Contoh: Bank Mandiri"
                         />
                         <FieldError message={form.errors.provider_name} />
                     </div>
@@ -218,11 +160,12 @@ export function AccountFormModal({
                         <input
                             id="account-identifier"
                             type="text"
-                            inputMode='numeric'
+                            inputMode="numeric"
                             value={form.data.account_identifier}
                             onChange={(event) => {
                                 const value = event.target.value;
-                                if (isQris || /^\d*$/.test(value)) {
+
+                                if (/^\d*$/.test(value)) {
                                     form.setData('account_identifier', value);
                                 }
                             }}
@@ -230,59 +173,11 @@ export function AccountFormModal({
                                 form.errors.account_identifier,
                             )}
                             className={inputClass}
-                            placeholder='Contoh: 13200099182'
-
+                            placeholder="Contoh: 13200099182"
                         />
                         <FieldError message={form.errors.account_identifier} />
                     </div>
                 </div>
-
-                {isQris ? (
-                    <div className="flex flex-col gap-1.5">
-                        <span className={labelClass}>Gambar QRIS Merchant</span>
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-harvest-amber bg-pale-cream p-3.5">
-                            <div className="flex min-w-0 items-center gap-3">
-                                <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-card-border bg-light-surface-container-lowest text-harvest-amber">
-                                    {currentQris ? (
-                                        <img
-                                            src={currentQris}
-                                            alt="Pratinjau QRIS"
-                                            className="size-full object-cover"
-                                        />
-                                    ) : (
-                                        <ImageUp
-                                            className="size-5"
-                                            aria-hidden="true"
-                                        />
-                                    )}
-                                </span>
-                                <span className="font-body text-body-sm text-warm-brown">
-                                    Unggah JPG/PNG, maks. 2 MB
-                                </span>
-                            </div>
-                            <label className="inline-flex cursor-pointer items-center rounded border border-card-border bg-light-surface-container-lowest px-3.5 py-2 font-body text-label-sm text-warm-brown">
-                                Pilih Gambar QR
-                                <input
-                                    type="file"
-                                    accept={allowedImageTypes.join(',')}
-                                    className="sr-only"
-                                    onChange={(event) =>
-                                        selectImage(
-                                            event.target.files?.[0] ?? null,
-                                        )
-                                    }
-                                />
-                            </label>
-                        </div>
-                        <FieldError
-                            message={
-                                uploadError ??
-                                form.errors.qris_image ??
-                                undefined
-                            }
-                        />
-                    </div>
-                ) : null}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 border-t border-card-border pt-2">
                     <label className="inline-flex cursor-pointer items-center gap-2.5">

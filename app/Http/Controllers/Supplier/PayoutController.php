@@ -6,7 +6,6 @@ namespace App\Http\Controllers\Supplier;
 
 use App\Enums\DeliveryStatus;
 use App\Enums\ParticipantStatus;
-use App\Enums\PayoutMethod;
 use App\Enums\PayoutStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
@@ -32,8 +31,6 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use InvalidArgumentException;
-use RuntimeException;
-use Throwable;
 
 class PayoutController extends SupplierController
 {
@@ -111,9 +108,6 @@ class PayoutController extends SupplierController
                 'providerName' => $account->provider_name,
                 'accountIdentifier' => $account->account_identifier,
                 'accountHolderName' => $account->account_holder_name,
-                'qrisImageUrl' => $account->qris_image_path === null
-                    ? null
-                    : Storage::disk('public')->url($account->qris_image_path),
                 'isDefault' => $account->is_default,
                 'verificationStatus' => $account->verification_status->value,
             ]);
@@ -176,37 +170,20 @@ class PayoutController extends SupplierController
     {
         $supplier = $this->supplier($request);
         $data = $request->validated();
-        $image = $data['qris_image'] ?? null;
-        unset($data['qris_image']);
 
-        $path = $image?->store('supplier/payout-accounts', 'public');
-
-        if ($path === false) {
-            throw new RuntimeException('Gambar QRIS gagal disimpan.');
-        }
-
-        try {
-            DB::transaction(function () use ($supplier, $data, $path): void {
-                if (($data['is_default'] ?? false) === true) {
-                    $supplier->payoutAccounts()->update(['is_default' => false]);
-                }
-
-                $supplier->payoutAccounts()->create([
-                    'payment_type' => $data['payment_type'],
-                    'provider_name' => $data['provider_name'],
-                    'account_identifier' => $data['account_identifier'],
-                    'qris_image_path' => $path,
-                    'is_default' => $data['is_default'] ?? false,
-                    'verification_status' => VerificationStatus::Pending,
-                ]);
-            });
-        } catch (Throwable $exception) {
-            if ($path !== null) {
-                Storage::disk('public')->delete($path);
+        DB::transaction(function () use ($supplier, $data): void {
+            if (($data['is_default'] ?? false) === true) {
+                $supplier->payoutAccounts()->update(['is_default' => false]);
             }
 
-            throw $exception;
-        }
+            $supplier->payoutAccounts()->create([
+                'payment_type' => $data['payment_type'],
+                'provider_name' => $data['provider_name'],
+                'account_identifier' => $data['account_identifier'],
+                'is_default' => $data['is_default'] ?? false,
+                'verification_status' => VerificationStatus::Pending,
+            ]);
+        });
 
         return back()->with('success', 'Rekening payout ditambahkan dan menunggu verifikasi.');
     }
@@ -218,62 +195,26 @@ class PayoutController extends SupplierController
         $supplier = $this->supplier($request);
         $account = $supplier->payoutAccounts()->whereKey($payoutAccount)->firstOrFail();
         $data = $request->validated();
-        $image = $data['qris_image'] ?? null;
-        unset($data['qris_image']);
-
-        $oldPath = $account->qris_image_path;
-        $newPath = $image?->store('supplier/payout-accounts', 'public');
-
-        if ($newPath === false) {
-            throw new RuntimeException('Gambar QRIS gagal disimpan.');
-        }
-
-        $method = $data['payment_type'] ?? $account->payment_type->value;
         $identifierChanged = isset($data['account_identifier'])
             && $data['account_identifier'] !== $account->account_identifier;
-        $shouldClearQris = $method !== PayoutMethod::Qris->value && $oldPath !== null;
 
-        try {
-            DB::transaction(function () use (
-                $supplier,
-                $account,
-                $data,
-                $newPath,
-                $identifierChanged,
-                $shouldClearQris,
-            ): void {
-                if (($data['is_default'] ?? false) === true) {
-                    $supplier->payoutAccounts()->update(['is_default' => false]);
-                }
-
-                $account->update([
-                    ...$data,
-                    ...($newPath === null ? [] : ['qris_image_path' => $newPath]),
-                    ...($shouldClearQris ? ['qris_image_path' => null] : []),
-                    ...($identifierChanged
-                        ? ['verification_status' => VerificationStatus::Pending]
-                        : []),
-                ]);
-            });
-        } catch (Throwable $exception) {
-            if ($newPath !== null) {
-                Storage::disk('public')->delete($newPath);
+        DB::transaction(function () use (
+            $supplier,
+            $account,
+            $data,
+            $identifierChanged,
+        ): void {
+            if (($data['is_default'] ?? false) === true) {
+                $supplier->payoutAccounts()->update(['is_default' => false]);
             }
 
-            throw $exception;
-        }
-
-        if ($newPath !== null && $oldPath !== null && $oldPath !== $newPath) {
-            Storage::disk('public')->delete($oldPath);
-        }
-
-        if ($shouldClearQris) {
-            $pathToDelete = (string) $oldPath;
-
-            if ($pathToDelete !== '') {
-                Storage::disk('public')->delete($pathToDelete);
-            }
-        }
+            $account->update([
+                ...$data,
+                ...($identifierChanged
+                    ? ['verification_status' => VerificationStatus::Pending]
+                    : []),
+            ]);
+        });
 
         return back()->with('success', 'Rekening payout berhasil diperbarui.');
     }

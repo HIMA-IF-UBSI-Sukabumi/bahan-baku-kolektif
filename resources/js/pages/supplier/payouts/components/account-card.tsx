@@ -1,4 +1,4 @@
-import { Landmark, QrCode, Wallet } from 'lucide-react';
+import { Landmark, Wallet } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { PayoutAccount } from '../types';
 import { maskAccountIdentifier, verificationLabel } from '../utils';
@@ -10,19 +10,13 @@ interface AccountCardProps {
     onSetDefault: (account: PayoutAccount) => void;
 }
 
-const methodIcons = {
-    BANK: Landmark,
-    E_WALLET: Wallet,
-    QRIS: QrCode,
-};
-
 export function AccountCard({
     account,
     onEdit,
     onDelete,
     onSetDefault,
 }: AccountCardProps) {
-    const Icon = methodIcons[account.paymentType];
+    const Icon = account.paymentType === 'E_WALLET' ? Wallet : Landmark;
     const verified = account.verificationStatus === 'VERIFIED';
 
     return (
@@ -64,13 +58,6 @@ export function AccountCard({
                         <span className="font-body text-body-sm text-warm-brown">
                             a.n. {account.accountHolderName}
                         </span>
-                    ) : null}
-                    {account.qrisImageUrl ? (
-                        <img
-                            src={account.qrisImageUrl}
-                            alt={`QRIS ${account.providerName}`}
-                            className="size-11 rounded border border-card-border bg-pale-cream object-cover"
-                        />
                     ) : null}
                     <span
                         className={cn(
