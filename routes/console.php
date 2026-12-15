@@ -15,5 +15,11 @@ Artisan::command('app:process-delivery-retries-and-refunds', function (DeliveryA
     $this->info("Processed {$count} refund(s).");
 })->purpose('Process failed delivery retries and idempotent refunds');
 
+Artisan::command('app:process-refunds', function (DeliveryAndRefundService $service): void {
+    $count = $service->completeProcessingRefunds();
+    $this->info("Completed {$count} refund(s).");
+})->purpose('Complete simulated processing refunds');
+
 Schedule::command('app:expire-reservations')->everyMinute();
 Schedule::command('app:process-delivery-retries-and-refunds')->everyFiveMinutes();
+Schedule::command('app:process-refunds')->everyMinute()->withoutOverlapping();

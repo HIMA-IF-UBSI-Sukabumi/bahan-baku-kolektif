@@ -432,7 +432,7 @@ test('order detail exposes review refund and cancelled state data', function () 
             ->where('order.state', 'refund')
             ->where('refund.refundCode', 'RFD-001')
             ->where('refund.amount', 205000)
-            ->where('refund.refundUrl', null)
+            ->where('refund.refundUrl', route('customer.orders.refund', $refunded))
         );
 
     $cancelled = createDetailParticipant($customer, $address, $pool, [

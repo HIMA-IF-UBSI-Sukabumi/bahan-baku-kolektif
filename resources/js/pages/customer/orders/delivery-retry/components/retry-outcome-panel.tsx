@@ -62,15 +62,23 @@ export function RetryOutcomePanel({ state, newDeliveryUrl, refund, fallbackDetai
                             Kode refund: <span className="font-semibold">{refund.refundCode}</span>
                         </p>
                     )}
-                    <button
-                        type="button"
-                        disabled
-                        title="Halaman status refund segera tersedia"
-                        className="mt-4 inline-flex cursor-not-allowed items-center justify-center rounded-lg border border-card-border bg-pale-cream px-5 py-2.5 font-body text-label-lg text-muted-brown opacity-70"
-                    >
-                        Lihat Status Refund
-                    </button>
-                    {/* TODO: [CUSTOMER-7] wire refundUrl to the refund status page route. */}
+                    {refund?.url ? (
+                        <Link
+                            href={refund.url}
+                            className="mt-4 inline-flex items-center justify-center rounded-lg border border-card-border bg-pale-cream px-5 py-2.5 font-body text-label-lg text-warm-brown transition-colors hover:bg-warm-cream"
+                        >
+                            Lihat Status Refund
+                        </Link>
+                    ) : (
+                        <button
+                            type="button"
+                            disabled
+                            title="Halaman status refund segera tersedia"
+                            className="mt-4 inline-flex cursor-not-allowed items-center justify-center rounded-lg border border-card-border bg-pale-cream px-5 py-2.5 font-body text-label-lg text-muted-brown opacity-70"
+                        >
+                            Lihat Status Refund
+                        </button>
+                    )}
                 </div>
             </div>
         </div>

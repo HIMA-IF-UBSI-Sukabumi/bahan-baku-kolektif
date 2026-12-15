@@ -3,7 +3,7 @@ import { AlertTriangle, Clock, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrderCardItem } from '../types';
 import { formatRemainingTime, useCountdown } from '@/hooks/use-countdown';
-import { payment as paymentRoute, show as orderShowRoute, deliveryRetry } from '@/routes/customer/orders';
+import { payment as paymentRoute, show as orderShowRoute, deliveryRetry, refund as refundRoute } from '@/routes/customer/orders';
 import { OrderStatusBadge } from './order-status-badge';
 
 interface OrderCardProps {
@@ -30,8 +30,7 @@ const primaryActionClass =
 const secondaryActionClass =
     'inline-flex cursor-pointer items-center justify-center rounded border border-card-border bg-pale-cream px-4 py-2 font-body text-label-sm text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:px-5 sm:py-2.5 sm:text-label-lg';
 
-// TODO: Replace these hash placeholders once the retry decision, refund,
-// and review pages are implemented.
+// TODO: Replace the hash placeholder once the review page is implemented.
 function placeholderHref(action: string, orderId: string): string {
     return `#${action}-${orderId}`;
 }
@@ -298,16 +297,15 @@ export function OrderCard({ order }: OrderCardProps) {
 
                 {order.state === 'refund' ? (
                     <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5">
-                        <a
-                            href={placeholderHref('refund', order.id)}
-                            title="Halaman refund segera tersedia"
+                        <Link
+                            href={refundRoute.url({ participant: order.id })}
                             className={cn(
                                 primaryActionClass,
                                 'w-full sm:w-auto',
                             )}
                         >
                             Lihat Refund
-                        </a>
+                        </Link>
                         <Link
                             href={orderShowRoute.url({ participant: order.id })}
                             className={cn(

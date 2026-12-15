@@ -28,7 +28,7 @@ final class CustomerDeliveryRetryService
      *     state: string,
      *     refundEstimate: array{subtotal: float, customerShippingAmount: float, total: float},
      *     attempts: list<array{attemptNumber: int, status: string, courierName: string|null, trackingNumber: string|null, failedAt: string|null, isFailed: bool}>,
-     *     refund: array{refundCode: string, url: string|null}|null,
+     *     refund: array{refundCode: string, url: string}|null,
      *     newDeliveryUrl: string|null
      * }|null
      */
@@ -125,8 +125,7 @@ final class CustomerDeliveryRetryService
                 ->all(),
             'refund' => $refund === null ? null : [
                 'refundCode' => $refund->refund_code,
-                // TODO: [CUSTOMER-7] wire refundUrl to the refund status page route.
-                'url' => null,
+                'url' => route('customer.orders.refund', $participant),
             ],
             'newDeliveryUrl' => $replacement === null ? null : route('customer.orders.show', $participant),
         ];

@@ -142,15 +142,20 @@ export function OrderActionsCard({
                             Dana dikembalikan: {currencyFormatter.format(refund.amount)}
                         </p>
                     ) : null}
-                    <button
-                        type="button"
-                        disabled
-                        title="Halaman status refund segera tersedia"
-                        className={secondaryActionClass}
-                    >
-                        Lihat Status Refund
-                    </button>
-                    {/* TODO: [CUSTOMER-7] replace disabled button with refundUrl link when available. */}
+                    {refund?.refundUrl ? (
+                        <Link href={refund.refundUrl} className={secondaryActionClass}>
+                            Lihat Status Refund
+                        </Link>
+                    ) : (
+                        <button
+                            type="button"
+                            disabled
+                            title="Halaman status refund segera tersedia"
+                            className={secondaryActionClass}
+                        >
+                            Lihat Status Refund
+                        </button>
+                    )}
                 </div>
             ) : null}
 
