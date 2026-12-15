@@ -9,11 +9,10 @@ ps:
 	docker compose -f docker-compose.production.yaml -p ${DOCKER_NAME} ps;
 
 serve:
-	podman-compose -f docker-compose.production.yaml -p ${DOCKER_NAME} build --build-arg NODE_OPTIONS="--dns-result-order=ipv4first"
-	podman-compose -f docker-compose.production.yaml -p ${DOCKER_NAME} up -d
+	docker compose -f docker-compose.production.yaml -p ${DOCKER_NAME} up -d;
 
 down:
-	podman-compose -f docker-compose.production.yaml -p ${DOCKER_NAME} down;
+	docker compose -f docker-compose.production.yaml -p ${DOCKER_NAME} down;
 
 shell:
 	docker compose -f docker-compose.production.yaml -p ${DOCKER_NAME} exec -it fpm sh;
