@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import { CustomerLayout } from '@/components/customer-layout';
+import { FlashNotice } from '@/components/flash-notice';
 import { index as ordersIndex } from '@/routes/customer/orders';
 import { OrderActionsCard } from './components/order-actions-card';
 import { OrderDetailHeader } from './components/order-detail-header';
@@ -23,12 +24,15 @@ export default function OrderDetailPage({
     retry,
     notificationCount,
 }: OrderDetailPageProps) {
+    const { flash } = usePage<{ flash: { info: string | null } }>().props;
+
     return (
         <>
             <Head title="Detail Pesanan" />
 
             <CustomerLayout title="Detail Pesanan" notificationCount={notificationCount}>
                 <div className="flex flex-col gap-4 sm:gap-6">
+                    <FlashNotice message={flash.info} tone="info" />
                     <nav
                         aria-label="Breadcrumb"
                         className="flex flex-wrap items-center gap-2 font-body text-body-sm text-light-on-surface-variant"

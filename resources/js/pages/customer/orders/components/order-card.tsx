@@ -3,7 +3,7 @@ import { AlertTriangle, Clock, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrderCardItem } from '../types';
 import { formatRemainingTime, useCountdown } from '@/hooks/use-countdown';
-import { payment as paymentRoute, show as orderShowRoute } from '@/routes/customer/orders';
+import { payment as paymentRoute, show as orderShowRoute, deliveryRetry } from '@/routes/customer/orders';
 import { OrderStatusBadge } from './order-status-badge';
 
 interface OrderCardProps {
@@ -257,16 +257,15 @@ export function OrderCard({ order }: OrderCardProps) {
 
                 {order.state === 'delivery_issue' ? (
                     <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5">
-                        <a
-                            href={placeholderHref('keputusan', order.id)}
-                            title="Halaman keputusan pengiriman segera tersedia"
+                        <Link
+                            href={deliveryRetry.url({ participant: order.id })}
                             className={cn(
                                 primaryActionClass,
                                 'w-full sm:w-auto',
                             )}
                         >
                             Lihat Keputusan
-                        </a>
+                        </Link>
                         <Link
                             href={orderShowRoute.url({ participant: order.id })}
                             className={cn(

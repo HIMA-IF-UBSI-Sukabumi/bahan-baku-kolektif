@@ -13,6 +13,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             flash: {
                 success: string | null;
+                info: string | null;
             };
             [key: string]: unknown;
         };

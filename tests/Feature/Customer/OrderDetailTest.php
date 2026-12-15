@@ -368,7 +368,8 @@ test('order detail includes tracking history and delivery attempts ordered corre
             ->where('delivery.attempts.0.isFailed', true)
             ->where('delivery.attempts.0.previousDeliveryId', $first->id)
             ->where('delivery.attempts.1.attemptNumber', 1)
-            ->has('retry.deadline')
+            ->where('retry.deadline', fn ($value) => is_string($value))
+            ->where('retry.retryUrl', route('customer.orders.delivery-retry', $participant))
         );
 });
 

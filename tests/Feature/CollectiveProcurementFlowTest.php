@@ -176,6 +176,8 @@ it('handles delivery failure, 24h retry approval, idempotent refund, and supplie
         'is_active' => true,
     ]);
 
+    $pool->couriers()->attach($courier->id);
+
     // p1 succeeds delivery
     $d1 = $deliveryService->createDelivery($p1->fresh(), $courier, 20000);
     $deliveryService->updateDeliveryStatus($d1, DeliveryStatus::Delivered, 'Diterima');
@@ -193,7 +195,9 @@ it('handles delivery failure, 24h retry approval, idempotent refund, and supplie
         ->and($pool->fresh()->status)->toBe(PoolStatus::Completed);
 
     $refund = Refund::query()->first();
-    expect($refund->refund_status)->toBe(RefundStatus::Completed)
+    expect($refund->refund_status)->toBe(RefundStatus::Processing)
+        ->and($refund->completed_at)->toBeNull()
+        ->and($refund->refund_reference)->toBeNull()
         ->and((float) $refund->refund_amount)->toBe(1810000.0); // 3 * 600k + 10k customer shipping
 
     // Payout only counts p1 (completed), not p2 (refunded)
