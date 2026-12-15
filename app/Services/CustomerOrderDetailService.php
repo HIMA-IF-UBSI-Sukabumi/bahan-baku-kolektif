@@ -122,8 +122,7 @@ class CustomerOrderDetailService
             ],
             'retry' => [
                 'deadline' => $latestDelivery?->retry_decision_deadline?->toIso8601String(),
-                // TODO: [CUSTOMER-6] wire retryUrl to the retry decision page route.
-                'retryUrl' => null,
+                'retryUrl' => route('customer.orders.delivery-retry', $participant),
             ],
         ];
     }

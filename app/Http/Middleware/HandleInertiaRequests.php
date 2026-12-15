@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Notification;
 use App\Enums\UserRole;
+use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -56,6 +56,11 @@ class HandleInertiaRequests extends Middleware
                     $success = $request->session()->get('success');
 
                     return is_string($success) ? $success : null;
+                },
+                'info' => function () use ($request): ?string {
+                    $info = $request->session()->get('info');
+
+                    return is_string($info) ? $info : null;
                 },
             ],
         ];

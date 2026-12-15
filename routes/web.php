@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
 use App\Http\Controllers\Customer\CheckoutController as CustomerCheckoutController;
 use App\Http\Controllers\Customer\CustomerAddressController;
+use App\Http\Controllers\Customer\DeliveryRetryController as CustomerDeliveryRetryController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PaymentController as CustomerPaymentController;
 use App\Http\Controllers\Customer\PoolController as CustomerPoolController;
@@ -72,6 +73,18 @@ Route::get('/customer/orders', [CustomerOrderController::class, 'index'])
 Route::get('/customer/orders/{participant}', [CustomerOrderController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.show');
+
+Route::get('/customer/orders/{participant}/delivery-retry', [CustomerDeliveryRetryController::class, 'show'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.delivery-retry');
+
+Route::post('/customer/orders/{participant}/delivery-retry/approve', [CustomerDeliveryRetryController::class, 'approve'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.delivery-retry.approve');
+
+Route::post('/customer/orders/{participant}/delivery-retry/reject', [CustomerDeliveryRetryController::class, 'reject'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.delivery-retry.reject');
 
 Route::get('/customer/orders/{participant}/payment', [CustomerPaymentController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
