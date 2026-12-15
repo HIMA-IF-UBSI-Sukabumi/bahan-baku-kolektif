@@ -7,8 +7,14 @@ use App\Enums\ParticipantStatus;
 use App\Models\Customer;
 use App\Models\PoolParticipant;
 use App\Models\ProductReview;
+use App\Models\ReviewImage;
 use Carbon\CarbonInterface;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
+use Throwable;
 
 final class CustomerReviewService
 {
@@ -88,6 +94,89 @@ final class CustomerReviewService
                 ->all(),
             'createdAt' => $review->created_at?->toIso8601String() ?? now()->toIso8601String(),
         ];
+    }
+
+    /**
+     * @param  array{rate: int, description: string|null, images?: list<UploadedFile>}  $data
+     */
+    public function store(PoolParticipant $participant, Customer $customer, array $data): string
+    {
+        abort_unless($participant->customer_id === $customer->id, 404);
+
+        $productId = $participant->loadMissing('pool')->pool?->product_id;
+
+        if ($productId === null) {
+            throw new InvalidArgumentException('Produk untuk pesanan ini tidak ditemukan.');
+        }
+
+        try {
+            return DB::transaction(function () use ($participant, $customer, $productId, $data): string {
+                /** @var PoolParticipant $lockedParticipant */
+                $lockedParticipant = PoolParticipant::query()
+                    ->whereKey($participant->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                abort_unless($lockedParticipant->customer_id === $customer->id, 404);
+
+                if ($lockedParticipant->status !== ParticipantStatus::Completed) {
+                    throw new InvalidArgumentException('Ulasan dapat ditulis setelah pesanan diterima.');
+                }
+
+                if ($this->reviewExists($productId, $customer->id)) {
+                    return 'duplicate';
+                }
+
+                $review = ProductReview::query()->create([
+                    'product_id' => $productId,
+                    'customer_id' => $customer->id,
+                    'rate' => (int) $data['rate'],
+                    'description' => $data['description'] ?? null,
+                ]);
+
+                /** @var list<string> $storedPaths */
+                $storedPaths = [];
+
+                try {
+                    foreach ($data['images'] ?? [] as $image) {
+                        $path = $image->store('customers/reviews', 'public');
+
+                        if ($path === false) {
+                            throw new InvalidArgumentException('Foto gagal diunggah.');
+                        }
+
+                        $storedPaths[] = $path;
+
+                        ReviewImage::query()->create([
+                            'review_id' => $review->id,
+                            'image_path' => $path,
+                        ]);
+                    }
+                } catch (Throwable $exception) {
+                    foreach ($storedPaths as $path) {
+                        Storage::disk('public')->delete($path);
+                    }
+
+                    throw $exception;
+                }
+
+                return 'created';
+            });
+        } catch (QueryException $exception) {
+            if ($this->reviewExists($productId, $customer->id)) {
+                return 'duplicate';
+            }
+
+            throw $exception;
+        }
+    }
+
+    private function reviewExists(string $productId, string $customerId): bool
+    {
+        return ProductReview::query()
+            ->where('product_id', $productId)
+            ->where('customer_id', $customerId)
+            ->exists();
     }
 
     private function resolveReceivedAt(PoolParticipant $participant): ?CarbonInterface

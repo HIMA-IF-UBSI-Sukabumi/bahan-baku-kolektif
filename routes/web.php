@@ -81,6 +81,10 @@ Route::get('/customer/orders/{participant}/review', [CustomerReviewController::c
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.review');
 
+Route::post('/customer/orders/{participant}/review', [CustomerReviewController::class, 'store'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.orders.review.store');
+
 Route::get('/customer/orders/{participant}/delivery-retry', [CustomerDeliveryRetryController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.delivery-retry');

@@ -19,6 +19,7 @@ use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -279,4 +280,184 @@ test('an existing review renders read-only data with storage urls', function () 
             ->where('existingReview.imageUrls.0', Storage::url('customers/reviews/foto.jpg'))
             ->where('existingReview.createdAt', fn ($value) => is_string($value))
         );
+});
+
+test('submits a valid review with images', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $pool = createReviewPool();
+    $participant = createReviewParticipant($customer, $address, $pool);
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 5,
+            'description' => 'Tepung kering dan bersih, kemasan rapi.',
+            'images' => [
+                UploadedFile::fake()->image('foto1.jpg', 400, 400),
+                UploadedFile::fake()->image('foto2.png', 400, 400),
+            ],
+        ])
+        ->assertRedirect(route('customer.orders.show', $participant))
+        ->assertSessionHas('success', 'Ulasan terkirim. Terima kasih!')
+        ->assertSessionHasNoErrors();
+
+    $review = ProductReview::query()->firstOrFail();
+    expect($review->product_id)->toBe($pool->product_id)
+        ->and($review->customer_id)->toBe($customer->id)
+        ->and($review->rate)->toBe(5)
+        ->and($review->description)->toBe('Tepung kering dan bersih, kemasan rapi.')
+        ->and($review->images()->count())->toBe(2);
+
+    foreach ($review->images as $image) {
+        expect($image->image_path)->toStartWith('customers/reviews/');
+        Storage::disk('public')->assertExists($image->image_path);
+    }
+});
+
+test('existing review exposes image urls through Storage::url', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $pool = createReviewPool();
+    $participant = createReviewParticipant($customer, $address, $pool);
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 4,
+            'description' => 'Bagus.',
+            'images' => [UploadedFile::fake()->image('foto.jpg', 400, 400)],
+        ])
+        ->assertSessionHasNoErrors();
+
+    $path = ReviewImage::query()->firstOrFail()->image_path;
+
+    $this->actingAs($user)
+        ->get(route('customer.orders.review', $participant))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('existingReview.imageUrls.0', Storage::url($path))
+        );
+});
+
+test('validates required rating and rating range', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $participant = createReviewParticipant($customer, $address, createReviewPool());
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [])
+        ->assertSessionHasErrors('rate');
+
+    foreach ([0, 6] as $rate) {
+        $this->actingAs($user)
+            ->post(route('customer.orders.review.store', $participant), ['rate' => $rate])
+            ->assertSessionHasErrors('rate');
+    }
+
+    expect(ProductReview::query()->count())->toBe(0);
+});
+
+test('rejects description longer than 1000 characters', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $participant = createReviewParticipant($customer, $address, createReviewPool());
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 5,
+            'description' => str_repeat('a', 1001),
+        ])
+        ->assertSessionHasErrors('description');
+
+    expect(ProductReview::query()->count())->toBe(0);
+});
+
+test('rejects more than five images', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $participant = createReviewParticipant($customer, $address, createReviewPool());
+
+    $images = array_map(
+        fn (int $index): UploadedFile => UploadedFile::fake()->image("foto{$index}.jpg", 100, 100),
+        range(1, 6),
+    );
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 5,
+            'images' => $images,
+        ])
+        ->assertSessionHasErrors('images');
+
+    expect(ProductReview::query()->count())->toBe(0)
+        ->and(ReviewImage::query()->count())->toBe(0);
+});
+
+test('rejects non-image and oversized images', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $participant = createReviewParticipant($customer, $address, createReviewPool());
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 5,
+            'images' => [UploadedFile::fake()->create('dokumen.pdf', 100, 'application/pdf')],
+        ])
+        ->assertSessionHasErrors('images.0');
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 5,
+            'images' => [UploadedFile::fake()->image('besar.jpg')->size(5121)],
+        ])
+        ->assertSessionHasErrors('images.0');
+
+    expect(ProductReview::query()->count())->toBe(0)
+        ->and(ReviewImage::query()->count())->toBe(0);
+});
+
+test('rejects duplicate review submit without creating a duplicate', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $pool = createReviewPool();
+    $participant = createReviewParticipant($customer, $address, $pool);
+
+    ProductReview::query()->create([
+        'product_id' => $pool->product_id,
+        'customer_id' => $customer->id,
+        'rate' => 5,
+        'description' => 'Sudah diulas.',
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 4,
+            'description' => 'Ulasan kedua.',
+            'images' => [UploadedFile::fake()->image('foto.jpg', 100, 100)],
+        ])
+        ->assertRedirect(route('customer.orders.show', $participant))
+        ->assertSessionHas('info');
+
+    expect(ProductReview::query()->count())->toBe(1)
+        ->and(ReviewImage::query()->count())->toBe(0)
+        ->and(Storage::disk('public')->allFiles())->toBe([]);
+});
+
+test('rejects post from a participant that is not completed', function () {
+    Storage::fake('public');
+    [$user, $customer, $address] = createReviewCustomer();
+    $participant = createReviewParticipant($customer, $address, createReviewPool(), [
+        'status' => ParticipantStatus::Fulfilling,
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('customer.orders.review.store', $participant), [
+            'rate' => 5,
+            'description' => 'Belum diterima.',
+            'images' => [UploadedFile::fake()->image('foto.jpg', 100, 100)],
+        ])
+        ->assertSessionHasErrors('review');
+
+    expect(ProductReview::query()->count())->toBe(0)
+        ->and(ReviewImage::query()->count())->toBe(0)
+        ->and(Storage::disk('public')->allFiles())->toBe([]);
 });
