@@ -25,7 +25,7 @@ class PayoutService
         SupplierPayoutAccount $account,
         ?string $idempotencyKey = null,
     ): SupplierPayout {
-        return DB::transaction(function () use ($pool, $account, $idempotencyKey): SupplierPayout {
+        $payout = DB::transaction(function () use ($pool, $account, $idempotencyKey): SupplierPayout {
             /** @var Pool $lockedPool */
             $lockedPool = Pool::query()->whereKey($pool->id)->lockForUpdate()->firstOrFail();
             $lockedPool->loadMissing('product.supplier');
@@ -85,7 +85,7 @@ class PayoutService
                 throw new InvalidArgumentException('Tidak ada pesanan terkirim yang dapat dicairkan.');
             }
 
-            $payout = SupplierPayout::query()->create([
+            return SupplierPayout::query()->create([
                 'pool_id' => $lockedPool->id,
                 'supplier_id' => $supplier->id,
                 'payout_account_id' => $lockedAccount->id,
@@ -93,21 +93,41 @@ class PayoutService
                 'provider_name_snapshot' => $lockedAccount->provider_name,
                 'account_identifier_snapshot' => $lockedAccount->account_identifier,
                 'account_holder_snapshot' => $lockedAccount->account_holder_name,
-                'payout_code' => 'PAY-'.strtoupper(Str::uuid()->toString()),
+                'payout_code' => $this->nextPayoutCode(),
                 'idempotency_key' => $idempotencyKey ?? 'supplier-payout:pool:'.$lockedPool->id,
                 'amount' => $completedSubtotal->toString(),
                 'payout_status' => PayoutStatus::Pending,
                 'payout_reference' => 'SIM-PAY-'.strtoupper(Str::random(10)),
                 'requested_at' => now(),
             ]);
-
-            $payout->update(['payout_status' => PayoutStatus::Processing]);
-            $payout->update([
-                'payout_status' => PayoutStatus::Paid,
-                'processed_at' => now(),
-            ]);
-
-            return $payout->fresh();
         });
+
+        // Simulasi: jeda antar transisi agar status PENDING -> PROCESSING
+        // -> PAID benar-benar tercatat di database, bukan hanya state akhir.
+        $payout->update(['payout_status' => PayoutStatus::Processing]);
+        sleep(1);
+        $payout->update([
+            'payout_status' => PayoutStatus::Paid,
+            'processed_at' => now(),
+        ]);
+
+        return $payout->fresh();
+    }
+
+    /** Kode payout unik per hari: PAY-YYYYMMDD-NNN. */
+    private function nextPayoutCode(): string
+    {
+        $prefix = 'PAY-'.now()->format('Ymd').'-';
+        $lastCode = SupplierPayout::query()
+            ->where('payout_code', 'like', $prefix.'%')
+            ->orderByDesc('payout_code')
+            ->lockForUpdate()
+            ->value('payout_code');
+
+        $next = $lastCode === null
+            ? 1
+            : ((int) substr((string) $lastCode, -3)) + 1;
+
+        return $prefix.str_pad((string) $next, 3, '0', STR_PAD_LEFT);
     }
 }

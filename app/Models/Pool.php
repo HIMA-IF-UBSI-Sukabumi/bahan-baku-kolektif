@@ -65,7 +65,7 @@ class Pool extends Model
             'supplier_shipping_share_percent' => 'integer',
             'start_at' => 'datetime',
             'deadline' => 'datetime',
-            'status' => PoolStatus::class,
+            'status' => PoolStatus::class, // OPEN, MOQ_REACHED, LOCKED, PROCESSING, COMPLETED, EXPIRED, CANCELED.
             'locked_at' => 'datetime',
             'completed_at' => 'datetime',
         ];
