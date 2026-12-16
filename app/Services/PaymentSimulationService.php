@@ -94,6 +94,15 @@ class PaymentSimulationService
                     'payment_reference' => $reference,
                 ]);
 
+                $participant->loadMissing('customer');
+                Notification::query()->create([
+                    'user_id' => $participant->customer->user_id,
+                    'pool_id' => $participant->pool_id,
+                    'title' => 'Pembayaran Gagal',
+                    'message' => 'Pembayaran pesanan Anda gagal. Silakan coba kembali melalui halaman pembayaran.',
+                    'notification_type' => 'PAYMENT_FAILED',
+                ]);
+
                 return $lockedTx->fresh();
             }
 
@@ -106,6 +115,15 @@ class PaymentSimulationService
 
             $participant->update([
                 'status' => ParticipantStatus::Paid,
+            ]);
+
+            $participant->loadMissing('customer');
+            Notification::query()->create([
+                'user_id' => $participant->customer->user_id,
+                'pool_id' => $participant->pool_id,
+                'title' => 'Pembayaran Berhasil',
+                'message' => 'Pembayaran pesanan Anda berhasil diterima. Kami akan memberi kabar saat pesanan diproses.',
+                'notification_type' => 'PAYMENT_SUCCESS',
             ]);
 
             /** @var Pool $pool */

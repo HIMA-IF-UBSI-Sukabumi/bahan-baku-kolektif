@@ -9,6 +9,7 @@ use App\Enums\PaymentStatus;
 use App\Enums\PoolStatus;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use App\Models\Notification;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
 use Brick\Math\BigDecimal;
@@ -140,6 +141,15 @@ class PoolReservationService
                 'cancellation_reason' => 'Reservation expired before payment.',
             ]);
 
+            $lockedParticipant->loadMissing('customer');
+            Notification::query()->create([
+                'user_id' => $lockedParticipant->customer->user_id,
+                'pool_id' => $lockedParticipant->pool_id,
+                'title' => 'Reservasi Kedaluwarsa',
+                'message' => 'Batas waktu pembayaran reservasi Anda telah berakhir. Silakan bergabung kembali jika pool masih tersedia.',
+                'notification_type' => 'PAYMENT_EXPIRED',
+            ]);
+
             $pool->decrement('current_quantity', min($pool->current_quantity, $lockedParticipant->quantity));
 
             $lockedParticipant->transactions()
@@ -169,5 +179,41 @@ class PoolReservationService
         }
 
         return $count;
+    }
+
+    public function sendReservationReminders(): int
+    {
+        $now = now();
+        $participants = PoolParticipant::query()
+            ->where('status', ParticipantStatus::PendingPayment)
+            ->where('reservation_expires_at', '>', $now)
+            ->where('reservation_expires_at', '<=', $now->copy()->addMinutes(10))
+            ->with('customer')
+            ->get();
+        $sent = 0;
+
+        foreach ($participants as $participant) {
+            $alreadySent = Notification::query()
+                ->where('user_id', $participant->customer->user_id)
+                ->where('pool_id', $participant->pool_id)
+                ->where('notification_type', 'RESERVATION_EXPIRING')
+                ->where('created_at', '>=', $participant->joined_at)
+                ->exists();
+
+            if ($alreadySent) {
+                continue;
+            }
+
+            Notification::query()->create([
+                'user_id' => $participant->customer->user_id,
+                'pool_id' => $participant->pool_id,
+                'title' => 'Reservasi Segera Berakhir',
+                'message' => 'Selesaikan pembayaran dalam 10 menit agar reservasi pool Anda tidak kedaluwarsa.',
+                'notification_type' => 'RESERVATION_EXPIRING',
+            ]);
+            $sent++;
+        }
+
+        return $sent;
     }
 }

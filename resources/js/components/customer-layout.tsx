@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { Bell, ChevronDown, LogOut, ShoppingBasket } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
@@ -8,7 +8,7 @@ import {
 } from '@/config/customer-navigation';
 import { cn } from '@/lib/utils';
 import { home, logout } from '@/routes';
-import { index as notificationsIndex } from '@/routes/customer/notifications';
+import { index as notificationsIndex, read as readNotification } from '@/routes/customer/notifications';
 
 interface CustomerLayoutProps {
     title?: string;
@@ -167,11 +167,18 @@ export function CustomerLayout({
     children,
 }: CustomerLayoutProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isNotificationOpen, setIsNotificationOpen] = useState(false);
     const menuContainerRef = useRef<HTMLDivElement>(null);
+    const notificationContainerRef = useRef<HTMLDivElement>(null);
+    const notificationButtonRef = useRef<HTMLButtonElement>(null);
     const { url, props } = usePage();
 
     const activePath = normalizePath(url);
     const user = props.auth.user;
+    const recentNotifications = props.recentNotifications;
+    const unreadNotificationCount = props.unreadNotificationsCount
+        ?? notificationCount
+        ?? props.auth.unreadNotificationsCount;
     const userName = user?.name ?? 'Customer';
     const userEmail = user?.email ?? '';
     const userAvatar =
@@ -208,6 +215,59 @@ export function CustomerLayout({
             document.removeEventListener('keydown', handleKeyDown);
         };
     }, [isMenuOpen]);
+
+    useEffect(() => {
+        if (!isNotificationOpen) {
+            return;
+        }
+
+        const handlePointerDown = (event: MouseEvent): void => {
+            if (
+                notificationContainerRef.current &&
+                !notificationContainerRef.current.contains(event.target as Node)
+            ) {
+                setIsNotificationOpen(false);
+                notificationButtonRef.current?.focus();
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent): void => {
+            if (event.key === 'Escape') {
+                setIsNotificationOpen(false);
+                notificationButtonRef.current?.focus();
+            }
+        };
+
+        document.addEventListener('mousedown', handlePointerDown);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handlePointerDown);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isNotificationOpen]);
+
+    const openNotification = (notificationId: string, url: string | null, isRead: boolean): void => {
+        setIsNotificationOpen(false);
+
+        if (!url) {
+            if (!isRead) {
+                router.patch(readNotification.url(notificationId), {}, { preserveScroll: true });
+            }
+
+            return;
+        }
+
+        if (isRead) {
+            router.visit(url);
+
+            return;
+        }
+
+        router.patch(readNotification.url(notificationId), {}, {
+            preserveScroll: true,
+            onSuccess: () => router.visit(url),
+        });
+    };
 
     return (
         <div className="flex min-h-screen flex-col bg-warm-cream font-body text-warm-brown antialiased">
@@ -273,22 +333,82 @@ export function CustomerLayout({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                        <Link
-                            href={notificationsIndex.url()}
-                            aria-label={`Notifikasi (${notificationCount} belum dibaca)`}
-                            className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:size-10"
-                        >
-                            <Bell
-                                className="size-4 sm:size-5"
-                                aria-hidden="true"
-                            />
-
-                            {notificationCount > 0 ? (
-                                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums sm:h-5 sm:min-w-5">
-                                    {notificationCount}
-                                </span>
+                        <div ref={notificationContainerRef} className="relative">
+                            <Link
+                                href={notificationsIndex.url()}
+                                aria-label={`Notifikasi (${unreadNotificationCount} belum dibaca)`}
+                                className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber md:hidden sm:size-10"
+                            >
+                                <Bell className="size-4 sm:size-5" aria-hidden="true" />
+                                {unreadNotificationCount > 0 ? (
+                                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums sm:h-5 sm:min-w-5">
+                                        {unreadNotificationCount}
+                                    </span>
+                                ) : null}
+                            </Link>
+                            <button
+                                ref={notificationButtonRef}
+                                type="button"
+                                aria-label={`Notifikasi (${unreadNotificationCount} belum dibaca)`}
+                                aria-haspopup="dialog"
+                                aria-expanded={isNotificationOpen}
+                                onClick={() => setIsNotificationOpen((open) => !open)}
+                                className="relative hidden size-9 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber md:flex sm:size-10"
+                            >
+                                <Bell className="size-4 sm:size-5" aria-hidden="true" />
+                                {unreadNotificationCount > 0 ? (
+                                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums sm:h-5 sm:min-w-5">
+                                        {unreadNotificationCount}
+                                    </span>
+                                ) : null}
+                            </button>
+                            {isNotificationOpen ? (
+                                <section
+                                    role="dialog"
+                                    aria-label="Notifikasi terbaru"
+                                    className="absolute right-0 z-40 mt-2 hidden w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-card-border bg-light-surface-container-lowest shadow-lg md:block"
+                                >
+                                    <div className="flex items-center justify-between border-b border-card-border bg-pale-cream px-4 py-3">
+                                        <h2 className="font-headline text-title-md text-warm-brown">Notifikasi Terbaru</h2>
+                                        <span className="font-body text-label-sm tabular-nums text-pool-red">
+                                            {unreadNotificationCount} belum dibaca
+                                        </span>
+                                    </div>
+                                    {recentNotifications.length > 0 ? (
+                                        <ul className="divide-y divide-card-border">
+                                            {recentNotifications.map((notification) => (
+                                                <li key={notification.id}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openNotification(notification.id, notification.url, notification.isRead)}
+                                                        className={`flex w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-harvest-amber ${notification.isRead ? 'bg-light-surface-container-lowest' : 'bg-pale-cream'}`}
+                                                    >
+                                                        {!notification.isRead ? (
+                                                            <span className="mt-1 size-2 shrink-0 rounded-full bg-harvest-amber" aria-hidden="true" />
+                                                        ) : null}
+                                                        <span className="flex min-w-0 flex-col gap-0.5">
+                                                            <span className="font-body text-label-lg text-warm-brown">{notification.title}</span>
+                                                            <span className="line-clamp-2 font-body text-body-sm text-light-on-surface-variant">{notification.message}</span>
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <p className="px-4 py-6 text-center font-body text-body-sm text-light-on-surface-variant">
+                                            Belum ada notifikasi.
+                                        </p>
+                                    )}
+                                    <Link
+                                        href={notificationsIndex.url()}
+                                        onClick={() => setIsNotificationOpen(false)}
+                                        className="block border-t border-card-border bg-pale-cream px-4 py-3 text-center font-body text-label-lg text-amber-hover hover:underline"
+                                    >
+                                        Lihat semua notifikasi
+                                    </Link>
+                                </section>
                             ) : null}
-                        </Link>
+                        </div>
 
                         <div ref={menuContainerRef} className="relative">
                             <button

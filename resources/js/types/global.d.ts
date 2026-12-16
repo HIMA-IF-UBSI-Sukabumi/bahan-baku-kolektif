@@ -1,4 +1,4 @@
-import type { Auth } from '@/types/auth';
+import type { Auth, NotificationPreview } from '@/types/auth';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -11,6 +11,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            unreadNotificationsCount: number;
+            recentNotifications: NotificationPreview[];
             flash: {
                 success: string | null;
                 info: string | null;
