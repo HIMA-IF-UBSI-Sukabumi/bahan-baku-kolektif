@@ -127,7 +127,8 @@ final class SupplierNotificationService
                         'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED' => 'check-circle',
                         'PAYMENT_FAILED', 'PAYMENT_CANCELLED', 'DELIVERY_FAILED' => 'alert-circle',
                         'PAYMENT_EXPIRED', 'PAYMENT_PENDING', 'RESERVATION_EXPIRING',
-                        'POOL_DEADLINE_REACHED', 'POOL_EXTENSION_REQUIRED' => 'clock',
+                        'POOL_DEADLINE_REACHED', 'POOL_EXTENSION_REQUIRED',
+                        'RETRY_DEADLINE_EXPIRED' => 'clock',
                         'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'truck',
                         'REFUND_CREATED', 'REFUND_COMPLETED', 'PAYOUT_PAID', 'PAYOUT_FAILED' => 'wallet',
                         default => 'layers',
@@ -135,7 +136,7 @@ final class SupplierNotificationService
                     'tone' => match ($type) {
                         'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED', 'REFUND_COMPLETED' => 'green',
                         'PAYMENT_FAILED', 'PAYMENT_CANCELLED', 'DELIVERY_FAILED',
-                        'POOL_DEADLINE_REACHED', 'PAYOUT_FAILED' => 'red',
+                        'POOL_DEADLINE_REACHED', 'PAYOUT_FAILED', 'RETRY_DEADLINE_EXPIRED' => 'red',
                         'PAYOUT_PAID' => 'green',
                         'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'blue',
                         default => 'amber',
@@ -158,6 +159,7 @@ final class SupplierNotificationService
     {
         if (in_array($type, [
             'DELIVERY_FAILED', 'DELIVERY_SHIPPED', 'DELIVERY_DELIVERED', 'RETRY_APPROVED',
+            'RETRY_DEADLINE_EXPIRED',
         ], true)) {
             return 'shipping';
         }
@@ -175,6 +177,7 @@ final class SupplierNotificationService
         return match ($category) {
             'shipping' => [
                 'DELIVERY_FAILED', 'DELIVERY_SHIPPED', 'DELIVERY_DELIVERED', 'RETRY_APPROVED',
+                'RETRY_DEADLINE_EXPIRED',
             ],
             'refund' => ['REFUND_CREATED', 'REFUND_COMPLETED'],
             default => [
@@ -195,7 +198,9 @@ final class SupplierNotificationService
 
     private function targetUrl(string $type, ?string $poolId): string
     {
-        if (in_array($type, ['DELIVERY_FAILED', 'RETRY_APPROVED'], true)) {
+        if (in_array($type, [
+            'DELIVERY_FAILED', 'RETRY_APPROVED', 'RETRY_DEADLINE_EXPIRED',
+        ], true)) {
             return route('supplier.retry-decisions.index');
         }
 
@@ -227,7 +232,9 @@ final class SupplierNotificationService
     {
         $url = $this->targetUrl($type, $poolId);
 
-        if (in_array($type, ['DELIVERY_FAILED', 'RETRY_APPROVED'], true)) {
+        if (in_array($type, [
+            'DELIVERY_FAILED', 'RETRY_APPROVED', 'RETRY_DEADLINE_EXPIRED',
+        ], true)) {
             return ['label' => 'Lihat Keputusan', 'url' => $url, 'tone' => 'red'];
         }
 

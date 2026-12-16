@@ -16,6 +16,20 @@ export interface PreviousDelivery {
     attemptNumber: number;
 }
 
+export interface RetryDecisionSnapshot {
+    failedAt: string | null;
+    deadline: string | null;
+    supplierDecision: 'PENDING' | 'APPROVED' | 'REJECTED';
+    customerDecision: 'PENDING' | 'APPROVED' | 'REJECTED';
+    canDecide: boolean;
+    refund: {
+        code: string;
+        amount: string;
+        status: string;
+    } | null;
+    retryDeliveryId: string | null;
+}
+
 export interface DeliveryDetail {
     id: string;
     orderCode: string;
@@ -35,6 +49,7 @@ export interface DeliveryDetail {
     supplierShippingAmount: string;
     customerShippingAmount: string;
     previousDelivery: PreviousDelivery | null;
+    retryDecision: RetryDecisionSnapshot;
 }
 
 export interface TrackingHistoryItem {

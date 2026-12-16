@@ -429,6 +429,26 @@ class DeliveryAndRefundService
                     return;
                 }
 
+                $deadlineExpired = $lockedDelivery->retry_decision_deadline !== null
+                    && $lockedDelivery->retry_decision_deadline->isPast();
+                $explicitlyRejected = $lockedDelivery->customer_retry_rejected_at !== null
+                    || $lockedDelivery->supplier_retry_rejected_at !== null;
+
+                if ($deadlineExpired && ! $explicitlyRejected) {
+                    $lockedDelivery->loadMissing('participant.pool.product.supplier');
+                    $identifier = $lockedDelivery->tracking_number ?: $lockedDelivery->id;
+
+                    Notification::query()->firstOrCreate([
+                        'user_id' => $lockedDelivery->participant->pool->product->supplier->user_id,
+                        'pool_id' => $lockedDelivery->participant->pool_id,
+                        'notification_type' => 'RETRY_DEADLINE_EXPIRED',
+                        'title' => 'Batas Waktu Kirim Ulang Habis — '.$identifier,
+                    ], [
+                        'message' => 'Keputusan kirim ulang untuk pengiriman '.$identifier
+                            .' telah melewati batas 24 jam. Refund otomatis diproses.',
+                    ]);
+                }
+
                 if ($this->createRefundForFailedDelivery($lockedDelivery)) {
                     $processed++;
                 }
