@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'pool_id',
     'title',
     'message',
-    'notification_type',
+    'notification_type', /* example: POOL_MOQ_REACHED, DELIVERY_FAILED, REFUND_COMPLETED. */
     'is_read',
     'read_at',
 ])]

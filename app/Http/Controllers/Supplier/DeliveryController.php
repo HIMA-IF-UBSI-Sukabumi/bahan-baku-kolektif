@@ -188,6 +188,7 @@ class DeliveryController extends SupplierController
                 'participant.pool.couriers:id,courier_name,courier_type',
                 'courier:id,courier_name,courier_type',
                 'previousDelivery:id,tracking_number,delivery_status,attempt_number',
+                'refund:id,failed_delivery_id,refund_code,refund_amount,refund_status',
                 'trackingHistory' => fn ($query) => $query->orderBy('created_at'),
             ])
             ->findOrFail($delivery);
@@ -239,6 +240,18 @@ class DeliveryController extends SupplierController
             default => [],
         };
 
+        $supplierDecision = $ownedDelivery->supplierRetryDecision();
+        $customerDecision = $ownedDelivery->customer_retry_approved_at !== null
+            ? 'APPROVED'
+            : ($ownedDelivery->customer_retry_rejected_at !== null
+                ? 'REJECTED'
+                : 'PENDING');
+        $deadline = $ownedDelivery->retry_decision_deadline;
+        $refund = $ownedDelivery->refund;
+        $retryDeliveryId = Delivery::query()
+            ->where('previous_delivery_id', $ownedDelivery->id)
+            ->value('id');
+
         return Inertia::render('supplier/deliveries/show', [
             'title' => 'Detail Pengiriman & Tandai Gagal',
             'businessName' => $supplier->business_name,
@@ -273,6 +286,21 @@ class DeliveryController extends SupplierController
                     'status' => $ownedDelivery->previousDelivery->delivery_status->value,
                     'attemptNumber' => $ownedDelivery->previousDelivery->attempt_number,
                 ] : null,
+                'retryDecision' => [
+                    'failedAt' => $ownedDelivery->failed_at?->toIso8601String() ?? null,
+                    'deadline' => $deadline?->toIso8601String() ?? null,
+                    'supplierDecision' => $supplierDecision,
+                    'customerDecision' => $customerDecision,
+                    'canDecide' => $supplierDecision === 'PENDING'
+                        && $deadline !== null
+                        && $deadline->isFuture(),
+                    'refund' => $refund === null ? null : [
+                        'code' => $refund->refund_code,
+                        'amount' => (string) $refund->refund_amount,
+                        'status' => $refund->getRawOriginal('refund_status'),
+                    ],
+                    'retryDeliveryId' => $retryDeliveryId,
+                ],
             ],
             'trackingHistory' => $trackingHistory,
         ]);

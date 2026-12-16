@@ -22,6 +22,7 @@ class RetryDecisionController extends Controller
         $supplier = $this->supplier($request);
         $filters = $request->validate([
             'tab' => ['nullable', Rule::in(['pending', 'history'])],
+            'delivery' => ['nullable', 'uuid'],
         ]);
 
         $base = Delivery::query()
@@ -52,6 +53,11 @@ class RetryDecisionController extends Controller
                 })
             : $pendingQuery;
 
+        $query->when(
+            $filters['delivery'] ?? null,
+            fn (Builder $builder, string $deliveryId) => $builder->whereKey($deliveryId),
+        );
+
         $deliveries = $query
             ->with([
                 'participant.customer:id,full_name',
@@ -72,7 +78,10 @@ class RetryDecisionController extends Controller
             'deliveries' => $deliveries,
             'pendingCount' => $pendingCount,
             'historyCount' => $historyCount,
-            'filters' => ['tab' => $tab],
+            'filters' => [
+                'tab' => $tab,
+                'delivery' => $filters['delivery'] ?? null,
+            ],
         ]);
     }
 

@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Models\Notification;
 use App\Models\User;
 use App\Services\CustomerNotificationService;
+use App\Services\SupplierNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
@@ -57,15 +58,26 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user instanceof User ? $this->userData($user) : null,
                 'unreadNotificationsCount' => $getUnreadCount,
             ],
-            'unreadNotificationsCount' => fn (): int => $user instanceof User && $user->role === UserRole::Customer
-                ? $getUnreadCount()
-                : 0,
-            'recentNotifications' => fn (): array => $user instanceof User && $user->role === UserRole::Customer
-                ? app(CustomerNotificationService::class)->recentNotifications($user)
-                : [],
+            'unreadNotificationsCount' => fn (): int => $user instanceof User
+                && in_array($user->role, [UserRole::Customer, UserRole::Supplier], true)
+                    ? $getUnreadCount()
+                    : 0,
+            'recentNotifications' => function () use ($user): array {
+                if (! $user instanceof User) {
+                    return [];
+                }
+
+                return match ($user->role) {
+                    UserRole::Customer => app(CustomerNotificationService::class)
+                        ->recentNotifications($user),
+                    UserRole::Supplier => app(SupplierNotificationService::class)
+                        ->recentNotifications($user),
+                    default => [],
+                };
+            },
             'flash' => [
                 'success' => function () use ($request): ?string {
                     $success = $request->session()->get('success');

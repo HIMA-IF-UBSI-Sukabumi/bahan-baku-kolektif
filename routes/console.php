@@ -2,6 +2,7 @@
 
 use App\Services\DeliveryAndRefundService;
 use App\Services\PoolReservationService;
+use App\Services\SupplierPoolService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
@@ -25,7 +26,13 @@ Artisan::command('app:process-refunds', function (DeliveryAndRefundService $serv
     $this->info("Completed {$count} refund(s).");
 })->purpose('Complete simulated processing refunds');
 
+Artisan::command('app:notify-pool-deadlines', function (SupplierPoolService $service): void {
+    $count = $service->notifyDeadlineReached();
+    $this->info("Notified {$count} pool deadline(s).");
+})->purpose('Notify suppliers about reached pool deadlines and 24h extension window');
+
 Schedule::command('app:expire-reservations')->everyMinute();
 Schedule::command('app:send-reservation-reminders')->everyMinute()->withoutOverlapping();
 Schedule::command('app:process-delivery-retries-and-refunds')->everyFiveMinutes();
 Schedule::command('app:process-refunds')->everyMinute()->withoutOverlapping();
+Schedule::command('app:notify-pool-deadlines')->everyFifteenMinutes()->withoutOverlapping();

@@ -1,7 +1,9 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
     Bell,
+    BriefcaseBusiness,
+    ChevronDown,
     Layers,
     LayoutDashboard,
     LogOut,
@@ -12,14 +14,19 @@ import {
     ShoppingBasket,
     Store,
     Truck,
+    User,
     Wallet,
     X,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { logout } from '@/routes';
 import supplier from '@/routes/supplier';
+import {
+    index as notificationsIndex,
+    read as readNotification,
+} from '@/routes/supplier/notifications';
 
 interface SupplierLayoutProps {
     title: string;
@@ -111,17 +118,6 @@ function initials(name: string): string {
         .slice(0, 2)
         .map((part) => part.charAt(0).toUpperCase())
         .join('');
-}
-
-function avatarSource(name: string, avatarUrl?: string | null): string {
-    if (avatarUrl) {
-        return avatarUrl;
-    }
-
-    const label = initials(name) || 'S';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FEF3C7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" font-weight="700" fill="#78350F">${label}</text></svg>`;
-
-    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 interface NavLinkProps {
@@ -243,15 +239,96 @@ export function SupplierLayout({
     hideMobileTitle = false,
     children,
 }: SupplierLayoutProps) {
-    const { url } = usePage();
+    const { url, props } = usePage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isAccountOpen, setIsAccountOpen] = useState(false);
+    const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+    const accountRef = useRef<HTMLDivElement>(null);
+    const notificationRef = useRef<HTMLDivElement>(null);
     const activePath = normalizePath(url);
     const items = navItems(retryDecisionCount);
-    const avatar = avatarSource(businessName, avatarUrl);
+    const user = props.auth.user;
+    const userName = user?.name ?? 'Supplier';
+    const userEmail = user?.email ?? '';
+    const userAvatar =
+        typeof user?.avatar_url === 'string' ? user.avatar_url : null;
+    const recentNotifications = props.recentNotifications ?? [];
+    const unreadCount =
+        props.auth.unreadNotificationsCount ?? unreadNotificationsCount;
+    const isProfileActive =
+        activePath === normalizePath(supplier.profile.show.url());
 
     useEffect(() => {
         setIsMenuOpen(false);
+        setIsAccountOpen(false);
+        setIsNotificationOpen(false);
     }, [url]);
+
+    useEffect(() => {
+        if (!isAccountOpen) {
+            return;
+        }
+
+        const handlePointerDown = (event: MouseEvent): void => {
+            if (
+                accountRef.current &&
+                !accountRef.current.contains(event.target as Node)
+            ) {
+                setIsAccountOpen(false);
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent): void => {
+            if (event.key === 'Escape') {
+                setIsAccountOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handlePointerDown);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handlePointerDown);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isAccountOpen]);
+
+    useEffect(() => {
+        if (!isNotificationOpen) {
+            return;
+        }
+
+        const handlePointerDown = (event: MouseEvent): void => {
+            if (
+                notificationRef.current &&
+                !notificationRef.current.contains(event.target as Node)
+            ) {
+                setIsNotificationOpen(false);
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent): void => {
+            if (event.key === 'Escape') {
+                setIsNotificationOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handlePointerDown);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handlePointerDown);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isNotificationOpen]);
+
+    const openNotification = (id: string, isRead: boolean): void => {
+        setIsNotificationOpen(false);
+
+        if (!isRead) {
+            router.patch(readNotification.url(id), undefined, {
+                preserveScroll: true,
+            });
+        }
+    };
 
     return (
         <div className="flex min-h-screen flex-col bg-warm-cream font-body text-warm-brown antialiased lg:flex-row">
@@ -310,31 +387,240 @@ export function SupplierLayout({
                                     compactMobileHeader && 'hidden lg:flex',
                                 )}
                             >
-                                <Link
-                                    href={supplier.notifications.index.url()}
-                                    aria-label={`Notifikasi (${unreadNotificationsCount} belum dibaca)`}
-                                    className="relative flex size-9 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber lg:size-10"
-                                >
-                                    <Bell
-                                        className="size-4 lg:size-5"
-                                        aria-hidden="true"
-                                    />
-                                    {unreadNotificationsCount > 0 ? (
-                                        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums lg:h-5 lg:min-w-5">
-                                            {unreadNotificationsCount}
-                                        </span>
-                                    ) : null}
-                                </Link>
+                                <div ref={notificationRef} className="relative">
+                                    <Link
+                                        href={notificationsIndex.url()}
+                                        aria-label={`Notifikasi (${unreadCount} belum dibaca)`}
+                                        className="relative flex size-9 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber md:hidden lg:size-10"
+                                    >
+                                        <Bell
+                                            className="size-4 lg:size-5"
+                                            aria-hidden="true"
+                                        />
+                                        {unreadCount > 0 ? (
+                                            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums lg:h-5 lg:min-w-5">
+                                                {unreadCount}
+                                            </span>
+                                        ) : null}
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        aria-label={`Notifikasi (${unreadCount} belum dibaca)`}
+                                        aria-haspopup="dialog"
+                                        aria-expanded={isNotificationOpen}
+                                        onClick={() =>
+                                            setIsNotificationOpen(
+                                                (open) => !open,
+                                            )
+                                        }
+                                        className="relative hidden size-9 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber md:flex lg:size-10"
+                                    >
+                                        <Bell
+                                            className="size-4 lg:size-5"
+                                            aria-hidden="true"
+                                        />
+                                        {unreadCount > 0 ? (
+                                            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pool-red px-1 font-body text-label-sm text-light-on-tertiary tabular-nums lg:h-5 lg:min-w-5">
+                                                {unreadCount}
+                                            </span>
+                                        ) : null}
+                                    </button>
 
-                                <div className="flex items-center gap-2.5 rounded-full border border-card-border bg-light-surface-container-lowest py-1 pr-3 pl-1.5">
-                                    <img
-                                        src={avatar}
-                                        alt={businessName}
-                                        className="size-7 shrink-0 rounded-full border border-card-border object-cover lg:size-7"
-                                    />
-                                    <span className="hidden truncate font-body text-label-lg text-warm-brown lg:block">
-                                        {businessName}
-                                    </span>
+                                    {isNotificationOpen ? (
+                                        <section
+                                            role="dialog"
+                                            aria-label="Notifikasi terbaru"
+                                            className="absolute right-0 z-40 mt-2 hidden w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-card-border bg-light-surface-container-lowest shadow-lg md:block"
+                                        >
+                                            <div className="flex items-center justify-between border-b border-card-border bg-pale-cream px-4 py-3">
+                                                <h2 className="font-headline text-title-md text-warm-brown">
+                                                    Notifikasi Terbaru
+                                                </h2>
+                                                <span className="font-body text-label-sm text-pool-red tabular-nums">
+                                                    {unreadCount} belum dibaca
+                                                </span>
+                                            </div>
+                                            {recentNotifications.length > 0 ? (
+                                                <ul className="divide-y divide-card-border">
+                                                    {recentNotifications.map(
+                                                        (notification) => (
+                                                            <li
+                                                                key={
+                                                                    notification.id
+                                                                }
+                                                            >
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() =>
+                                                                        openNotification(
+                                                                            notification.id,
+                                                                            notification.isRead,
+                                                                        )
+                                                                    }
+                                                                    className={cn(
+                                                                        'flex w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-pale-cream focus-visible:ring-2 focus-visible:ring-harvest-amber focus-visible:ring-inset',
+                                                                        notification.isRead
+                                                                            ? 'bg-light-surface-container-lowest'
+                                                                            : 'bg-pale-cream',
+                                                                    )}
+                                                                >
+                                                                    {!notification.isRead ? (
+                                                                        <span
+                                                                            className="mt-1 size-2 shrink-0 rounded-full bg-harvest-amber"
+                                                                            aria-hidden="true"
+                                                                        />
+                                                                    ) : null}
+                                                                    <span className="flex min-w-0 flex-col gap-0.5">
+                                                                        <span className="font-body text-label-lg text-warm-brown">
+                                                                            {
+                                                                                notification.title
+                                                                            }
+                                                                        </span>
+                                                                        <span className="line-clamp-2 font-body text-body-sm text-light-on-surface-variant">
+                                                                            {
+                                                                                notification.message
+                                                                            }
+                                                                        </span>
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                        ),
+                                                    )}
+                                                </ul>
+                                            ) : (
+                                                <p className="px-4 py-6 text-center font-body text-body-sm text-light-on-surface-variant">
+                                                    Belum ada notifikasi.
+                                                </p>
+                                            )}
+                                            <Link
+                                                href={notificationsIndex.url()}
+                                                onClick={() =>
+                                                    setIsNotificationOpen(false)
+                                                }
+                                                className="block border-t border-card-border bg-pale-cream px-4 py-3 text-center font-body text-label-lg text-amber-hover hover:underline"
+                                            >
+                                                Lihat semua notifikasi
+                                            </Link>
+                                        </section>
+                                    ) : null}
+                                </div>
+
+                                <div ref={accountRef} className="relative">
+                                    <button
+                                        type="button"
+                                        aria-haspopup="menu"
+                                        aria-expanded={isAccountOpen}
+                                        aria-label={`Menu Akun ${userName}`}
+                                        onClick={() =>
+                                            setIsAccountOpen((open) => !open)
+                                        }
+                                        className={cn(
+                                            'duration-state-change flex cursor-pointer items-center gap-1 rounded-full border p-1 transition-all ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:gap-2.5 sm:py-1 sm:pr-3 sm:pl-1.5',
+                                            isProfileActive
+                                                ? 'border-harvest-amber/50 bg-harvest-amber/15 ring-1 ring-harvest-amber/40'
+                                                : 'border-card-border bg-light-surface-container-lowest hover:bg-warm-cream',
+                                        )}
+                                    >
+                                        {userAvatar ? (
+                                            <img
+                                                src={userAvatar}
+                                                alt={userName}
+                                                className="size-7 shrink-0 rounded-full border border-card-border object-cover"
+                                            />
+                                        ) : (
+                                            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-primary-container font-body text-label-sm text-warm-brown">
+                                                {initials(userName)}
+                                            </span>
+                                        )}
+                                        <span className="hidden font-body text-label-lg whitespace-nowrap text-warm-brown sm:inline">
+                                            {userName}
+                                        </span>
+                                        <ChevronDown
+                                            className={cn(
+                                                'duration-state-change size-4 transition-transform ease-state-change',
+                                                isProfileActive
+                                                    ? 'text-harvest-amber'
+                                                    : 'text-warm-brown',
+                                                isAccountOpen && 'rotate-180',
+                                            )}
+                                            aria-hidden="true"
+                                        />
+                                    </button>
+
+                                    {isAccountOpen ? (
+                                        <div
+                                            role="menu"
+                                            aria-label="Menu Akun Supplier"
+                                            className="absolute right-0 z-40 mt-2 flex w-56 flex-col rounded-lg border border-card-border bg-light-surface-container-lowest py-1.5 shadow-md"
+                                        >
+                                            <div className="border-b border-card-border px-4 py-2">
+                                                <p className="truncate font-body text-label-lg text-warm-brown">
+                                                    {userName}
+                                                </p>
+                                                {userEmail ? (
+                                                    <p className="truncate font-body text-body-sm text-light-on-surface-variant">
+                                                        {userEmail}
+                                                    </p>
+                                                ) : null}
+                                            </div>
+
+                                            <div className="flex flex-col gap-0.5 px-1.5 pt-1">
+                                                <Link
+                                                    href={supplier.profile.show.url()}
+                                                    role="menuitem"
+                                                    onClick={() =>
+                                                        setIsAccountOpen(false)
+                                                    }
+                                                    className="flex items-center gap-2.5 rounded px-2.5 py-2 text-left font-body text-body-sm text-warm-brown hover:bg-pale-cream"
+                                                >
+                                                    <User
+                                                        className="size-4 text-warm-brown"
+                                                        aria-hidden="true"
+                                                    />
+                                                    Profil
+                                                </Link>
+                                                <Link
+                                                    href={supplier.profile.show.url(
+                                                        {
+                                                            query: {
+                                                                tab: 'business',
+                                                            },
+                                                        },
+                                                    )}
+                                                    role="menuitem"
+                                                    onClick={() =>
+                                                        setIsAccountOpen(false)
+                                                    }
+                                                    className="flex items-center gap-2.5 rounded px-2.5 py-2 text-left font-body text-body-sm text-warm-brown hover:bg-pale-cream"
+                                                >
+                                                    <BriefcaseBusiness
+                                                        className="size-4 text-warm-brown"
+                                                        aria-hidden="true"
+                                                    />
+                                                    Profil Business
+                                                </Link>
+                                            </div>
+
+                                            <div className="my-1 border-t border-card-border" />
+
+                                            <Link
+                                                href={logout.url()}
+                                                method="post"
+                                                as="button"
+                                                role="menuitem"
+                                                onClick={() =>
+                                                    setIsAccountOpen(false)
+                                                }
+                                                className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left font-body text-body-sm text-danger-red hover:bg-light-tertiary-container"
+                                            >
+                                                <LogOut
+                                                    className="size-4 text-danger-red"
+                                                    aria-hidden="true"
+                                                />
+                                                Keluar
+                                            </Link>
+                                        </div>
+                                    ) : null}
                                 </div>
                             </div>
                         </div>

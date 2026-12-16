@@ -13,6 +13,7 @@ use App\Models\Category;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Delivery;
+use App\Models\Notification;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\PoolParticipantTransaction;
@@ -221,6 +222,14 @@ it('membuat payout dengan kode harian dan idempoten per pool', function (): void
         ->and((float) $payout->amount)->toBe(1200000.0)
         ->and($payout->account_identifier_snapshot)->toBe('1234567890');
 
+    $success = Notification::query()
+        ->where('user_id', $user->id)
+        ->where('notification_type', 'PAYOUT_PAID')
+        ->firstOrFail();
+    expect($success->message)->toContain('PAY-')
+        ->and($success->message)->toContain('Pool Tepung Terigu')
+        ->and($success->message)->toContain('Rp 1.200.000');
+
     $this->actingAs($user)
         ->post(route('supplier.payouts.store'), [
             'pool_id' => $pool->id,
@@ -230,6 +239,70 @@ it('membuat payout dengan kode harian dan idempoten per pool', function (): void
         ->assertRedirect();
 
     expect(SupplierPayout::query()->count())->toBe(1);
+});
+
+it('membuat notifikasi payout gagal saat pool belum selesai', function (): void {
+    [$user, , $pool, , $verified] = payoutFixture();
+    $pool->update(['status' => PoolStatus::Open]);
+
+    $this->actingAs($user)
+        ->post(route('supplier.payouts.store'), [
+            'pool_id' => $pool->id,
+            'payout_account_id' => $verified->id,
+            'idempotency_key' => (string) Str::uuid(),
+        ])
+        ->assertSessionHasErrors('payout');
+
+    $failure = Notification::query()
+        ->where('user_id', $user->id)
+        ->where('notification_type', 'PAYOUT_FAILED')
+        ->firstOrFail();
+
+    expect($failure->message)->toContain('pool belum selesai');
+});
+
+it('membuat notifikasi payout gagal saat akun tidak valid', function (): void {
+    [$user, , $pool] = payoutFixture();
+    $missingAccount = (string) Str::uuid();
+
+    $this->actingAs($user)
+        ->post(route('supplier.payouts.store'), [
+            'pool_id' => $pool->id,
+            'payout_account_id' => $missingAccount,
+            'idempotency_key' => (string) Str::uuid(),
+        ])
+        ->assertSessionHasErrors('payout');
+
+    $failure = Notification::query()
+        ->where('user_id', $user->id)
+        ->where('notification_type', 'PAYOUT_FAILED')
+        ->firstOrFail();
+
+    expect($failure->message)->toContain('rekening tujuan');
+});
+
+it('membuat notifikasi payout gagal saat melebihi limit transfer', function (): void {
+    [$user, , $pool, $participant, $verified] = payoutFixture();
+    $participant->update([
+        'quantity' => 200,
+        'subtotal' => 60000000,
+        'total_amount' => 60020000,
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('supplier.payouts.store'), [
+            'pool_id' => $pool->id,
+            'payout_account_id' => $verified->id,
+            'idempotency_key' => (string) Str::uuid(),
+        ])
+        ->assertSessionHasErrors('payout');
+
+    $failure = Notification::query()
+        ->where('user_id', $user->id)
+        ->where('notification_type', 'PAYOUT_FAILED')
+        ->firstOrFail();
+
+    expect($failure->message)->toContain('melebihi limit transfer');
 });
 
 it('mengubah identifier mereset verifikasi dan menghapus akun secara soft delete', function (): void {

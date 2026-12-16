@@ -5,6 +5,7 @@ import supplier from '@/routes/supplier';
 import { SupplierLayout } from '../components/supplier-layout';
 import { CourierResiForm } from './components/courier-resi-form';
 import { FailDeliveryDialog } from './components/fail-delivery-dialog';
+import { RetryDecisionSection } from './components/retry-decision-section';
 import { ShippingCostCard } from './components/shipping-cost-card';
 import { StatusActions } from './components/status-actions';
 import { TrackingHistory } from './components/tracking-history';
@@ -91,6 +92,13 @@ export default function DeliveryShow({
                             delivery={delivery}
                             onFail={() => setFailOpen(true)}
                         />
+
+                        {delivery.status === 'FAILED' ? (
+                            <RetryDecisionSection
+                                deliveryId={delivery.id}
+                                retry={delivery.retryDecision}
+                            />
+                        ) : null}
 
                         <TrackingHistory items={trackingHistory} />
                         <TrackingUpdateForm deliveryId={delivery.id} />

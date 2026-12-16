@@ -26,7 +26,8 @@ use App\Http\Controllers\Supplier\PayoutController as SupplierPayoutController;
 use App\Http\Controllers\Supplier\PoolController as SupplierPoolController;
 use App\Http\Controllers\Supplier\ProductController as SupplierProductController;
 use App\Http\Controllers\Supplier\RetryDecisionController as SupplierRetryDecisionController;
-use App\Http\Controllers\Supplier\SupplierAreaController;
+use App\Http\Controllers\Supplier\SupplierAccountController;
+use App\Http\Controllers\Supplier\SupplierNotificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingPageController::class)->name('home');
@@ -165,8 +166,18 @@ Route::prefix('supplier')
         Route::get('/dashboard', SupplierDashboardController::class)
             ->name('dashboard');
 
-        Route::get('/profile', [SupplierAreaController::class, 'profile'])
+        Route::get('/profile', [SupplierAccountController::class, 'profile'])
             ->name('profile.show');
+        Route::put('/profile', [SupplierAccountController::class, 'updateProfile'])
+            ->name('profile.update');
+        Route::put('/profile/business', [SupplierAccountController::class, 'updateBusinessProfile'])
+            ->name('profile.business.update');
+        Route::post('/profile/photo', [SupplierAccountController::class, 'updatePhoto'])
+            ->name('profile.photo.update');
+        Route::post('/profile/banner', [SupplierAccountController::class, 'updateBanner'])
+            ->name('profile.banner.update');
+        Route::put('/profile/password', [SupplierAccountController::class, 'updatePassword'])
+            ->name('profile.password.update');
 
         Route::get('/products', [SupplierProductController::class, 'index'])
             ->name('products.index');
@@ -247,8 +258,12 @@ Route::prefix('supplier')
         Route::patch('/payout-accounts/{payoutAccount}/default', [SupplierPayoutController::class, 'setDefaultAccount'])
             ->name('payout-accounts.set-default');
 
-        Route::get('/notifications', [SupplierAreaController::class, 'notificationsIndex'])
+        Route::get('/notifications', [SupplierNotificationController::class, 'index'])
             ->name('notifications.index');
+        Route::patch('/notifications/read-all', [SupplierNotificationController::class, 'readAll'])
+            ->name('notifications.read-all');
+        Route::patch('/notifications/{notification}/read', [SupplierNotificationController::class, 'read'])
+            ->name('notifications.read');
     });
 
 Route::prefix('admin')

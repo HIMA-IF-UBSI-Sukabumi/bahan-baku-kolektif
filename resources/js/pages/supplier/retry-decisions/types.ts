@@ -62,6 +62,7 @@ export interface PaginatedRetryDecisions {
 
 export interface RetryDecisionFilters {
     tab: 'pending' | 'history';
+    delivery: string | null;
 }
 
 export interface RetryDecisionsIndexProps {
