@@ -60,8 +60,8 @@ export function LandingFooter({ appName }: LandingFooterProps) {
                     <h3 className="font-body text-label-lg text-on-warm-brown">
                         Kontak
                     </h3>
-                    <p className="font-body text-body-sm text-pale-cream">
-                        halo@bahanbakukolektif.id
+                    <p className="font-body text-body-sm text-pale-cream overflow-auto whitespace-nowrap">
+                        admin@bahanbakukolektif.id
                     </p>
                     <p className="font-body text-body-sm text-pale-cream tabular-nums">
                         <span className="lg:hidden">+62 811-2345-6789</span>
