@@ -145,6 +145,17 @@ class DeliveryAndRefundService
                 'description' => 'Delivery created.',
             ]);
 
+            if ($previousDelivery !== null) {
+                $lockedParticipant->loadMissing('customer');
+                Notification::query()->create([
+                    'user_id' => $lockedParticipant->customer->user_id,
+                    'pool_id' => $lockedParticipant->pool_id,
+                    'title' => 'Pengiriman Ulang Disetujui',
+                    'message' => 'Pengiriman ulang pesanan Anda telah disetujui dan sedang dipersiapkan.',
+                    'notification_type' => 'RETRY_APPROVED',
+                ]);
+            }
+
             $lockedParticipant->update(['status' => ParticipantStatus::Fulfilling]);
 
             if ($pool->status === PoolStatus::Locked) {
@@ -183,6 +194,20 @@ class DeliveryAndRefundService
 
             $updates = ['delivery_status' => $status];
 
+            if (
+                in_array($status, [DeliveryStatus::Shipped, DeliveryStatus::InTransit], true)
+                && $currentProgress !== null
+                && $currentProgress < 2
+            ) {
+                Notification::query()->create([
+                    'user_id' => $lockedDelivery->participant->customer->user_id,
+                    'pool_id' => $lockedDelivery->participant->pool_id,
+                    'title' => 'Pesanan Telah Dikirim',
+                    'message' => 'Pesanan Anda telah diserahkan kepada kurir dan sedang dalam perjalanan.',
+                    'notification_type' => 'DELIVERY_SHIPPED',
+                ]);
+            }
+
             if ($status === DeliveryStatus::Shipped && ! $lockedDelivery->shipped_at) {
                 $updates['shipped_at'] = now();
             }
@@ -197,7 +222,7 @@ class DeliveryAndRefundService
                     'pool_id' => $pool->id,
                     'title' => 'Pesanan Diterima',
                     'message' => 'Pesanan Anda telah diterima. Bagikan pengalaman Anda dengan menulis ulasan.',
-                    'notification_type' => 'ORDER_RECEIVED',
+                    'notification_type' => 'DELIVERY_DELIVERED',
                 ]);
             }
 
@@ -488,6 +513,14 @@ class DeliveryAndRefundService
         }
 
         $participant->update(['status' => ParticipantStatus::RefundPending]);
+        $participant->loadMissing('customer');
+        Notification::query()->create([
+            'user_id' => $participant->customer->user_id,
+            'pool_id' => $participant->pool_id,
+            'title' => 'Refund Sedang Diproses',
+            'message' => 'Permintaan refund untuk pesanan Anda telah dibuat dan sedang diproses.',
+            'notification_type' => 'REFUND_CREATED',
+        ]);
 
         return true;
     }

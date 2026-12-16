@@ -10,6 +10,11 @@ Artisan::command('app:expire-reservations', function (PoolReservationService $se
     $this->info("Expired {$count} reservation(s).");
 })->purpose('Expire unpaid pool reservations and release quota');
 
+Artisan::command('app:send-reservation-reminders', function (PoolReservationService $service): void {
+    $count = $service->sendReservationReminders();
+    $this->info("Sent {$count} reservation reminder(s).");
+})->purpose('Notify customers when a pending pool reservation is about to expire');
+
 Artisan::command('app:process-delivery-retries-and-refunds', function (DeliveryAndRefundService $service): void {
     $count = $service->processRetriesAndRefunds();
     $this->info("Processed {$count} refund(s).");
@@ -21,5 +26,6 @@ Artisan::command('app:process-refunds', function (DeliveryAndRefundService $serv
 })->purpose('Complete simulated processing refunds');
 
 Schedule::command('app:expire-reservations')->everyMinute();
+Schedule::command('app:send-reservation-reminders')->everyMinute()->withoutOverlapping();
 Schedule::command('app:process-delivery-retries-and-refunds')->everyFiveMinutes();
 Schedule::command('app:process-refunds')->everyMinute()->withoutOverlapping();

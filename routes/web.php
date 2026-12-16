@@ -78,6 +78,14 @@ Route::get('/customer/notifications', [CustomerNotificationController::class, 'i
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.notifications.index');
 
+Route::patch('/customer/notifications/read-all', [CustomerNotificationController::class, 'readAll'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.notifications.read-all');
+
+Route::patch('/customer/notifications/{notification}/read', [CustomerNotificationController::class, 'read'])
+    ->middleware(['auth', 'role:CUSTOMER'])
+    ->name('customer.notifications.read');
+
 Route::get('/customer/orders/{participant}', [CustomerOrderController::class, 'show'])
     ->middleware(['auth', 'role:CUSTOMER'])
     ->name('customer.orders.show');

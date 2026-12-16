@@ -15,3 +15,11 @@ export type Auth = {
     user: User | null;
     unreadNotificationsCount: number;
 };
+
+export type NotificationPreview = {
+    id: string;
+    title: string;
+    message: string;
+    isRead: boolean;
+    url: string | null;
+};

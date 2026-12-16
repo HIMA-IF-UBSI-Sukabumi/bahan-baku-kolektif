@@ -484,16 +484,16 @@ test('delivery acceptance creates a customer notification with a review action',
 
     expect($notification->user_id)->toBe($user->id)
         ->and($notification->pool_id)->toBe($participant->pool_id)
-        ->and($notification->notification_type)->toBe('ORDER_RECEIVED');
+        ->and($notification->notification_type)->toBe('DELIVERY_DELIVERED');
 
     $this->actingAs($user)
         ->get(route('customer.notifications.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('customer/notifications/index')
-            ->where('notifications.0.title', 'Pesanan Diterima')
-            ->where('notifications.0.actionLabel', 'Tulis Ulasan')
-            ->where('notifications.0.actionUrl', route('customer.orders.review', $participant))
+            ->where('notifications.data.0.title', 'Pesanan Diterima')
+            ->where('notifications.data.0.cta.label', 'Tulis Ulasan')
+            ->where('notifications.data.0.cta.url', route('customer.orders.review', $participant))
             ->where('notificationCount', 1));
 });
 
@@ -507,7 +507,7 @@ test('customer notifications do not expose another customers records', function 
         'pool_id' => $pool->id,
         'title' => 'Pesanan Diterima',
         'message' => 'Pesanan sudah diterima.',
-        'notification_type' => 'ORDER_RECEIVED',
+        'notification_type' => 'DELIVERY_DELIVERED',
     ]);
 
     $this->actingAs($user)
@@ -515,5 +515,5 @@ test('customer notifications do not expose another customers records', function 
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('customer/notifications/index')
-            ->has('notifications', 0));
+            ->has('notifications.data', 0));
 });
