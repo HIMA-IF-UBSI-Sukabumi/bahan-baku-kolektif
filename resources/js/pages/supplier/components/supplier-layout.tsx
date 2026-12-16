@@ -250,6 +250,8 @@ export function SupplierLayout({
     const user = props.auth.user;
     const userName = user?.name ?? 'Supplier';
     const userEmail = user?.email ?? '';
+    const userAvatar =
+        typeof user?.avatar_url === 'string' ? user.avatar_url : null;
     const recentNotifications = props.recentNotifications ?? [];
     const unreadCount =
         props.auth.unreadNotificationsCount ?? unreadNotificationsCount;
@@ -519,9 +521,17 @@ export function SupplierLayout({
                                                 : 'border-card-border bg-light-surface-container-lowest hover:bg-warm-cream',
                                         )}
                                     >
-                                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-primary-container font-body text-label-sm text-warm-brown">
-                                            {initials(userName)}
-                                        </span>
+                                        {userAvatar ? (
+                                            <img
+                                                src={userAvatar}
+                                                alt={userName}
+                                                className="size-7 shrink-0 rounded-full border border-card-border object-cover"
+                                            />
+                                        ) : (
+                                            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-card-border bg-light-primary-container font-body text-label-sm text-warm-brown">
+                                                {initials(userName)}
+                                            </span>
+                                        )}
                                         <span className="hidden font-body text-label-lg whitespace-nowrap text-warm-brown sm:inline">
                                             {userName}
                                         </span>
