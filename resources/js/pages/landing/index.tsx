@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import { index as poolsIndex } from '@/routes/customer/pools';
 import supplier from '@/routes/supplier';
+import type { PoolCardItem } from '@/pages/customer/pools/types';
 import type { Auth } from '@/types';
 import { ActivePoolsSection } from './components/active-pools-section';
 import { BenefitsSection } from './components/benefits-section';
@@ -16,10 +17,16 @@ import { TestimonialsFaqSection } from './components/testimonials-faq-section';
 interface LandingProps {
     appName: string;
     summary: LandingSummary;
+    activePools: PoolCardItem[];
     auth?: Auth;
 }
 
-export default function Landing({ appName, summary, auth }: LandingProps) {
+export default function Landing({
+    appName,
+    summary,
+    activePools,
+    auth,
+}: LandingProps) {
     const isAuthenticated = Boolean(auth?.user);
     const role = auth?.user?.role;
     const authenticatedHref =
@@ -46,8 +53,8 @@ export default function Landing({ appName, summary, auth }: LandingProps) {
                 <StatsStrip summary={summary} />
                 <HowItWorksSection />
                 <ActivePoolsSection
+                    activePools={activePools}
                     isAuthenticated={isAuthenticated}
-
                     authenticatedHref={authenticatedHref}
                 />
                 <BenefitsSection />
