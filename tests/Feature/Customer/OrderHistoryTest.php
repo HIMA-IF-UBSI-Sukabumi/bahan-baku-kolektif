@@ -20,6 +20,7 @@ use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -605,4 +606,34 @@ test('pending payment order without a transaction exposes a null transaction cod
             ->has('orders', 1)
             ->where('orders.0.transactionCode', null)
             ->where('orders.0.state', 'pending_payment'));
+});
+
+test('order history does not aggregate uuid primary keys when loading latest delivery and refund', function () {
+    [$user, $customer, $address] = createPesananCustomer();
+    $pool = createPesananPool();
+    $participant = createPesananParticipant($customer, $address, $pool, [
+        'status' => ParticipantStatus::RefundPending,
+    ]);
+    $transaction = createPesananTransaction($participant, 'TRX-UUID-AGGREGATE', 1, PaymentStatus::Paid);
+    $delivery = createPesananDelivery($participant, ['delivery_status' => DeliveryStatus::Failed]);
+    createPesananRefund($participant, $transaction, $delivery);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $this->actingAs($user)
+        ->get(route('customer.orders.index'))
+        ->assertOk();
+
+    $queries = DB::getQueryLog();
+    DB::disableQueryLog();
+
+    $uuidAggregateQueries = collect($queries)
+        ->pluck('query')
+        ->filter(fn (string $sql): bool => (bool) preg_match(
+            '/\b(?:max|min)\s*\(\s*"(?:deliveries|refunds)"\."id"\s*\)/i',
+            $sql,
+        ));
+
+    expect($uuidAggregateQueries)->toBeEmpty();
 });

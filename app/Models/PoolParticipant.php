@@ -113,9 +113,14 @@ class PoolParticipant extends Model
         return $this->hasMany(Delivery::class);
     }
 
+    /** @return HasOne<Delivery, $this> */
     public function latestDelivery(): HasOne
     {
-        return $this->hasOne(Delivery::class)->latestOfMany('attempt_number');
+        // latestOfMany() emits MAX(uuid) in its subquery, which PostgreSQL
+        // cannot execute. Use an ordered hasOne instead.
+        return $this->hasOne(Delivery::class)
+            ->orderByDesc('attempt_number')
+            ->orderByDesc('created_at');
     }
 
     /** @return HasOne<Refund, $this> */
@@ -124,8 +129,13 @@ class PoolParticipant extends Model
         return $this->hasOne(Refund::class);
     }
 
+    /** @return HasOne<Refund, $this> */
     public function latestRefund(): HasOne
     {
-        return $this->hasOne(Refund::class)->latestOfMany('requested_at');
+        // latestOfMany() emits MAX(uuid) in its subquery, which PostgreSQL
+        // cannot execute. Use an ordered hasOne instead.
+        return $this->hasOne(Refund::class)
+            ->orderByDesc('requested_at')
+            ->orderByDesc('created_at');
     }
 }
