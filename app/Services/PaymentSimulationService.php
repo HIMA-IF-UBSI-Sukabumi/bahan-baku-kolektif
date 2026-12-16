@@ -94,12 +94,19 @@ class PaymentSimulationService
                     'payment_reference' => $reference,
                 ]);
 
-                $participant->loadMissing('customer');
+                $participant->loadMissing('customer', 'pool.product.supplier');
                 Notification::query()->create([
                     'user_id' => $participant->customer->user_id,
                     'pool_id' => $participant->pool_id,
                     'title' => 'Pembayaran Gagal',
                     'message' => 'Pembayaran pesanan Anda gagal. Silakan coba kembali melalui halaman pembayaran.',
+                    'notification_type' => 'PAYMENT_FAILED',
+                ]);
+                Notification::query()->create([
+                    'user_id' => $participant->pool->product->supplier->user_id,
+                    'pool_id' => $participant->pool_id,
+                    'title' => 'Pembayaran Peserta Gagal',
+                    'message' => 'Pembayaran peserta pool gagal. Kuota dapat dibatalkan otomatis.',
                     'notification_type' => 'PAYMENT_FAILED',
                 ]);
 
@@ -117,12 +124,19 @@ class PaymentSimulationService
                 'status' => ParticipantStatus::Paid,
             ]);
 
-            $participant->loadMissing('customer');
+            $participant->loadMissing('customer', 'pool.product.supplier');
             Notification::query()->create([
                 'user_id' => $participant->customer->user_id,
                 'pool_id' => $participant->pool_id,
                 'title' => 'Pembayaran Berhasil',
                 'message' => 'Pembayaran pesanan Anda berhasil diterima. Kami akan memberi kabar saat pesanan diproses.',
+                'notification_type' => 'PAYMENT_SUCCESS',
+            ]);
+            Notification::query()->create([
+                'user_id' => $participant->pool->product->supplier->user_id,
+                'pool_id' => $participant->pool_id,
+                'title' => 'Pembayaran Peserta Berhasil',
+                'message' => 'Peserta pool telah membayar. Pesanan siap diproses.',
                 'notification_type' => 'PAYMENT_SUCCESS',
             ]);
 

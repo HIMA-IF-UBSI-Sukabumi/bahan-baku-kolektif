@@ -146,9 +146,9 @@ it('menampilkan dan menandai notifikasi supplier', function (): void {
 
     $notification = Notification::query()->create([
         'user_id' => $user->id,
-        'title' => 'Payout Berhasil',
-        'message' => 'Dana sudah dicairkan.',
-        'notification_type' => 'PAYMENT_SUCCESS',
+        'title' => 'Pengiriman Gagal',
+        'message' => 'Pesanan gagal dikirim.',
+        'notification_type' => 'DELIVERY_FAILED',
         'is_read' => false,
     ]);
 
@@ -156,15 +156,39 @@ it('menampilkan dan menandai notifikasi supplier', function (): void {
         ->get(route('supplier.notifications.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('customer/notifications/index')
+            ->component('supplier/notifications/index')
             ->where('unreadCount', 1)
-            ->where('notifications.data.0.id', $notification->id));
+            ->where('notifications.data.0.id', $notification->id)
+            ->where('notifications.data.0.url', route('supplier.retry-decisions.index')));
 
     $this->actingAs($user)
         ->patch(route('supplier.notifications.read', $notification))
         ->assertRedirect();
 
     expect($notification->fresh()->is_read)->toBeTrue();
+});
+
+it('memetakan tipe notifikasi supplier ke halaman supplier', function (): void {
+    [$user] = supplierAccountFixture();
+
+    foreach (['DELIVERY_FAILED', 'DELIVERY_SHIPPED', 'REFUND_CREATED', 'POOL_MOQ_REACHED'] as $type) {
+        Notification::query()->create([
+            'user_id' => $user->id,
+            'title' => $type,
+            'message' => 'Notifikasi '.$type,
+            'notification_type' => $type,
+            'is_read' => true,
+        ]);
+    }
+
+    $this->actingAs($user)
+        ->get(route('supplier.notifications.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('notifications.data.0.url', route('supplier.pools.index'))
+            ->where('notifications.data.1.url', route('supplier.deliveries.index'))
+            ->where('notifications.data.2.url', route('supplier.deliveries.index'))
+            ->where('notifications.data.3.url', route('supplier.retry-decisions.index')));
 });
 
 it('menandai semua notifikasi supplier sebagai dibaca', function (): void {

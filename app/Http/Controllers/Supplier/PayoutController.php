@@ -9,9 +9,11 @@ use App\Enums\ParticipantStatus;
 use App\Enums\PayoutStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
+use App\Exceptions\PayoutRejectedException;
 use App\Http\Requests\Supplier\StorePayoutAccountRequest;
 use App\Http\Requests\Supplier\StorePayoutRequest;
 use App\Http\Requests\Supplier\UpdatePayoutAccountRequest;
+use App\Models\Notification;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\PoolParticipantTransaction;
@@ -19,6 +21,7 @@ use App\Models\Refund;
 use App\Models\Supplier;
 use App\Models\SupplierPayout;
 use App\Models\SupplierPayoutAccount;
+use App\Models\User;
 use App\Services\PayoutService;
 use Brick\Math\BigDecimal;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,7 +33,6 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
-use InvalidArgumentException;
 
 class PayoutController extends SupplierController
 {
@@ -146,24 +148,97 @@ class PayoutController extends SupplierController
         ]);
     }
 
-    public function store(StorePayoutRequest $request, PayoutService $service): RedirectResponse
-    {
+    public function store(
+        StorePayoutRequest $request,
+        PayoutService $service,
+    ): RedirectResponse {
+        $user = $request->user();
+        abort_unless($user instanceof User, 401);
+
         $supplier = $this->supplier($request);
         $data = $request->validated();
         $pool = $this->supplierPoolQuery($supplier)->findOrFail((string) $data['pool_id']);
-        $account = $supplier->payoutAccounts()
-            ->where('verification_status', VerificationStatus::Verified)
-            ->whereKey($data['payout_account_id'])
-            ->firstOrFail();
 
         try {
-            $payout = $service->createPoolPayout($pool, $account, $data['idempotency_key'] ?? null);
-        } catch (InvalidArgumentException $exception) {
-            throw ValidationException::withMessages(['payout' => $exception->getMessage()]);
+            $account = $supplier->payoutAccounts()
+                ->where('verification_status', VerificationStatus::Verified)
+                ->whereKey($data['payout_account_id'])
+                ->first();
+
+            if ($account === null) {
+                throw new PayoutRejectedException(
+                    'account_invalid',
+                    'Rekening payout tujuan tidak ditemukan atau belum terverifikasi.',
+                );
+            }
+
+            $payout = $service->createPoolPayout(
+                $pool,
+                $account,
+                $data['idempotency_key'] ?? null,
+            );
+        } catch (PayoutRejectedException $exception) {
+            Notification::query()->create([
+                'user_id' => $user->getKey(),
+                'pool_id' => $pool->id,
+                'title' => 'Payout Ditolak',
+                'message' => $this->rejectionReason($exception->reason),
+                'notification_type' => 'PAYOUT_FAILED',
+            ]);
+
+            throw ValidationException::withMessages([
+                'payout' => $exception->getMessage(),
+            ]);
+        }
+
+        if ($payout->wasRecentlyCreated) {
+            Notification::query()->create([
+                'user_id' => $user->getKey(),
+                'pool_id' => $pool->id,
+                'title' => 'Payout Berhasil',
+                'message' => sprintf(
+                    'Payout %s untuk pool "%s" sebesar %s telah dikirim ke %s %s.',
+                    $payout->payout_code,
+                    $pool->title,
+                    $this->currency($payout->amount),
+                    $account->provider_name,
+                    $this->maskIdentifier($account->account_identifier),
+                ),
+                'notification_type' => 'PAYOUT_PAID',
+            ]);
         }
 
         return to_route('supplier.payouts.index')
             ->with('success', 'Payout berhasil diproses dengan kode '.$payout->payout_code.'.');
+    }
+
+    private function rejectionReason(string $reason): string
+    {
+        return match ($reason) {
+            'pool_not_completed' => 'Payout ditolak: pool belum selesai (status bukan COMPLETED).',
+            'delivery_failed' => 'Payout ditolak: masih ada delivery yang gagal pada pool ini.',
+            'account_invalid' => 'Payout ditolak: rekening tujuan tidak valid, tidak ada, tidak terdeteksi, atau belum terverifikasi.',
+            'amount_exceeds_limit' => 'Payout ditolak: jumlah payout melebihi limit transfer akun tujuan.',
+            'no_eligible_orders' => 'Payout ditolak: tidak ada pesanan yang dapat dicairkan.',
+            'conflict' => 'Payout ditolak: pengajuan konflik dengan payout yang sudah ada.',
+            default => 'Payout ditolak: pengajuan tidak dapat diproses.',
+        };
+    }
+
+    private function currency(string $amount): string
+    {
+        return 'Rp '.number_format((float) $amount, 0, ',', '.');
+    }
+
+    private function maskIdentifier(string $identifier): string
+    {
+        $digits = preg_replace('/\D+/', '', $identifier) ?? '';
+
+        if (strlen($digits) <= 4) {
+            return $digits;
+        }
+
+        return '•••• •••• '.substr($digits, -4);
     }
 
     public function storeAccount(StorePayoutAccountRequest $request): RedirectResponse

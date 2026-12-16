@@ -206,6 +206,13 @@ class DeliveryAndRefundService
                     'message' => 'Pesanan Anda telah diserahkan kepada kurir dan sedang dalam perjalanan.',
                     'notification_type' => 'DELIVERY_SHIPPED',
                 ]);
+                Notification::query()->create([
+                    'user_id' => $lockedDelivery->participant->pool->product->supplier->user_id,
+                    'pool_id' => $lockedDelivery->participant->pool_id,
+                    'title' => 'Pengiriman Dimulai',
+                    'message' => 'Pesanan pool telah diserahkan kepada kurir.',
+                    'notification_type' => 'DELIVERY_SHIPPED',
+                ]);
             }
 
             if ($status === DeliveryStatus::Shipped && ! $lockedDelivery->shipped_at) {
@@ -222,6 +229,13 @@ class DeliveryAndRefundService
                     'pool_id' => $pool->id,
                     'title' => 'Pesanan Diterima',
                     'message' => 'Pesanan Anda telah diterima. Bagikan pengalaman Anda dengan menulis ulasan.',
+                    'notification_type' => 'DELIVERY_DELIVERED',
+                ]);
+                Notification::query()->create([
+                    'user_id' => $lockedDelivery->participant->pool->product->supplier->user_id,
+                    'pool_id' => $pool->id,
+                    'title' => 'Pengiriman Selesai',
+                    'message' => 'Pesanan peserta telah diterima.',
                     'notification_type' => 'DELIVERY_DELIVERED',
                 ]);
             }
@@ -290,6 +304,20 @@ class DeliveryAndRefundService
             $field = $isCustomer ? 'customer_retry_approved_at' : 'supplier_retry_approved_at';
             $lockedDelivery->update([$field => now()]);
             $lockedDelivery->refresh();
+
+            if ($isCustomer) {
+                $lockedDelivery->loadMissing('participant.pool.product.supplier');
+                $supplierUserId = $lockedDelivery->participant->pool->product->supplier->user_id;
+
+                Notification::query()->firstOrCreate([
+                    'user_id' => $supplierUserId,
+                    'pool_id' => $lockedDelivery->participant->pool_id,
+                    'notification_type' => 'RETRY_APPROVED',
+                    'title' => 'Customer Menyetujui Kirim Ulang',
+                ], [
+                    'message' => 'Customer telah menyetujui pengiriman ulang. Segera siapkan pengiriman berikutnya.',
+                ]);
+            }
 
             if ($lockedDelivery->customer_retry_approved_at && $lockedDelivery->supplier_retry_approved_at) {
                 $this->createDelivery(
@@ -463,13 +491,20 @@ class DeliveryAndRefundService
 
     private function notifyRefundCompleted(Refund $refund, PoolParticipant $participant): void
     {
-        $participant->loadMissing('customer', 'pool');
+        $participant->loadMissing('customer', 'pool', 'pool.product.supplier');
 
         Notification::query()->create([
             'user_id' => $participant->customer->user_id,
             'pool_id' => $participant->pool_id,
             'title' => 'Refund Selesai',
             'message' => 'Refund '.$refund->refund_code.' telah selesai diproses. Dana dikembalikan ke metode pembayaran awal kamu.',
+            'notification_type' => 'REFUND_COMPLETED',
+        ]);
+        Notification::query()->create([
+            'user_id' => $participant->pool->product->supplier->user_id,
+            'pool_id' => $participant->pool_id,
+            'title' => 'Refund Selesai',
+            'message' => 'Refund '.$refund->refund_code.' untuk peserta pool telah selesai diproses.',
             'notification_type' => 'REFUND_COMPLETED',
         ]);
     }
@@ -513,12 +548,19 @@ class DeliveryAndRefundService
         }
 
         $participant->update(['status' => ParticipantStatus::RefundPending]);
-        $participant->loadMissing('customer');
+        $participant->loadMissing('customer', 'pool.product.supplier');
         Notification::query()->create([
             'user_id' => $participant->customer->user_id,
             'pool_id' => $participant->pool_id,
             'title' => 'Refund Sedang Diproses',
             'message' => 'Permintaan refund untuk pesanan Anda telah dibuat dan sedang diproses.',
+            'notification_type' => 'REFUND_CREATED',
+        ]);
+        Notification::query()->create([
+            'user_id' => $participant->pool->product->supplier->user_id,
+            'pool_id' => $participant->pool_id,
+            'title' => 'Refund Peserta Diproses',
+            'message' => 'Pesanan peserta pool direfund. Dana tidak dihitung sebagai penjualan.',
             'notification_type' => 'REFUND_CREATED',
         ]);
 

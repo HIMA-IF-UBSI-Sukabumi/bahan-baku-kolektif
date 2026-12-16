@@ -112,6 +112,14 @@ class PoolReservationService
             ]);
 
             $lockedPool->increment('current_quantity', $quantity);
+            $lockedPool->loadMissing('product.supplier');
+            Notification::query()->create([
+                'user_id' => $lockedPool->product->supplier->user_id,
+                'pool_id' => $lockedPool->id,
+                'title' => 'Kuota Peserta Direservasi',
+                'message' => 'Peserta baru telah reservasi kuota pool dan menunggu pembayaran.',
+                'notification_type' => 'PAYMENT_PENDING',
+            ]);
 
             return $participant;
         });
@@ -134,6 +142,7 @@ class PoolReservationService
 
             /** @var Pool $pool */
             $pool = Pool::query()->whereKey($lockedParticipant->pool_id)->lockForUpdate()->firstOrFail();
+            $pool->loadMissing('product.supplier');
 
             $lockedParticipant->update([
                 'status' => ParticipantStatus::Cancelled,
@@ -148,6 +157,13 @@ class PoolReservationService
                 'title' => 'Reservasi Kedaluwarsa',
                 'message' => 'Batas waktu pembayaran reservasi Anda telah berakhir. Silakan bergabung kembali jika pool masih tersedia.',
                 'notification_type' => 'PAYMENT_EXPIRED',
+            ]);
+            Notification::query()->create([
+                'user_id' => $pool->product->supplier->user_id,
+                'pool_id' => $pool->id,
+                'title' => 'Kuota Peserta Dibatalkan',
+                'message' => 'Reservasi peserta kedaluwarsa dan kuota pool dikembalikan.',
+                'notification_type' => 'PAYMENT_CANCELLED',
             ]);
 
             $pool->decrement('current_quantity', min($pool->current_quantity, $lockedParticipant->quantity));

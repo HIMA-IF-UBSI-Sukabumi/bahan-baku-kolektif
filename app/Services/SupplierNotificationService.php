@@ -125,21 +125,29 @@ final class SupplierNotificationService
                         : $this->timeGroup($createdAt),
                     'icon' => match ($type) {
                         'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED' => 'check-circle',
-                        'PAYMENT_FAILED', 'DELIVERY_FAILED' => 'alert-circle',
-                        'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING' => 'clock',
+                        'PAYMENT_FAILED', 'PAYMENT_CANCELLED', 'DELIVERY_FAILED' => 'alert-circle',
+                        'PAYMENT_EXPIRED', 'PAYMENT_PENDING', 'RESERVATION_EXPIRING',
+                        'POOL_DEADLINE_REACHED', 'POOL_EXTENSION_REQUIRED' => 'clock',
                         'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'truck',
-                        'REFUND_CREATED', 'REFUND_COMPLETED' => 'wallet',
+                        'REFUND_CREATED', 'REFUND_COMPLETED', 'PAYOUT_PAID', 'PAYOUT_FAILED' => 'wallet',
                         default => 'layers',
                     },
                     'tone' => match ($type) {
                         'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED', 'REFUND_COMPLETED' => 'green',
-                        'PAYMENT_FAILED', 'DELIVERY_FAILED' => 'red',
+                        'PAYMENT_FAILED', 'PAYMENT_CANCELLED', 'DELIVERY_FAILED',
+                        'POOL_DEADLINE_REACHED', 'PAYOUT_FAILED' => 'red',
+                        'PAYOUT_PAID' => 'green',
                         'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'blue',
                         default => 'amber',
                     },
-                    // Supplier belum punya URL detail khusus; CTA dinonaktifkan.
-                    'url' => null,
-                    'cta' => null,
+                    'url' => $this->targetUrl(
+                        $type,
+                        $this->stringAttribute($model, 'pool_id'),
+                    ),
+                    'cta' => $this->ctaFor(
+                        $type,
+                        $this->stringAttribute($model, 'pool_id'),
+                    ),
                 ];
             })
             ->values()
@@ -165,12 +173,77 @@ final class SupplierNotificationService
     private function typesForCategory(string $category): array
     {
         return match ($category) {
-            'shipping' => ['DELIVERY_FAILED', 'DELIVERY_SHIPPED', 'DELIVERY_DELIVERED', 'RETRY_APPROVED'],
+            'shipping' => [
+                'DELIVERY_FAILED', 'DELIVERY_SHIPPED', 'DELIVERY_DELIVERED', 'RETRY_APPROVED',
+            ],
             'refund' => ['REFUND_CREATED', 'REFUND_COMPLETED'],
             default => [
-                'POOL_MOQ_REACHED', 'PAYMENT_SUCCESS', 'PAYMENT_FAILED', 'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING',
+                'POOL_MOQ_REACHED', 'POOL_DEADLINE_REACHED', 'POOL_EXTENSION_REQUIRED',
+                'PAYMENT_SUCCESS', 'PAYMENT_PENDING', 'PAYMENT_FAILED',
+                'PAYMENT_CANCELLED', 'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING',
+                'PAYOUT_PAID', 'PAYOUT_FAILED',
             ],
         };
+    }
+
+    private function stringAttribute(Notification $notification, string $key): ?string
+    {
+        $value = $notification->getAttribute($key);
+
+        return is_string($value) && $value !== '' ? $value : null;
+    }
+
+    private function targetUrl(string $type, ?string $poolId): string
+    {
+        if (in_array($type, ['DELIVERY_FAILED', 'RETRY_APPROVED'], true)) {
+            return route('supplier.retry-decisions.index');
+        }
+
+        if (in_array($type, [
+            'DELIVERY_SHIPPED', 'DELIVERY_DELIVERED', 'REFUND_CREATED', 'REFUND_COMPLETED',
+        ], true)) {
+            return route('supplier.deliveries.index');
+        }
+
+        if (in_array($type, ['PAYOUT_PAID', 'PAYOUT_FAILED'], true)) {
+            return route('supplier.payouts.index');
+        }
+
+        if ($poolId !== null && in_array($type, [
+            'POOL_MOQ_REACHED', 'POOL_DEADLINE_REACHED', 'POOL_EXTENSION_REQUIRED',
+            'PAYMENT_SUCCESS', 'PAYMENT_PENDING', 'PAYMENT_FAILED',
+            'PAYMENT_CANCELLED', 'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING',
+        ], true)) {
+            return route('supplier.pools.show', $poolId);
+        }
+
+        return route('supplier.pools.index');
+    }
+
+    /**
+     * @return array{label: string, url: string, tone: string}|null
+     */
+    private function ctaFor(string $type, ?string $poolId): ?array
+    {
+        $url = $this->targetUrl($type, $poolId);
+
+        if (in_array($type, ['DELIVERY_FAILED', 'RETRY_APPROVED'], true)) {
+            return ['label' => 'Lihat Keputusan', 'url' => $url, 'tone' => 'red'];
+        }
+
+        if ($type === 'POOL_EXTENSION_REQUIRED') {
+            return ['label' => 'Perpanjang Pool', 'url' => $url, 'tone' => 'amber'];
+        }
+
+        if (in_array($type, ['PAYOUT_PAID', 'PAYOUT_FAILED'], true)) {
+            return [
+                'label' => 'Lihat Payout',
+                'url' => $url,
+                'tone' => $type === 'PAYOUT_FAILED' ? 'red' : 'amber',
+            ];
+        }
+
+        return null;
     }
 
     private function timeGroup(DateTimeInterface $timestamp): string

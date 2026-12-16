@@ -35,7 +35,9 @@ class SupplierNotificationController extends Controller
         );
         $data = $this->notifications->index($user, $filters);
 
-        return Inertia::render('customer/notifications/index', [
+        return Inertia::render('supplier/notifications/index', [
+            'title' => 'Notifikasi',
+            'businessName' => $user->supplier->business_name,
             'notifications' => Inertia::merge($data['notifications'])
                 ->append('data', matchOn: 'id'),
             'unreadCount' => $data['unreadCount'],

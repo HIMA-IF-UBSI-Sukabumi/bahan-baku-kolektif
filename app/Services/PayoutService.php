@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\DeliveryStatus;
 use App\Enums\ParticipantStatus;
 use App\Enums\PayoutStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
+use App\Exceptions\PayoutRejectedException;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\SupplierPayout;
@@ -16,10 +18,12 @@ use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 
 class PayoutService
 {
+    /** Simulasi batas transfer per akun tujuan. */
+    private const MAX_TRANSFER_AMOUNT = '50000000.00';
+
     public function createPoolPayout(
         Pool $pool,
         SupplierPayoutAccount $account,
@@ -32,7 +36,23 @@ class PayoutService
             $supplier = $lockedPool->product->supplier;
 
             if ($lockedPool->status !== PoolStatus::Completed) {
-                throw new InvalidArgumentException('Payout hanya tersedia setelah seluruh pengiriman pool selesai.');
+                $this->reject(
+                    'pool_not_completed',
+                    'Payout hanya tersedia setelah pool selesai (COMPLETED).',
+                );
+            }
+
+            $failedDelivery = PoolParticipant::query()
+                ->where('pool_id', $lockedPool->id)
+                ->whereHas('deliveries', fn ($query) => $query
+                    ->where('delivery_status', DeliveryStatus::Failed))
+                ->exists();
+
+            if ($failedDelivery) {
+                $this->reject(
+                    'delivery_failed',
+                    'Masih ada pengiriman gagal pada pool ini.',
+                );
             }
 
             /** @var SupplierPayoutAccount $lockedAccount */
@@ -43,7 +63,10 @@ class PayoutService
 
             if ($lockedAccount->supplier_id !== $supplier->id
                 || $lockedAccount->verification_status !== VerificationStatus::Verified) {
-                throw new InvalidArgumentException('Rekening payout harus aktif, terverifikasi, dan milik supplier pool.');
+                $this->reject(
+                    'account_invalid',
+                    'Rekening payout tidak valid, tidak terdeteksi, atau belum terverifikasi.',
+                );
             }
 
             if ($idempotencyKey !== null) {
@@ -54,7 +77,10 @@ class PayoutService
                 if ($sameKeyPayout !== null) {
                     if ($sameKeyPayout->pool_id !== $lockedPool->id
                         || $sameKeyPayout->payout_account_id !== $lockedAccount->id) {
-                        throw new InvalidArgumentException('Idempotency key sudah digunakan untuk pengajuan payout lain.');
+                        $this->reject(
+                            'conflict',
+                            'Idempotency key sudah digunakan untuk pengajuan payout lain.',
+                        );
                     }
 
                     return $sameKeyPayout;
@@ -67,7 +93,10 @@ class PayoutService
 
             if ($existingPayout !== null) {
                 if ($existingPayout->payout_account_id !== $lockedAccount->id) {
-                    throw new InvalidArgumentException('Payout untuk pool ini sudah pernah diajukan dengan rekening lain.');
+                    $this->reject(
+                        'conflict',
+                        'Payout untuk pool ini sudah pernah diajukan dengan rekening lain.',
+                    );
                 }
 
                 return $existingPayout;
@@ -77,12 +106,25 @@ class PayoutService
                 ->where('pool_id', $lockedPool->id)
                 ->where('status', ParticipantStatus::Completed)
                 ->whereDoesntHave('refund')
-                ->whereHas('deliveries', fn ($query) => $query->where('delivery_status', 'DELIVERED'))
+                ->whereHas('deliveries', fn ($query) => $query
+                    ->where('delivery_status', DeliveryStatus::Delivered))
                 ->sum('subtotal'))
                 ->toScale(2, RoundingMode::HalfUp);
 
             if (! $completedSubtotal->isPositive()) {
-                throw new InvalidArgumentException('Tidak ada pesanan terkirim yang dapat dicairkan.');
+                $this->reject(
+                    'no_eligible_orders',
+                    'Tidak ada pesanan terkirim yang dapat dicairkan.',
+                );
+            }
+
+            $limit = BigDecimal::of(self::MAX_TRANSFER_AMOUNT);
+
+            if ($completedSubtotal->isGreaterThan($limit)) {
+                $this->reject(
+                    'amount_exceeds_limit',
+                    'Jumlah payout melebihi batas transfer rekening tujuan.',
+                );
             }
 
             return SupplierPayout::query()->create([
@@ -111,7 +153,7 @@ class PayoutService
             'processed_at' => now(),
         ]);
 
-        return $payout->fresh();
+        return $payout;
     }
 
     /** Kode payout unik per hari: PAY-YYYYMMDD-NNN. */
@@ -129,5 +171,10 @@ class PayoutService
             : ((int) substr((string) $lastCode, -3)) + 1;
 
         return $prefix.str_pad((string) $next, 3, '0', STR_PAD_LEFT);
+    }
+
+    private function reject(string $reason, string $message): never
+    {
+        throw new PayoutRejectedException($reason, $message);
     }
 }

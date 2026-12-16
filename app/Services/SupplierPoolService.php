@@ -8,6 +8,7 @@ use App\Enums\CourierType;
 use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
+use App\Models\Notification;
 use App\Models\Pool;
 use App\Models\Product;
 use App\Models\ShippingCourier;
@@ -177,6 +178,59 @@ class SupplierPoolService
 
             return $lockedPool->fresh();
         });
+    }
+
+    /** Notifikasi deadline pool + jendela konfirmasi perpanjangan 24 jam. */
+    public function notifyDeadlineReached(): int
+    {
+        $now = CarbonImmutable::now();
+        $windowStart = $now->subHours(24);
+        $pools = Pool::query()
+            ->with('product.supplier')
+            ->where('status', PoolStatus::Open)
+            ->where('deadline', '<', $now)
+            ->where('deadline', '>=', $windowStart)
+            ->get();
+        $count = 0;
+
+        foreach ($pools as $pool) {
+            $paidQuantity = (int) $pool->participants()
+                ->where('status', ParticipantStatus::Paid)
+                ->sum('quantity');
+
+            if ($paidQuantity >= $pool->min_quantity) {
+                continue;
+            }
+
+            $supplierUserId = $pool->product->supplier->user_id;
+            $alreadyNotified = Notification::query()
+                ->where('user_id', $supplierUserId)
+                ->where('pool_id', $pool->id)
+                ->where('notification_type', 'POOL_DEADLINE_REACHED')
+                ->exists();
+
+            if ($alreadyNotified) {
+                continue;
+            }
+
+            Notification::query()->create([
+                'user_id' => $supplierUserId,
+                'pool_id' => $pool->id,
+                'title' => 'Deadline Pool Tercapai',
+                'message' => 'Pool "'.$pool->title.'" telah melewati deadline dan belum mencapai MOQ.',
+                'notification_type' => 'POOL_DEADLINE_REACHED',
+            ]);
+            Notification::query()->create([
+                'user_id' => $supplierUserId,
+                'pool_id' => $pool->id,
+                'title' => 'Konfirmasi Perpanjangan Pool',
+                'message' => 'Anda memiliki 24 jam untuk memperpanjang deadline atau membiarkan pool berakhir.',
+                'notification_type' => 'POOL_EXTENSION_REQUIRED',
+            ]);
+            $count++;
+        }
+
+        return $count;
     }
 
     private function lockedProduct(Supplier $supplier, string $productId): Product
