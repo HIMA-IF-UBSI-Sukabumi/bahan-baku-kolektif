@@ -29,12 +29,12 @@ services:
     env_file:
       - .env
     depends_on:
-      # - postgres
+      - postgres
       - redis
     networks:
       - bahan-baku-kolektif
 
-postgres:
+  postgres:
     restart: always
     container_name: bahan-baku-kolektif.postgres.local
     image: docker.io/library/postgres:16
