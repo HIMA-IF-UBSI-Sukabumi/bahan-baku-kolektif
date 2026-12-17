@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { CheckboxField } from '@/components/form/checkbox-field';
 import { FormField } from '@/components/form/form-field';
+import { request as forgotPasswordRoute } from '@/routes/password';
 import { PasswordField } from '@/components/form/password-field';
 import { Lock, User } from 'lucide-react';
 import type { LoginFormApi } from '../use-login-form';
@@ -64,7 +65,7 @@ export function LoginForm({ form, submit, credentialError }: LoginFormProps) {
                     </CheckboxField>
 
                     <Link
-                        href="/forgot-password"
+                        href={forgotPasswordRoute.url()}
                         aria-disabled={processing}
                         tabIndex={processing ? -1 : undefined}
                         className={`font-body text-label-lg text-amber-hover hover:underline ${

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\SupplierVerificationController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
 use App\Http\Controllers\Customer\CheckoutController as CustomerCheckoutController;
@@ -49,6 +50,25 @@ Route::post('/login', [LoginController::class, 'store'])
 Route::inertia('/forgot-password', 'login/forgot-password')
     ->middleware('guest')
     ->name('password.request');
+Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])
+    ->middleware('guest')
+    ->name('password.email');
+
+Route::inertia('/reset-password/email-terkirim', 'login/reset-password/email-terkirim')
+    ->middleware('guest')
+    ->name('password.email-sent');
+Route::inertia('/reset-password/tautan-kedaluwarsa', 'login/reset-password/tautan-kedaluwarsa')
+    ->middleware('guest')
+    ->name('password.link-expired');
+Route::inertia('/reset-password', 'login/reset-password/index')
+    ->middleware('guest')
+    ->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])
+    ->middleware('guest')
+    ->name('password.update');
+Route::inertia('/reset-password/berhasil', 'login/reset-password/berhasil')
+    ->middleware('guest')
+    ->name('password.changed');
 
 // Admin-only for now. Customer/Supplier dashboards will get their own route.
 Route::get('/dashboard', DashboardController::class)
