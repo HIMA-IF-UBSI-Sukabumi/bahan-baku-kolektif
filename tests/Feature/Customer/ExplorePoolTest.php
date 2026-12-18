@@ -1,10 +1,14 @@
 <?php
 
+use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
 use App\Models\Category;
+use App\Models\Customer;
+use App\Models\CustomerAddress;
 use App\Models\Pool;
+use App\Models\PoolParticipant;
 use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\User;
@@ -49,6 +53,41 @@ function createExplorePoolFixture(array $overrides = []): Pool
         'start_at' => now()->subDay(),
         'deadline' => $overrides['deadline'] ?? now()->addDays(3),
         'status' => $overrides['status'] ?? PoolStatus::Open,
+    ]);
+}
+
+function createExplorePaidParticipant(Pool $pool, int $quantity): void
+{
+    $user = User::factory()->create(['role' => UserRole::Customer]);
+    $customer = Customer::query()->create([
+        'user_id' => $user->id,
+        'full_name' => fake()->name(),
+    ]);
+    $address = CustomerAddress::query()->create([
+        'customer_id' => $customer->id,
+        'label' => 'Toko',
+        'contact_name' => $customer->full_name,
+        'phone' => '08123456789',
+        'province' => 'Jawa Barat',
+        'city' => 'Bandung',
+        'district' => 'Coblong',
+        'full_address' => 'Jl. Contoh No. 1',
+        'is_default' => true,
+    ]);
+
+    PoolParticipant::query()->create([
+        'pool_id' => $pool->id,
+        'customer_id' => $customer->id,
+        'customer_address_id' => $address->id,
+        'quantity' => $quantity,
+        'unit_price_snapshot' => $pool->pool_price,
+        'subtotal' => (float) $pool->pool_price * $quantity,
+        'shipping_cost_snapshot' => 0,
+        'supplier_shipping_amount' => 0,
+        'customer_shipping_amount' => 0,
+        'total_amount' => (float) $pool->pool_price * $quantity,
+        'status' => ParticipantStatus::Paid,
+        'joined_at' => now(),
     ]);
 }
 
@@ -117,6 +156,7 @@ test('customer can search and filter pools by category tree, price range, shippi
         'current_quantity' => 25,
         'shipping_share' => 100,
     ]);
+    createExplorePaidParticipant($matchingPool, 25);
 
     createExplorePoolFixture([
         'title' => 'Tepung Belum MOQ',
@@ -164,6 +204,7 @@ test('customer can sort pools by savings and progress', function () {
         'target_quantity' => 100,
         'current_quantity' => 80,
     ]);
+    createExplorePaidParticipant($lowSavingsHighProgress, 80);
 
     $highSavingsLowProgress = createExplorePoolFixture([
         'title' => 'Pool Hemat Tinggi',
@@ -172,6 +213,7 @@ test('customer can sort pools by savings and progress', function () {
         'target_quantity' => 100,
         'current_quantity' => 20,
     ]);
+    createExplorePaidParticipant($highSavingsLowProgress, 20);
 
     $this->actingAs($customer)
         ->get(route('customer.pools.index', ['sort' => 'savings']))
@@ -191,7 +233,7 @@ test('customer can sort pools by savings and progress', function () {
 test('pool summary exposes derived pricing and progress fields', function () {
     $customer = User::factory()->create(['role' => UserRole::Customer]);
 
-    createExplorePoolFixture([
+    $pool = createExplorePoolFixture([
         'retail_price' => 312500,
         'pool_price' => 250000,
         'min_quantity' => 50,
@@ -199,12 +241,14 @@ test('pool summary exposes derived pricing and progress fields', function () {
         'current_quantity' => 64,
         'shipping_share' => 50,
     ]);
+    createExplorePaidParticipant($pool, 64);
 
     $this->actingAs($customer)
         ->get(route('customer.pools.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->where('pools.0.savingsPercent', 20)
+            ->where('pools.0.paidQuantity', 64)
             ->where('pools.0.progressPercent', 64)
             ->where('pools.0.moqMarkerPercent', 50)
             ->where('pools.0.isMoqReached', true)

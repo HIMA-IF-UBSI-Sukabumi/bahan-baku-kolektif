@@ -44,6 +44,7 @@ class PayoutService
 
             $failedDelivery = PoolParticipant::query()
                 ->where('pool_id', $lockedPool->id)
+                ->whereDoesntHave('refund')
                 ->whereHas('deliveries', fn ($query) => $query
                     ->where('delivery_status', DeliveryStatus::Failed))
                 ->exists();

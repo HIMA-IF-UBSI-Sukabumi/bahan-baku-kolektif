@@ -23,7 +23,7 @@ export function PoolEmptyState({ onReset }: PoolEmptyStateProps) {
             <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex cursor-pointer items-center gap-2 rounded bg-harvest-amber px-6 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors duration-state-change ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+                className="duration-state-change inline-flex cursor-pointer items-center gap-2 rounded bg-harvest-amber px-6 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
             >
                 <RefreshCw className="size-4" aria-hidden="true" />
                 <span>Reset filter</span>

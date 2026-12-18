@@ -45,10 +45,10 @@ class PoolController extends SupplierController
 
         $pools = $this->supplierPoolQuery($supplier)
             ->with('product:id,name,unit')
-            ->withCount([
+            ->withSum([
                 'participants as paid_quantity' => fn (Builder $query) => $query
                     ->where('status', ParticipantStatus::Paid),
-            ])
+            ], 'quantity')
             ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query
                 ->where('title', 'like', '%'.$search.'%'))
             ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query

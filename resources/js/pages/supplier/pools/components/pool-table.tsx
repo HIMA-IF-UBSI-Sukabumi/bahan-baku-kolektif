@@ -22,7 +22,7 @@ export function PoolTable({ pools }: PoolTableProps) {
                                 Status
                             </th>
                             <th className="py-2.5 pr-3 whitespace-nowrap">
-                                Progres MOQ / Target
+                                Progres Terbayar / Target
                             </th>
                             <th className="py-2.5 pr-3 whitespace-nowrap">
                                 Batas Waktu
@@ -52,7 +52,7 @@ export function PoolTable({ pools }: PoolTableProps) {
                                         </Badge>
                                     </td>
                                     <td className="py-3.5 pr-3 font-mono text-mono-md text-warm-brown tabular-nums">
-                                        {pool.current_quantity} /{' '}
+                                        {pool.paid_quantity} /{' '}
                                         {pool.target_quantity}{' '}
                                         {pool.product?.unit ?? ''} (MOQ{' '}
                                         {pool.min_quantity})

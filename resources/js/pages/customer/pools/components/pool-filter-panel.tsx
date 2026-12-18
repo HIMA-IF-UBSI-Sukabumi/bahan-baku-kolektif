@@ -213,7 +213,7 @@ export function PoolFilterPanel({
                                 aria-pressed={isSelected}
                                 onClick={() => toggleShippingShare(share)}
                                 className={cn(
-                                    'cursor-pointer rounded-full px-3 py-1.5 font-body text-label-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
+                                    'duration-state-change cursor-pointer rounded-full px-3 py-1.5 font-body text-label-sm transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
                                     isSelected
                                         ? 'border-2 border-harvest-amber bg-pale-cream text-warm-brown'
                                         : 'border border-card-border bg-light-surface-container-lowest text-warm-brown hover:bg-pale-cream',
@@ -247,7 +247,7 @@ export function PoolFilterPanel({
                         })
                     }
                     className={cn(
-                        'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
+                        'duration-state-change relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
                         draft.moqReached
                             ? 'bg-harvest-amber'
                             : 'bg-light-secondary-container',
@@ -255,7 +255,7 @@ export function PoolFilterPanel({
                 >
                     <span
                         className={cn(
-                            'pointer-events-none inline-block size-5 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change',
+                            'duration-state-change pointer-events-none inline-block size-5 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform ease-state-change',
                             draft.moqReached
                                 ? 'translate-x-5'
                                 : 'translate-x-0',
@@ -268,14 +268,14 @@ export function PoolFilterPanel({
                 <button
                     type="button"
                     onClick={onApply}
-                    className="cursor-pointer rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors duration-state-change ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+                    className="duration-state-change cursor-pointer rounded bg-harvest-amber px-4 py-2.5 font-body text-label-lg text-on-harvest-amber transition-colors ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
                 >
                     Terapkan
                 </button>
                 <button
                     type="button"
                     onClick={onReset}
-                    className="cursor-pointer rounded border border-card-border bg-light-surface-container-lowest px-4 py-2.5 font-body text-label-lg text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+                    className="duration-state-change cursor-pointer rounded border border-card-border bg-light-surface-container-lowest px-4 py-2.5 font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
                 >
                     Reset
                 </button>

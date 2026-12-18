@@ -15,10 +15,8 @@ export function PoolQuantityStepper({
     disabled,
 }: PoolQuantityStepperProps) {
     const buttonClass = cn(
-        'flex size-11 items-center justify-center text-warm-brown transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
-        disabled
-            ? 'cursor-not-allowed opacity-50'
-            : 'hover:bg-pale-cream',
+        'duration-state-change flex size-11 items-center justify-center text-warm-brown transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
+        disabled ? 'cursor-not-allowed opacity-50' : 'hover:bg-pale-cream',
     );
 
     return (

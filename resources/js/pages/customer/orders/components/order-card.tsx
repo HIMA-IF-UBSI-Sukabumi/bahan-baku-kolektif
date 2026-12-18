@@ -222,7 +222,7 @@ export function OrderCard({ order }: OrderCardProps) {
                         </div>
                         <span className="font-mono text-label-sm text-warm-brown tabular-nums">
                             {order.moq.current} / {order.moq.target}{' '}
-                            {order.unit}, MOQ {order.moq.min}
+                            {order.unit} terbayar, MOQ {order.moq.min}
                         </span>
                     </div>
                 ) : null}

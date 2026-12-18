@@ -222,6 +222,12 @@ test('customer sees only their own orders with card details and latest transacti
     createPesananTransaction($participant, 'TRX-20261202-0001', 1, PaymentStatus::Failed);
     createPesananTransaction($participant, 'TRX-20261202-0084', 2, PaymentStatus::Paid);
 
+    [$extraUser, $extraCustomer, $extraAddress] = createPesananCustomer('Peserta Lain Pool');
+    createPesananParticipant($extraCustomer, $extraAddress, $pool, [
+        'status' => ParticipantStatus::Paid,
+        'quantity' => 62,
+    ]);
+
     [$otherUser, $otherCustomer, $otherAddress] = createPesananCustomer('Pelanggan Lain');
     $otherParticipant = createPesananParticipant(
         $otherCustomer,

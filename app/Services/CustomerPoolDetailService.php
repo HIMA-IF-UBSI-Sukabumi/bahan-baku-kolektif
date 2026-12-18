@@ -124,6 +124,7 @@ class CustomerPoolDetailService
             ],
             'progress' => [
                 'currentQuantity' => $summary['currentQuantity'],
+                'paidQuantity' => $summary['paidQuantity'],
                 'minQuantity' => $summary['minQuantity'],
                 'targetQuantity' => $summary['targetQuantity'],
                 'progressPercent' => $summary['progressPercent'],

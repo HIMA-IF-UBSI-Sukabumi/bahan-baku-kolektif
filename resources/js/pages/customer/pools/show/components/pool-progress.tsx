@@ -32,8 +32,8 @@ export function PoolProgress({ progress, unit }: PoolProgressProps) {
                 />
             </div>
             <p className="font-mono text-mono-md text-warm-brown tabular-nums">
-                {progress.currentQuantity} / {progress.targetQuantity} {unit}{' '}
-                terkumpul, MOQ {progress.minQuantity} {unit}
+                {progress.paidQuantity} / {progress.targetQuantity} {unit}{' '}
+                terbayar, MOQ {progress.minQuantity} {unit}
             </p>
         </div>
     );

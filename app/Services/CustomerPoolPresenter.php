@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Models\Pool;
+use App\Models\PoolParticipant;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,6 +24,7 @@ class CustomerPoolPresenter
      *     retailPrice: float,
      *     savingsPercent: int,
      *     currentQuantity: int,
+     *     paidQuantity: int,
      *     minQuantity: int,
      *     targetQuantity: int,
      *     progressPercent: int,
@@ -43,14 +46,18 @@ class CustomerPoolPresenter
             : 0;
         $targetQuantity = max(0, (int) $pool->target_quantity);
         $currentQuantity = (int) $pool->current_quantity;
+        $paidQuantity = (int) PoolParticipant::query()
+            ->where('pool_id', $pool->id)
+            ->where('status', ParticipantStatus::Paid)
+            ->sum('quantity');
         $minQuantity = (int) $pool->min_quantity;
         $progressPercent = $targetQuantity > 0
-            ? (int) min(100, round(($currentQuantity / $targetQuantity) * 100))
+            ? (int) min(100, round(($paidQuantity / $targetQuantity) * 100))
             : 0;
         $moqMarkerPercent = $targetQuantity > 0
             ? (int) min(100, round(($minQuantity / $targetQuantity) * 100))
             : 0;
-        $isMoqReached = $currentQuantity >= $minQuantity || $pool->status === PoolStatus::MoqReached;
+        $isMoqReached = $paidQuantity >= $minQuantity || $pool->status === PoolStatus::MoqReached;
 
         $deadlineState = $this->deadlineState($pool->deadline);
 
@@ -68,6 +75,7 @@ class CustomerPoolPresenter
             'retailPrice' => $retailPrice,
             'savingsPercent' => max(0, $savingsPercent),
             'currentQuantity' => $currentQuantity,
+            'paidQuantity' => $paidQuantity,
             'minQuantity' => $minQuantity,
             'targetQuantity' => $targetQuantity,
             'progressPercent' => $progressPercent,

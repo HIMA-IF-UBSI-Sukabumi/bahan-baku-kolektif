@@ -26,11 +26,11 @@ export function PoolCard({ pool }: PoolCardProps) {
             </div>
 
             <p className="font-mono text-mono-md text-warm-brown tabular-nums">
-                {pool.current_quantity} / {pool.target_quantity}{' '}
+                {pool.paid_quantity} / {pool.target_quantity}{' '}
                 {pool.product?.unit ?? ''} · MOQ {pool.min_quantity}
             </p>
             <p className="font-body text-label-sm text-light-on-surface-variant tabular-nums">
-                Terbayar {pool.paid_quantity} • Batas{' '}
+                Kuota dipesan {pool.current_quantity} • Batas{' '}
                 {formatDate(pool.deadline)}
             </p>
 

@@ -51,6 +51,7 @@ export interface PoolDetailProps {
     };
     progress: {
         currentQuantity: number;
+        paidQuantity: number;
         minQuantity: number;
         targetQuantity: number;
         progressPercent: number;

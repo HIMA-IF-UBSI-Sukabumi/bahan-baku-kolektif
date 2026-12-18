@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Customer;
 
+use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
@@ -99,8 +100,13 @@ class PoolController extends Controller
         if ($moqReached) {
             $query->where(function (Builder $moqQuery): void {
                 $moqQuery
-                    ->whereColumn('current_quantity', '>=', 'min_quantity')
-                    ->orWhere('status', PoolStatus::MoqReached);
+                    ->where('status', PoolStatus::MoqReached)
+                    ->orWhereRaw(
+                        '(SELECT COALESCE(SUM(quantity), 0) FROM pool_participants '
+                        .'WHERE pool_participants.pool_id = pools.id '
+                        .'AND pool_participants.status = ?) >= pools.min_quantity',
+                        [ParticipantStatus::Paid->value],
+                    );
             });
         }
 
@@ -201,7 +207,13 @@ class PoolController extends Controller
         match ($sort) {
             'savings' => $query->orderByRaw('(((retail_price_snapshot - pool_price) * 1.0) / NULLIF(retail_price_snapshot, 0)) DESC'),
             'newest' => $query->orderByDesc('created_at'),
-            'progress' => $query->orderByRaw('((current_quantity * 1.0) / NULLIF(target_quantity, 0)) DESC'),
+            'progress' => $query->orderByRaw(
+                '((COALESCE((SELECT SUM(quantity) FROM pool_participants '
+                .'WHERE pool_participants.pool_id = pools.id '
+                .'AND pool_participants.status = ?), 0) * 1.0) '
+                .'/ NULLIF(target_quantity, 0)) DESC',
+                [ParticipantStatus::Paid->value],
+            ),
             default => $query->orderBy('deadline'),
         };
     }

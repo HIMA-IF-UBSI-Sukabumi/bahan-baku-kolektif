@@ -12,6 +12,7 @@ export interface PoolCardItem {
     retailPrice: number;
     savingsPercent: number;
     currentQuantity: number;
+    paidQuantity: number;
     minQuantity: number;
     targetQuantity: number;
     progressPercent: number;

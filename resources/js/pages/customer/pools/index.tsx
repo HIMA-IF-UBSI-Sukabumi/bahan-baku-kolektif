@@ -202,7 +202,7 @@ export default function ExplorePools({
                                         <button
                                             type="button"
                                             onClick={handleLoadMore}
-                                            className="inline-flex cursor-pointer items-center gap-2 rounded border-2 border-warm-brown bg-light-surface-container-lowest px-8 py-3 font-body text-label-lg text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+                                            className="duration-state-change inline-flex cursor-pointer items-center gap-2 rounded border-2 border-warm-brown bg-light-surface-container-lowest px-8 py-3 font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
                                         >
                                             <span>Muat lebih banyak</span>
                                             <ChevronDown

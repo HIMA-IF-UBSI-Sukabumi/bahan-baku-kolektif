@@ -13,6 +13,7 @@ use App\Enums\VerificationStatus;
 use App\Models\Category;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use App\Models\Delivery;
 use App\Models\Notification;
 use App\Models\Pool;
 use App\Models\Product;
@@ -128,7 +129,10 @@ it('reserves quota atomically, calculates shipping split, and reaches MOQ on pay
     expect($tx2->fresh()->payment_status)->toBe(PaymentStatus::Paid)
         ->and($participant->fresh()->status)->toBe(ParticipantStatus::Paid)
         ->and($pool->fresh()->status)->toBe(PoolStatus::MoqReached)
-        ->and(Notification::query()->where('user_id', $supplier->user_id)->count())->toBe(1);
+        ->and(Notification::query()
+            ->where('user_id', $supplier->user_id)
+            ->where('notification_type', 'POOL_MOQ_REACHED')
+            ->count())->toBe(1);
 });
 
 it('expires unpaid reservations and releases quota', function (): void {
@@ -167,24 +171,24 @@ it('handles delivery failure, 24h retry approval, idempotent refund, and supplie
     $paymentService->processAttempt($paymentService->createAttempt($p1, 'VA_MANDIRI'), true);
     $paymentService->processAttempt($paymentService->createAttempt($p2, 'VA_MANDIRI'), true);
 
-    $deliveryService->closePoolManually($pool);
-    expect($pool->fresh()->status)->toBe(PoolStatus::Locked);
-
     $courier = ShippingCourier::query()->create([
         'courier_name' => 'JNE Cargo',
         'courier_type' => CourierType::Platform,
         'is_active' => true,
     ]);
-
     $pool->couriers()->attach($courier->id);
 
+    $deliveryService->closePoolManually($pool);
+    expect($pool->fresh()->status)->toBe(PoolStatus::Processing)
+        ->and(Delivery::query()->whereIn('pool_participant_id', [$p1->id, $p2->id])->count())->toBe(2);
+
     // p1 succeeds delivery
-    $d1 = $deliveryService->createDelivery($p1->fresh(), $courier, 20000);
+    $d1 = Delivery::query()->where('pool_participant_id', $p1->id)->firstOrFail();
     $deliveryService->updateDeliveryStatus($d1, DeliveryStatus::Delivered, 'Diterima');
     expect($p1->fresh()->status)->toBe(ParticipantStatus::Completed);
 
     // p2 fails delivery and customer rejects retry -> idempotent refund
-    $d2 = $deliveryService->createDelivery($p2->fresh(), $courier, 20000);
+    $d2 = Delivery::query()->where('pool_participant_id', $p2->id)->firstOrFail();
     $deliveryService->updateDeliveryStatus($d2, DeliveryStatus::Failed, 'Alamat tidak ditemukan');
     $deliveryService->rejectRetry($d2->fresh(), isCustomer: true);
 

@@ -42,7 +42,7 @@ export function PoolGallery({ images, title }: PoolGalleryProps) {
                             aria-label={`Tampilkan gambar ${index + 1}`}
                             aria-pressed={activeIndex === index}
                             className={cn(
-                                'h-14 overflow-hidden rounded transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber lg:h-20',
+                                'duration-state-change h-14 overflow-hidden rounded transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber lg:h-20',
                                 activeIndex === index
                                     ? 'border-2 border-harvest-amber'
                                     : 'border border-card-border',

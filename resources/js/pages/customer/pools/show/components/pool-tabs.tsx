@@ -21,9 +21,9 @@ interface PoolTabsProps {
 
 export function PoolTabs({ detail }: PoolTabsProps) {
     const [activeTab, setActiveTab] = useState<TabKey>('deskripsi');
-    const buttonRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>(
-        {},
-    );
+    const buttonRefs = useRef<
+        Partial<Record<TabKey, HTMLButtonElement | null>>
+    >({});
 
     const handleKeyDown = (
         event: KeyboardEvent<HTMLButtonElement>,
@@ -36,9 +36,7 @@ export function PoolTabs({ detail }: PoolTabsProps) {
         event.preventDefault();
 
         const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const visibleTabs = tabs.filter(
-            (tab) => !tab.desktopOnly || isDesktop,
-        );
+        const visibleTabs = tabs.filter((tab) => !tab.desktopOnly || isDesktop);
         const currentIndex = visibleTabs.findIndex(
             (tab) => tab.key === currentKey,
         );
@@ -74,11 +72,9 @@ export function PoolTabs({ detail }: PoolTabsProps) {
                             aria-controls={`tabpanel-${tab.key}`}
                             tabIndex={isActive ? 0 : -1}
                             onClick={() => setActiveTab(tab.key)}
-                            onKeyDown={(event) =>
-                                handleKeyDown(event, tab.key)
-                            }
+                            onKeyDown={(event) => handleKeyDown(event, tab.key)}
                             className={cn(
-                                'inline-flex cursor-pointer items-center justify-center border-b-2 px-4 py-2.5 font-body text-label-lg transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
+                                'duration-state-change inline-flex cursor-pointer items-center justify-center border-b-2 px-4 py-2.5 font-body text-label-lg transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
                                 isActive
                                     ? 'border-harvest-amber text-warm-brown'
                                     : 'border-transparent text-light-on-surface-variant hover:text-warm-brown',
@@ -112,9 +108,7 @@ export function PoolTabs({ detail }: PoolTabsProps) {
                     hidden={activeTab !== 'ongkir'}
                 >
                     <PoolShippingPanel
-                        shippingSharePercent={
-                            detail.price.shippingSharePercent
-                        }
+                        shippingSharePercent={detail.price.shippingSharePercent}
                     />
                 </div>
 

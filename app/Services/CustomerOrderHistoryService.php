@@ -189,8 +189,23 @@ class CustomerOrderHistoryService
      */
     private function formatOrders(LengthAwarePaginator $paginator): array
     {
+        $poolIds = collect($paginator->items())
+            ->pluck('pool_id')
+            ->filter()
+            ->unique()
+            ->values();
+        $paidQuantities = PoolParticipant::query()
+            ->whereIn('pool_id', $poolIds)
+            ->where('status', ParticipantStatus::Paid)
+            ->selectRaw('pool_id, SUM(quantity) as paid_quantity')
+            ->groupBy('pool_id')
+            ->pluck('paid_quantity', 'pool_id');
+
         return collect($paginator->items())
-            ->map(fn (PoolParticipant $participant): array => $this->formatOrder($participant))
+            ->map(fn (PoolParticipant $participant): array => $this->formatOrder(
+                $participant,
+                (int) ($paidQuantities[$participant->pool_id] ?? 0),
+            ))
             ->values()
             ->all();
     }
@@ -198,7 +213,7 @@ class CustomerOrderHistoryService
     /**
      * @return array<string, mixed>
      */
-    private function formatOrder(PoolParticipant $participant): array
+    private function formatOrder(PoolParticipant $participant, int $paidQuantity): array
     {
         $pool = $participant->pool;
         $product = $pool?->product;
@@ -206,7 +221,6 @@ class CustomerOrderHistoryService
         $delivery = $participant->latestDelivery;
         $refund = $participant->latestRefund;
         $targetQuantity = max(1, (int) ($pool?->target_quantity ?? 1));
-        $currentQuantity = (int) ($pool?->current_quantity ?? 0);
         $minQuantity = (int) ($pool?->min_quantity ?? 0);
         $canPay = $participant->status === ParticipantStatus::PendingPayment
             && ! $this->poolExpired($pool)
@@ -235,10 +249,10 @@ class CustomerOrderHistoryService
             'totalAmount' => (float) $participant->total_amount,
             'reservationExpiresAt' => $participant->reservation_expires_at?->toIso8601String(),
             'moq' => [
-                'current' => $currentQuantity,
+                'current' => $paidQuantity,
                 'min' => $minQuantity,
                 'target' => $targetQuantity,
-                'progressPercent' => (int) min(100, round(($currentQuantity / $targetQuantity) * 100)),
+                'progressPercent' => (int) min(100, round(($paidQuantity / $targetQuantity) * 100)),
                 'markerPercent' => (int) min(100, round(($minQuantity / $targetQuantity) * 100)),
             ],
             'delivery' => $delivery === null ? null : [

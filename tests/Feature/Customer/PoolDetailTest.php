@@ -80,6 +80,41 @@ function createPoolDetailCustomer(string $name = 'Sari Wulandari'): User
     return $user;
 }
 
+function createPoolDetailPaidParticipant(Pool $pool, int $quantity): void
+{
+    $user = User::factory()->create(['role' => UserRole::Customer]);
+    $customer = Customer::query()->create([
+        'user_id' => $user->id,
+        'full_name' => fake()->name(),
+    ]);
+    $address = CustomerAddress::query()->create([
+        'customer_id' => $customer->id,
+        'label' => 'Toko',
+        'contact_name' => $customer->full_name,
+        'phone' => '08123456789',
+        'province' => 'Jawa Barat',
+        'city' => 'Bandung',
+        'district' => 'Coblong',
+        'full_address' => 'Jl. Contoh No. 1',
+        'is_default' => true,
+    ]);
+
+    PoolParticipant::query()->create([
+        'pool_id' => $pool->id,
+        'customer_id' => $customer->id,
+        'customer_address_id' => $address->id,
+        'quantity' => $quantity,
+        'unit_price_snapshot' => $pool->pool_price,
+        'subtotal' => (float) $pool->pool_price * $quantity,
+        'shipping_cost_snapshot' => 0,
+        'supplier_shipping_amount' => 0,
+        'customer_shipping_amount' => 0,
+        'total_amount' => (float) $pool->pool_price * $quantity,
+        'status' => ParticipantStatus::Paid,
+        'joined_at' => now(),
+    ]);
+}
+
 test('guests are redirected to login when visiting pool detail', function () {
     [$pool] = createPoolDetailFixture();
 
@@ -143,6 +178,7 @@ test('pool detail exposes pricing, progress, images, and supplier history', func
         'target_quantity' => 100,
         'current_quantity' => 64,
     ]);
+    createPoolDetailPaidParticipant($pool, 64);
     $customer = createPoolDetailCustomer();
 
     ProductImage::query()->create([
@@ -182,6 +218,7 @@ test('pool detail exposes pricing, progress, images, and supplier history', func
             ->where('price.savingsPercent', 20)
             ->where('price.shippingSharePercent', 50)
             ->where('progress.currentQuantity', 64)
+            ->where('progress.paidQuantity', 64)
             ->where('progress.minQuantity', 50)
             ->where('progress.targetQuantity', 100)
             ->where('progress.progressPercent', 64)

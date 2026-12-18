@@ -55,6 +55,40 @@ class DeliveryAndRefundService
                 'locked_at' => now(),
             ]);
 
+            $couriers = $lockedPool->couriers()
+                ->where('shipping_couriers.is_active', true)
+                ->get()
+                ->keyBy('id');
+
+            $participants = $lockedPool->participants()
+                ->where('status', ParticipantStatus::Paid)
+                ->whereDoesntHave('deliveries')
+                ->get();
+
+            foreach ($participants as $participant) {
+                $courierId = $participant->preferred_courier_id;
+                $courier = $courierId !== null
+                    ? $couriers->get($courierId)
+                    : null;
+
+                if ($courier === null) {
+                    $courier = $couriers->first();
+                }
+
+                if ($courier === null) {
+                    throw new InvalidArgumentException(
+                        'Pool belum memiliki kurir aktif untuk membuat pengiriman otomatis.',
+                    );
+                }
+
+                $supplierShipping = BigDecimal::of((string) $participant->supplier_shipping_amount);
+                $shippingCost = $supplierShipping->isPositive()
+                    ? $supplierShipping->toScale(2, RoundingMode::HalfUp)->toString()
+                    : (string) $participant->shipping_cost_snapshot;
+
+                $this->createDelivery($participant, $courier, $shippingCost);
+            }
+
             return $lockedPool->fresh();
         });
     }

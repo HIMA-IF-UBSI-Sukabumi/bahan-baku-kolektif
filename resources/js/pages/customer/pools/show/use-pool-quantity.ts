@@ -14,9 +14,7 @@ export function usePoolQuantity(
     unitPrice: number,
 ): PoolQuantityState {
     const safeMax = Math.max(0, maxOrderable);
-    const [quantity, setQuantityState] = useState(() =>
-        Math.min(5, safeMax),
-    );
+    const [quantity, setQuantityState] = useState(() => Math.min(5, safeMax));
 
     useEffect(() => {
         setQuantityState((current) => Math.min(current, safeMax));
@@ -29,9 +27,7 @@ export function usePoolQuantity(
             return;
         }
 
-        setQuantityState(
-            Math.min(safeMax, Math.max(0, Math.trunc(value))),
-        );
+        setQuantityState(Math.min(safeMax, Math.max(0, Math.trunc(value))));
     };
 
     const increment = (): void => setQuantity(quantity + 1);
