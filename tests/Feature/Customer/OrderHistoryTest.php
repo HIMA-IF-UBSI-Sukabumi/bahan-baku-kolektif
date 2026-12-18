@@ -4,6 +4,7 @@ use App\Enums\CourierType;
 use App\Enums\DeliveryStatus;
 use App\Enums\ParticipantStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\PoolStatus;
 use App\Enums\RefundStatus;
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
@@ -95,7 +96,8 @@ function createPesananPool(array $overrides = []): Pool
         'current_quantity' => $overrides['current_quantity'] ?? 64,
         'supplier_shipping_share_percent' => 50,
         'start_at' => now()->subDays(3),
-        'deadline' => now()->addDays(3),
+        'deadline' => $overrides['deadline'] ?? now()->addDays(3),
+        'status' => $overrides['status'] ?? PoolStatus::Open,
     ]);
 }
 
@@ -606,6 +608,26 @@ test('pending payment order without a transaction exposes a null transaction cod
             ->has('orders', 1)
             ->where('orders.0.transactionCode', null)
             ->where('orders.0.state', 'pending_payment'));
+});
+
+test('pending payment order on an expired pool cannot be paid', function () {
+    [$user, $customer, $address] = createPesananCustomer();
+    $pool = createPesananPool([
+        'status' => PoolStatus::Expired,
+        'deadline' => now()->subDay(),
+    ]);
+    createPesananParticipant($customer, $address, $pool, [
+        'status' => ParticipantStatus::PendingPayment,
+        'reservation_expires_at' => now()->addHour(),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('customer.orders.index', ['status' => 'pending_payment']))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('orders', 1)
+            ->where('orders.0.state', 'pending_payment')
+            ->where('orders.0.canPay', false));
 });
 
 test('order history does not aggregate uuid primary keys when loading latest delivery and refund', function () {

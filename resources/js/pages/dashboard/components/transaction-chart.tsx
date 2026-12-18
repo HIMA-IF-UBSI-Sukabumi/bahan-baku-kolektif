@@ -1,5 +1,8 @@
 import { ChartCard } from '@/components/chart-card';
-import { LineChartWidget, type LineChartPoint } from '@/components/line-chart-widget';
+import {
+    LineChartWidget,
+    type LineChartPoint,
+} from '@/components/line-chart-widget';
 
 interface TransactionChartProps {
     rangeLabel: string;
@@ -17,7 +20,9 @@ export function TransactionChart({ rangeLabel, data }: TransactionChartProps) {
         >
             <LineChartWidget
                 data={data}
-                valueFormatter={(value) => `${numberFormatter.format(value)} jt`}
+                valueFormatter={(value) =>
+                    `${numberFormatter.format(value)} jt`
+                }
             />
         </ChartCard>
     );

@@ -75,9 +75,14 @@ export function RefundStepper({ stages }: RefundStepperProps) {
                     const isLast = index === stages.length - 1;
 
                     return (
-                        <li key={stage.key} className="flex flex-1 items-start gap-3 sm:flex-col sm:items-center sm:gap-2 sm:text-center">
+                        <li
+                            key={stage.key}
+                            className="flex flex-1 items-start gap-3 sm:flex-col sm:items-center sm:gap-2 sm:text-center"
+                        >
                             <div className="flex items-center gap-3 sm:w-full sm:justify-center">
-                                <span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${circleClass(stage.status)}`}>
+                                <span
+                                    className={`flex size-9 shrink-0 items-center justify-center rounded-full ${circleClass(stage.status)}`}
+                                >
                                     <StageIcon stage={stage} />
                                 </span>
                                 {!isLast ? (

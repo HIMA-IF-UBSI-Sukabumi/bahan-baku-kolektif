@@ -5,11 +5,14 @@ namespace App\Services;
 use App\Enums\DeliveryStatus;
 use App\Enums\ParticipantStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\PoolStatus;
 use App\Models\Delivery;
 use App\Models\DeliveryTrackingHistory;
+use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\ProductReview;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
@@ -52,6 +55,12 @@ class CustomerOrderDetailService
         $latestDelivery = $participant->deliveries->sortByDesc('attempt_number')->first();
         $paidTransaction = $participant->transactions->first() ?? $this->paidTransactionFallback($participant);
         $state = $this->resolveState($participant->status, $latestDelivery);
+        $canPay = $participant->status === ParticipantStatus::PendingPayment
+            && ! $this->poolExpired($pool)
+            && ($participant->reservation_expires_at === null
+                || now()->lessThan(
+                    Carbon::parse((string) $participant->reservation_expires_at),
+                ));
 
         $isReviewed = false;
 
@@ -71,6 +80,7 @@ class CustomerOrderDetailService
                 'joinedAt' => $participant->joined_at?->toIso8601String(),
                 'state' => $state,
                 'statusLabel' => $this->resolveStatusLabel($participant->status, $latestDelivery),
+                'canPay' => $canPay,
                 'cancellationReason' => $participant->cancellation_reason,
             ],
             'stepper' => $this->buildStepper($participant, $paidTransaction, $latestDelivery, $state),
@@ -123,6 +133,21 @@ class CustomerOrderDetailService
                 'retryUrl' => route('customer.orders.delivery-retry', $participant),
             ],
         ];
+    }
+
+    private function poolExpired(?Pool $pool): bool
+    {
+        if ($pool === null) {
+            return false;
+        }
+
+        if ($pool->status === PoolStatus::Expired || $pool->status === PoolStatus::Canceled) {
+            return true;
+        }
+
+        return $pool->deadline !== null
+            && $pool->deadline->isPast()
+            && in_array($pool->status, [PoolStatus::Open, PoolStatus::MoqReached], true);
     }
 
     private function resolveState(ParticipantStatus $status, ?Delivery $latestDelivery): string

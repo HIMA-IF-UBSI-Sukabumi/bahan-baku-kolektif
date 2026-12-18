@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import type { DataTableColumn } from '@/components/data-table';
 import { cn } from '@/lib/utils';
 import { activityIcons } from '../dashboard-icons';
@@ -26,19 +27,27 @@ export const attentionColumns: DataTableColumn<AttentionItem>[] = [
     {
         key: 'action',
         className: 'text-right',
-        cell: (item) => (
-            <button
-                type="button"
-                className={cn(
-                    'shrink-0 cursor-pointer rounded px-3.5 py-1.5 font-body text-label-sm whitespace-nowrap transition-colors',
-                    item.actionTone === 'primary'
-                        ? 'bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover'
-                        : 'border border-card-border bg-light-surface-container-lowest text-warm-brown hover:bg-pale-cream',
-                )}
-            >
-                {item.actionLabel}
-            </button>
-        ),
+        cell: (item) =>
+            item.handled ? (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded bg-savings-bg px-3 py-1.5 font-body text-label-sm whitespace-nowrap text-savings-green">
+                    Sudah Ditangani
+                </span>
+            ) : (
+                <Link
+                    href={item.actionUrl}
+                    method="post"
+                    as="button"
+                    preserveScroll
+                    className={cn(
+                        'shrink-0 cursor-pointer rounded px-3.5 py-1.5 font-body text-label-sm whitespace-nowrap transition-colors',
+                        item.actionTone === 'primary'
+                            ? 'bg-harvest-amber text-on-harvest-amber hover:bg-amber-hover'
+                            : 'border border-card-border bg-light-surface-container-lowest text-warm-brown hover:bg-pale-cream',
+                    )}
+                >
+                    {item.actionLabel}
+                </Link>
+            ),
     },
 ];
 

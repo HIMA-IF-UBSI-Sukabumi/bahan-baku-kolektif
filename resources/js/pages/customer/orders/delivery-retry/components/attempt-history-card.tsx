@@ -11,7 +11,11 @@ function formatDate(value: string | null): string {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return '-';
     return new Intl.DateTimeFormat('id-ID', {
-        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
     }).format(date);
 }
 
@@ -29,34 +33,59 @@ function statusLabel(status: string, isFailed: boolean): string {
     return map[status] ?? status;
 }
 
-export function AttemptHistoryCard({ attempts, state }: AttemptHistoryCardProps) {
-    const showNextPlaceholder = state === 'awaiting_customer' || state === 'customer_approved';
+export function AttemptHistoryCard({
+    attempts,
+    state,
+}: AttemptHistoryCardProps) {
+    const showNextPlaceholder =
+        state === 'awaiting_customer' || state === 'customer_approved';
     const nextAttempt = (attempts[0]?.attemptNumber ?? 0) + 1;
 
     return (
         <div className="rounded-xl border border-card-border bg-white p-4 sm:p-5">
-            <h2 className="font-heading text-title-sm text-warm-brown">Riwayat percobaan kirim</h2>
+            <h2 className="font-heading text-title-sm text-warm-brown">
+                Riwayat percobaan kirim
+            </h2>
             <div className="mt-4 space-y-3">
                 {attempts.map((attempt) => (
-                    <div key={`${attempt.attemptNumber}-${attempt.trackingNumber ?? 'na'}`} className={`rounded-lg border p-3 ${attempt.isFailed ? 'border-danger-red/20 bg-light-error-container/40' : 'border-card-border bg-pale-cream'}`}>
+                    <div
+                        key={`${attempt.attemptNumber}-${attempt.trackingNumber ?? 'na'}`}
+                        className={`rounded-lg border p-3 ${attempt.isFailed ? 'border-danger-red/20 bg-light-error-container/40' : 'border-card-border bg-pale-cream'}`}
+                    >
                         <div className="flex items-start justify-between gap-3">
                             <div className="flex items-start gap-2">
                                 {attempt.isFailed ? (
-                                    <AlertCircle size={16} className="mt-0.5 shrink-0 text-danger-red" aria-hidden="true" />
+                                    <AlertCircle
+                                        size={16}
+                                        className="mt-0.5 shrink-0 text-danger-red"
+                                        aria-hidden="true"
+                                    />
                                 ) : (
-                                    <Package size={16} className="mt-0.5 shrink-0 text-primary-green" aria-hidden="true" />
+                                    <Package
+                                        size={16}
+                                        className="text-primary-green mt-0.5 shrink-0"
+                                        aria-hidden="true"
+                                    />
                                 )}
                                 <div>
-                                    <p className="font-body text-body-sm font-semibold text-warm-brown">Percobaan {attempt.attemptNumber}</p>
-                                    <p className="mt-0.5 font-body text-caption text-muted-brown">
-                                        Kurir: {attempt.courierName ?? '-'} • Resi: {attempt.trackingNumber ?? '-'}
+                                    <p className="font-body text-body-sm font-semibold text-warm-brown">
+                                        Percobaan {attempt.attemptNumber}
+                                    </p>
+                                    <p className="text-caption text-muted-brown mt-0.5 font-body">
+                                        Kurir: {attempt.courierName ?? '-'} •
+                                        Resi: {attempt.trackingNumber ?? '-'}
                                     </p>
                                     {attempt.failedAt && (
-                                        <p className="mt-0.5 font-body text-caption text-muted-brown">Gagal: {formatDate(attempt.failedAt)}</p>
+                                        <p className="text-caption text-muted-brown mt-0.5 font-body">
+                                            Gagal:{' '}
+                                            {formatDate(attempt.failedAt)}
+                                        </p>
                                     )}
                                 </div>
                             </div>
-                            <span className={`inline-flex shrink-0 rounded-full px-2.5 py-1 font-body text-label-sm ${attempt.isFailed ? 'bg-light-error-container text-danger-red' : 'bg-light-success-container text-dark-green'}`}>
+                            <span
+                                className={`inline-flex shrink-0 rounded-full px-2.5 py-1 font-body text-label-sm ${attempt.isFailed ? 'bg-light-error-container text-danger-red' : 'bg-light-success-container text-dark-green'}`}
+                            >
                                 {statusLabel(attempt.status, attempt.isFailed)}
                             </span>
                         </div>
@@ -64,10 +93,13 @@ export function AttemptHistoryCard({ attempts, state }: AttemptHistoryCardProps)
                 ))}
 
                 {showNextPlaceholder && (
-                    <div className="rounded-lg border border-dashed border-card-border bg-cream/50 p-3">
-                        <p className="font-body text-body-sm font-semibold text-medium-brown">Pengiriman ke-{nextAttempt}</p>
-                        <p className="mt-1 font-body text-caption text-muted-brown">
-                            Akan dijadwalkan oleh supplier setelah kedua pihak menyetujui kirim ulang.
+                    <div className="bg-cream/50 rounded-lg border border-dashed border-card-border p-3">
+                        <p className="font-body text-body-sm font-semibold text-medium-brown">
+                            Pengiriman ke-{nextAttempt}
+                        </p>
+                        <p className="text-caption text-muted-brown mt-1 font-body">
+                            Akan dijadwalkan oleh supplier setelah kedua pihak
+                            menyetujui kirim ulang.
                         </p>
                     </div>
                 )}

@@ -3,10 +3,13 @@
 namespace App\Services;
 
 use App\Enums\ParticipantStatus;
+use App\Enums\PoolStatus;
 use App\Models\Customer;
+use App\Models\Pool;
 use App\Models\PoolParticipant;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 class CustomerOrderHistoryService
@@ -205,6 +208,12 @@ class CustomerOrderHistoryService
         $targetQuantity = max(1, (int) ($pool?->target_quantity ?? 1));
         $currentQuantity = (int) ($pool?->current_quantity ?? 0);
         $minQuantity = (int) ($pool?->min_quantity ?? 0);
+        $canPay = $participant->status === ParticipantStatus::PendingPayment
+            && ! $this->poolExpired($pool)
+            && ($participant->reservation_expires_at === null
+                || now()->lessThan(
+                    Carbon::parse((string) $participant->reservation_expires_at),
+                ));
 
         return [
             'id' => $participant->id,
@@ -212,6 +221,7 @@ class CustomerOrderHistoryService
             'joinedAt' => $participant->joined_at?->toIso8601String(),
             'state' => $this->resolveState($participant->status),
             'statusLabel' => $this->resolveStatusLabel($participant->status),
+            'canPay' => $canPay,
             'product' => [
                 'imageUrl' => $primaryImage?->image_path
                     ? Storage::url($primaryImage->image_path)
@@ -242,6 +252,21 @@ class CustomerOrderHistoryService
             ],
             'cancellationReason' => $participant->cancellation_reason,
         ];
+    }
+
+    private function poolExpired(?Pool $pool): bool
+    {
+        if ($pool === null) {
+            return false;
+        }
+
+        if ($pool->status === PoolStatus::Expired || $pool->status === PoolStatus::Canceled) {
+            return true;
+        }
+
+        return $pool->deadline !== null
+            && $pool->deadline->isPast()
+            && in_array($pool->status, [PoolStatus::Open, PoolStatus::MoqReached], true);
     }
 
     private function resolveState(ParticipantStatus $status): string

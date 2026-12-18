@@ -1,5 +1,8 @@
 import { ChartCard } from '@/components/chart-card';
-import { PieChartWidget, type PieChartDatum } from '@/components/pie-chart-widget';
+import {
+    PieChartWidget,
+    type PieChartDatum,
+} from '@/components/pie-chart-widget';
 
 interface OrderDistributionChartProps {
     data: PieChartDatum[];
@@ -8,12 +11,12 @@ interface OrderDistributionChartProps {
 
 const numberFormatter = new Intl.NumberFormat('id-ID');
 
-export function OrderDistributionChart({ data, total }: OrderDistributionChartProps) {
+export function OrderDistributionChart({
+    data,
+    total,
+}: OrderDistributionChartProps) {
     return (
-        <ChartCard
-            title="Distribusi Status Pesanan"
-            className="lg:col-span-5"
-        >
+        <ChartCard title="Distribusi Status Pesanan" className="lg:col-span-5">
             <PieChartWidget
                 data={data}
                 centerValue={numberFormatter.format(total)}

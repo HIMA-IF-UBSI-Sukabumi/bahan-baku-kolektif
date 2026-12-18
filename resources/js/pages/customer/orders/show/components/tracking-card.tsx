@@ -71,7 +71,8 @@ export function TrackingCard({ delivery }: TrackingCardProps) {
                             Pelacakan Pengiriman
                         </h2>
                         <p className="font-body text-body-sm text-light-on-surface-variant">
-                            {delivery.courierName ?? 'Kurir belum ditetapkan'} • Estimasi tiba:{' '}
+                            {delivery.courierName ?? 'Kurir belum ditetapkan'} •
+                            Estimasi tiba:{' '}
                             {formatEstimatedArrival(delivery.estimatedArrival)}
                         </p>
                     </div>
@@ -106,21 +107,26 @@ export function TrackingCard({ delivery }: TrackingCardProps) {
                     onClick={handleCopy}
                     disabled={!delivery.trackingNumber}
                     className={cn(
-                        'inline-flex cursor-pointer items-center gap-1.5 rounded border border-card-border bg-light-surface-container-lowest px-3.5 py-2 font-body text-label-sm text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-60',
+                        'duration-state-change inline-flex cursor-pointer items-center gap-1.5 rounded border border-card-border bg-light-surface-container-lowest px-3.5 py-2 font-body text-label-sm text-warm-brown transition-colors ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-60',
                     )}
                 >
                     <Copy className="size-4" aria-hidden="true" />
-                    <span aria-live="polite">{copied ? 'Tersalin!' : 'Salin Resi'}</span>
+                    <span aria-live="polite">
+                        {copied ? 'Tersalin!' : 'Salin Resi'}
+                    </span>
                 </button>
             </div>
 
             <p className="font-body text-body-sm text-light-on-surface-variant">
-                Status terakhir: <span className="text-warm-brown">{delivery.latestStatus}</span>
+                Status terakhir:{' '}
+                <span className="text-warm-brown">{delivery.latestStatus}</span>
             </p>
 
             <TrackingTimeline items={delivery.trackingHistory} />
 
-            {delivery.attempts.length > 1 ? <DeliveryAttempts attempts={delivery.attempts} /> : null}
+            {delivery.attempts.length > 1 ? (
+                <DeliveryAttempts attempts={delivery.attempts} />
+            ) : null}
         </section>
     );
 }

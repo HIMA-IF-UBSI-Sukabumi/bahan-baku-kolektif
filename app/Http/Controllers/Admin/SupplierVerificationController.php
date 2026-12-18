@@ -132,6 +132,17 @@ class SupplierVerificationController extends Controller
             'verified_by' => $admin->id,
         ]);
 
+        Notification::query()->updateOrCreate([
+            'user_id' => $supplier->user_id,
+            'notification_type' => 'VERIFICATION_APPROVED',
+            'title' => 'Verifikasi Disetujui',
+        ], [
+            'message' => 'Verifikasi usaha "'.$supplier->business_name
+                .'" telah disetujui. Anda dapat membuka pool dan memproses pesanan.',
+            'is_read' => false,
+            'read_at' => null,
+        ]);
+
         return redirect()->back()->with('success', 'Supplier berhasil disetujui.');
     }
 
@@ -141,11 +152,25 @@ class SupplierVerificationController extends Controller
     ): RedirectResponse {
         $admin = $this->authorizeAdmin($request);
 
+        $reason = (string) $request->validated('rejection_reason');
+
         $supplier->update([
             'verification_status' => VerificationStatus::Rejected,
-            'rejection_reason' => $request->validated('rejection_reason'),
+            'rejection_reason' => $reason,
             'verified_at' => now(),
             'verified_by' => $admin->id,
+        ]);
+
+        Notification::query()->updateOrCreate([
+            'user_id' => $supplier->user_id,
+            'notification_type' => 'VERIFICATION_REJECTED',
+            'title' => 'Verifikasi Ditolak',
+        ], [
+            'message' => 'Verifikasi usaha "'.$supplier->business_name
+                .'" ditolak. Alasan: '.$reason
+                .'. Perbaiki data lalu ajukan kembali.',
+            'is_read' => false,
+            'read_at' => null,
         ]);
 
         return redirect()->back()->with('success', 'Supplier berhasil ditolak.');

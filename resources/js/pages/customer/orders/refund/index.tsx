@@ -25,18 +25,41 @@ export default function RefundStatusPage({
         <>
             <Head title="Status Refund" />
 
-            <CustomerLayout title="Status Refund" notificationCount={notificationCount}>
+            <CustomerLayout
+                title="Status Refund"
+                notificationCount={notificationCount}
+            >
                 <div className="flex flex-col gap-4 sm:gap-6">
-                    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
-                        <Link href={ordersIndex.url()} className="transition-colors hover:text-amber-hover">
+                    <nav
+                        aria-label="Breadcrumb"
+                        className="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant"
+                    >
+                        <Link
+                            href={ordersIndex.url()}
+                            className="transition-colors hover:text-amber-hover"
+                        >
                             Pesanan Saya
                         </Link>
-                        <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
-                        <Link href={order.detailUrl} className="transition-colors hover:text-amber-hover">
+                        <ChevronRight
+                            size={14}
+                            className="shrink-0"
+                            aria-hidden="true"
+                        />
+                        <Link
+                            href={order.detailUrl}
+                            className="transition-colors hover:text-amber-hover"
+                        >
                             Detail Pesanan
                         </Link>
-                        <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
-                        <span className="font-label text-warm-brown" aria-current="page">
+                        <ChevronRight
+                            size={14}
+                            className="shrink-0"
+                            aria-hidden="true"
+                        />
+                        <span
+                            className="font-label text-warm-brown"
+                            aria-current="page"
+                        >
                             Status Refund
                         </span>
                     </nav>

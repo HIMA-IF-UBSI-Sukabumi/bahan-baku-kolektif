@@ -48,6 +48,7 @@ export interface OrderCardItem {
     joinedAt: string | null;
     state: OrderState;
     statusLabel: string;
+    canPay: boolean;
     product: OrderProduct;
     quantity: number;
     unit: string;

@@ -27,6 +27,7 @@ use App\Models\SupplierPayoutAccount;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -408,12 +409,11 @@ test('lists attention items only for issues that exist', function () {
         ->get(route('dashboard'))
         ->assertInertia(fn (Assert $page) => $page
             ->has('attentionItems', 4)
-            ->where('attentionItems.0', [
-                'id' => 'supplier-verification',
-                'description' => '2 supplier menunggu verifikasi',
-                'actionLabel' => 'Tinjau',
-                'actionTone' => 'primary',
-            ])
+            ->where('attentionItems.0.id', 'supplier-verification')
+            ->where('attentionItems.0.description', '2 supplier menunggu verifikasi')
+            ->where('attentionItems.0.actionLabel', 'Tinjau')
+            ->where('attentionItems.0.actionTone', 'primary')
+            ->where('attentionItems.0.handled', false)
             ->where('attentionItems.1.id', 'refund-failed')
             ->where('attentionItems.1.description', '1 refund gagal diproses')
             ->where('attentionItems.2.id', 'payout-failed')
@@ -477,4 +477,29 @@ test('returns empty safe defaults when the database has no operational data', fu
             ->where('poolStatusTotal', 0)
             ->where('orderDistributionTotal', 0)
             ->has('transactionTrend', 30));
+});
+
+test('handling an attention item notifies the related supplier and marks it handled', function () {
+    config(['cache.default' => 'array']);
+    Cache::flush();
+
+    $admin = dashboardAdmin();
+    $supplier = dashboardSupplier(VerificationStatus::Pending);
+
+    $this->actingAs($admin)
+        ->post(route('admin.dashboard.attention.handle', 'supplier-verification'))
+        ->assertRedirect()
+        ->assertSessionHas('success');
+
+    $notification = Notification::query()
+        ->where('user_id', $supplier->user_id)
+        ->where('notification_type', 'VERIFICATION_REVIEW_NOTICE')
+        ->firstOrFail();
+    expect($notification->message)->toContain($supplier->business_name);
+
+    $this->actingAs($admin)
+        ->get(route('dashboard'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('attentionItems.0.id', 'supplier-verification')
+            ->where('attentionItems.0.handled', true));
 });

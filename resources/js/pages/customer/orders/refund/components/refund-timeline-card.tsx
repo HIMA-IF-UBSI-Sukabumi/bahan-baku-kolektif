@@ -76,13 +76,17 @@ export function RefundTimelineCard({ timeline }: RefundTimelineCardProps) {
                             <StageIcon status={stage.status} />
                         </span>
                         <div className="flex-1 border-b border-card-border pb-4 last:border-b-0 last:pb-0">
-                            <p className="font-body text-label-lg text-warm-brown">{stage.label}</p>
+                            <p className="font-body text-label-lg text-warm-brown">
+                                {stage.label}
+                            </p>
                             <p className="font-body text-body-sm text-light-on-surface-variant">
                                 {formatDate(stage.at)}
                             </p>
                             <p
                                 className={`font-body text-label-sm ${
-                                    stage.status === 'current' ? 'text-amber-hover' : 'text-light-on-surface-variant'
+                                    stage.status === 'current'
+                                        ? 'text-amber-hover'
+                                        : 'text-light-on-surface-variant'
                                 }`}
                             >
                                 {statusLabel(stage.status)}

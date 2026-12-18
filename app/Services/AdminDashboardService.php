@@ -21,6 +21,7 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 class AdminDashboardService
 {
@@ -120,7 +121,7 @@ class AdminDashboardService
             'poolStatusTotal' => $poolStatus['total'],
             'orderDistribution' => $orderDistribution['data'],
             'orderDistributionTotal' => $orderDistribution['total'],
-            'attentionItems' => $this->attentionItems(),
+            'attentionItems' => $this->attentionItems($admin),
             'recentActivities' => $this->recentActivities(),
         ];
     }
@@ -288,66 +289,197 @@ class AdminDashboardService
     }
 
     /**
-     * @return list<array{id: string, description: string, actionLabel: string, actionTone: string}>
+     * @return list<array{
+     *     id: string,
+     *     description: string,
+     *     actionLabel: string,
+     *     actionTone: string,
+     *     actionUrl: string,
+     *     handled: bool
+     * }>
      */
-    private function attentionItems(): array
+    private function attentionItems(User $admin): array
     {
-        $items = [];
-
-        $pendingSuppliers = Supplier::query()
-            ->where('verification_status', VerificationStatus::Pending)
-            ->count();
-
-        if ($pendingSuppliers > 0) {
-            $items[] = [
+        $definitions = [
+            [
                 'id' => 'supplier-verification',
-                'description' => $pendingSuppliers.' supplier menunggu verifikasi',
+                'count' => Supplier::query()
+                    ->where('verification_status', VerificationStatus::Pending)
+                    ->count(),
+                'description' => static fn (int $count): string => $count.' supplier menunggu verifikasi',
                 'actionLabel' => 'Tinjau',
                 'actionTone' => 'primary',
-            ];
-        }
-
-        $failedRefunds = Refund::query()
-            ->where('refund_status', RefundStatus::Failed)
-            ->count();
-
-        if ($failedRefunds > 0) {
-            $items[] = [
+            ],
+            [
                 'id' => 'refund-failed',
-                'description' => $failedRefunds.' refund gagal diproses',
+                'count' => Refund::query()
+                    ->where('refund_status', RefundStatus::Failed)
+                    ->count(),
+                'description' => static fn (int $count): string => $count.' refund gagal diproses',
                 'actionLabel' => 'Lihat',
                 'actionTone' => 'secondary',
-            ];
-        }
-
-        $failedPayouts = SupplierPayout::query()
-            ->where('payout_status', PayoutStatus::Failed)
-            ->count();
-
-        if ($failedPayouts > 0) {
-            $items[] = [
+            ],
+            [
                 'id' => 'payout-failed',
-                'description' => $failedPayouts.' payout gagal',
+                'count' => SupplierPayout::query()
+                    ->where('payout_status', PayoutStatus::Failed)
+                    ->count(),
+                'description' => static fn (int $count): string => $count.' payout gagal',
                 'actionLabel' => 'Lihat',
                 'actionTone' => 'secondary',
-            ];
-        }
-
-        $expiredPools = Pool::query()
-            ->where('status', PoolStatus::Expired)
-            ->whereColumn('current_quantity', '<', 'min_quantity')
-            ->count();
-
-        if ($expiredPools > 0) {
-            $items[] = [
+            ],
+            [
                 'id' => 'pool-deadline',
-                'description' => $expiredPools.' pool lewat deadline sebelum MOQ',
+                'count' => Pool::query()
+                    ->where('status', PoolStatus::Expired)
+                    ->whereColumn('current_quantity', '<', 'min_quantity')
+                    ->count(),
+                'description' => static fn (int $count): string => $count.' pool lewat deadline sebelum MOQ',
                 'actionLabel' => 'Pantau',
                 'actionTone' => 'secondary',
-            ];
-        }
+            ],
+        ];
 
-        return $items;
+        return array_values(array_filter(array_map(
+            fn (array $definition): ?array => $definition['count'] > 0 ? [
+                'id' => $definition['id'],
+                'description' => ($definition['description'])($definition['count']),
+                'actionLabel' => $definition['actionLabel'],
+                'actionTone' => $definition['actionTone'],
+                'actionUrl' => route('admin.dashboard.attention.handle', $definition['id']),
+                'handled' => Cache::has($this->handledKey($admin, $definition['id'])),
+            ] : null,
+            $definitions,
+        )));
+    }
+
+    public function handleAttention(User $admin, string $id): void
+    {
+        match ($id) {
+            'supplier-verification' => $this->notifyPendingSuppliers(),
+            'refund-failed' => $this->notifyFailedRefunds(),
+            'payout-failed' => $this->notifyFailedPayouts(),
+            'pool-deadline' => $this->notifyExpiredPools(),
+            default => null,
+        };
+
+        Cache::forever($this->handledKey($admin, $id), true);
+    }
+
+    private function handledKey(User $admin, string $id): string
+    {
+        return 'admin-attention:'.$admin->id.':'.$id;
+    }
+
+    private function notifyUser(User $user, string $type, string $title, string $message): void
+    {
+        Notification::query()->firstOrCreate([
+            'user_id' => $user->id,
+            'notification_type' => $type,
+            'title' => $title,
+        ], [
+            'message' => $message,
+        ]);
+    }
+
+    private function notifyPendingSuppliers(): void
+    {
+        $rows = Supplier::query()
+            ->where('verification_status', VerificationStatus::Pending)
+            ->get(['user_id', 'business_name']);
+
+        foreach ($rows as $row) {
+            $user = User::query()->find($row->user_id);
+
+            if ($user === null) {
+                continue;
+            }
+
+            $this->notifyUser(
+                $user,
+                'VERIFICATION_REVIEW_NOTICE',
+                'Verifikasi sedang ditinjau',
+                'Data verifikasi usaha "'.$row->business_name.'" sedang ditinjau admin.',
+            );
+        }
+    }
+
+    private function notifyFailedRefunds(): void
+    {
+        $rows = Refund::query()
+            ->where('refund_status', RefundStatus::Failed)
+            ->join('pool_participants', 'pool_participants.id', '=', 'refunds.pool_participant_id')
+            ->join('customers', 'customers.id', '=', 'pool_participants.customer_id')
+            ->get(['customers.user_id', 'refunds.refund_code']);
+
+        foreach ($rows as $row) {
+            $user = User::query()
+                ->whereKey((string) $row->getAttribute('user_id'))
+                ->first();
+
+            if ($user === null) {
+                continue;
+            }
+
+            $this->notifyUser(
+                $user,
+                'REFUND_FAILED',
+                'Refund perlu ditangani',
+                'Refund '.(string) $row->getAttribute('refund_code').' gagal diproses. Admin sedang menangani.',
+            );
+        }
+    }
+
+    private function notifyFailedPayouts(): void
+    {
+        $rows = SupplierPayout::query()
+            ->where('payout_status', PayoutStatus::Failed)
+            ->join('suppliers', 'suppliers.id', '=', 'supplier_payouts.supplier_id')
+            ->get(['suppliers.user_id', 'supplier_payouts.payout_code']);
+
+        foreach ($rows as $row) {
+            $user = User::query()
+                ->whereKey((string) $row->getAttribute('user_id'))
+                ->first();
+
+            if ($user === null) {
+                continue;
+            }
+
+            $this->notifyUser(
+                $user,
+                'PAYOUT_FAILED',
+                'Payout perlu ditangani',
+                'Payout '.(string) $row->getAttribute('payout_code').' gagal. Admin sedang menangani.',
+            );
+        }
+    }
+
+    private function notifyExpiredPools(): void
+    {
+        $rows = Pool::query()
+            ->where('status', PoolStatus::Expired)
+            ->whereColumn('current_quantity', '<', 'min_quantity')
+            ->join('products', 'products.id', '=', 'pools.product_id')
+            ->join('suppliers', 'suppliers.id', '=', 'products.supplier_id')
+            ->get(['suppliers.user_id', 'pools.title']);
+
+        foreach ($rows as $row) {
+            $user = User::query()
+                ->whereKey((string) $row->getAttribute('user_id'))
+                ->first();
+
+            if ($user === null) {
+                continue;
+            }
+
+            $this->notifyUser(
+                $user,
+                'POOL_DEADLINE_REACHED',
+                'Pool perlu ditangani',
+                'Pool "'.(string) $row->getAttribute('title').'" lewat deadline sebelum MOQ. Admin sedang memantau.',
+            );
+        }
     }
 
     /**

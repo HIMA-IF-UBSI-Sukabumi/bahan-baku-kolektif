@@ -8,15 +8,26 @@ interface RejectRetryDialogProps {
     onClose: () => void;
 }
 
-export function RejectRetryDialog({ open, processing, onConfirm, onClose }: RejectRetryDialogProps) {
+export function RejectRetryDialog({
+    open,
+    processing,
+    onConfirm,
+    onClose,
+}: RejectRetryDialogProps) {
     return (
-        <Modal open={open} title="Tolak kirim ulang?" onClose={onClose} width="sm">
+        <Modal
+            open={open}
+            title="Tolak kirim ulang?"
+            onClose={onClose}
+            width="sm"
+        >
             <div className="flex items-start gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-light-error-container text-danger-red">
                     <TriangleAlert size={20} aria-hidden="true" />
                 </span>
                 <p className="font-body text-body-sm text-medium-brown">
-                    Pesananmu akan direfund dan keputusan ini tidak dapat diubah.
+                    Pesananmu akan direfund dan keputusan ini tidak dapat
+                    diubah.
                 </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-end gap-2.5 border-t border-card-border pt-4">

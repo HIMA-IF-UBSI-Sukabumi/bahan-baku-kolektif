@@ -77,6 +77,7 @@ export interface OrderDetail {
     joinedAt: string | null;
     state: OrderState;
     statusLabel: string;
+    canPay: boolean;
     cancellationReason: string | null;
 }
 
@@ -88,7 +89,11 @@ export interface OrderDetailPageProps {
     payment: OrderPaymentSummary;
     product: OrderProductDetail;
     review: { isReviewed: boolean; reviewUrl: string | null };
-    refund: { refundCode: string; amount: number; refundUrl: string | null } | null;
+    refund: {
+        refundCode: string;
+        amount: number;
+        refundUrl: string | null;
+    } | null;
     retry: { deadline: string | null; retryUrl: string | null };
     notificationCount: number;
 }

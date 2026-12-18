@@ -56,7 +56,8 @@ export function OrderStepper({ stages }: OrderStepperProps) {
         >
             <ol className="flex flex-col gap-3 lg:grid lg:grid-cols-5 lg:gap-4">
                 {stages.map((stage) => {
-                    const Icon = stage.status === 'done' ? Check : iconForKey(stage.key);
+                    const Icon =
+                        stage.status === 'done' ? Check : iconForKey(stage.key);
                     const isCurrent = stage.status === 'current';
                     const isDone = stage.status === 'done';
 
@@ -69,8 +70,10 @@ export function OrderStepper({ stages }: OrderStepperProps) {
                             <span
                                 className={cn(
                                     'flex size-7 shrink-0 items-center justify-center rounded-full sm:size-8',
-                                    isDone && 'bg-savings-bg text-savings-green',
-                                    isCurrent && 'bg-harvest-amber text-on-harvest-amber',
+                                    isDone &&
+                                        'bg-savings-bg text-savings-green',
+                                    isCurrent &&
+                                        'bg-harvest-amber text-on-harvest-amber',
                                     !isDone &&
                                         !isCurrent &&
                                         'border border-card-border bg-light-surface-container-lowest text-light-on-surface-variant',

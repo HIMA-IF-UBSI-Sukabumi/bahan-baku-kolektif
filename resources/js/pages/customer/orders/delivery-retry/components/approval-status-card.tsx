@@ -14,14 +14,18 @@ function formatDate(value: string | null): string {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return '-';
     return new Intl.DateTimeFormat('id-ID', {
-        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
     }).format(date);
 }
 
 function StatusBadge({ status }: { status: RetryApprovalStatus }) {
     if (status === 'approved') {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-light-success-container px-2.5 py-1 font-body text-label-sm text-dark-green">
+            <span className="bg-light-success-container text-dark-green inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-body text-label-sm">
                 <CheckCircle2 size={14} aria-hidden="true" />
                 Menyetujui
             </span>
@@ -43,31 +47,63 @@ function StatusBadge({ status }: { status: RetryApprovalStatus }) {
     );
 }
 
-function ApprovalItem({ label, name, status, at }: { label: string; name: string; status: RetryApprovalStatus; at: string | null }) {
+function ApprovalItem({
+    label,
+    name,
+    status,
+    at,
+}: {
+    label: string;
+    name: string;
+    status: RetryApprovalStatus;
+    at: string | null;
+}) {
     return (
         <div className="rounded-lg border border-card-border bg-pale-cream p-4">
-            <p className="font-body text-label-sm uppercase tracking-wide text-muted-brown">{label}</p>
-            <p className="mt-1 font-body text-body-sm font-semibold text-warm-brown">{name}</p>
+            <p className="text-muted-brown font-body text-label-sm tracking-wide uppercase">
+                {label}
+            </p>
+            <p className="mt-1 font-body text-body-sm font-semibold text-warm-brown">
+                {name}
+            </p>
             <div className="mt-3">
                 <StatusBadge status={status} />
             </div>
-            <p className="mt-2 font-body text-caption text-muted-brown">
-                {status === 'waiting' ? 'Menunggu keputusan.' : `Diperbarui: ${formatDate(at)}`}
+            <p className="text-caption text-muted-brown mt-2 font-body">
+                {status === 'waiting'
+                    ? 'Menunggu keputusan.'
+                    : `Diperbarui: ${formatDate(at)}`}
             </p>
         </div>
     );
 }
 
-export function ApprovalStatusCard({ approval, supplierName }: ApprovalStatusCardProps) {
+export function ApprovalStatusCard({
+    approval,
+    supplierName,
+}: ApprovalStatusCardProps) {
     return (
         <div className="rounded-xl border border-card-border bg-white p-4 sm:p-5">
-            <h2 className="font-heading text-title-sm text-warm-brown">Status persetujuan</h2>
-            <p className="mt-1 font-body text-body-sm text-muted-brown">
-                Kirim ulang hanya berjalan jika kamu dan supplier sama-sama menyetujui.
+            <h2 className="font-heading text-title-sm text-warm-brown">
+                Status persetujuan
+            </h2>
+            <p className="text-muted-brown mt-1 font-body text-body-sm">
+                Kirim ulang hanya berjalan jika kamu dan supplier sama-sama
+                menyetujui.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <ApprovalItem label="Kamu" name="Keputusan kamu" status={approval.customer.status} at={approval.customer.at} />
-                <ApprovalItem label="Supplier" name={supplierName} status={approval.supplier.status} at={approval.supplier.at} />
+                <ApprovalItem
+                    label="Kamu"
+                    name="Keputusan kamu"
+                    status={approval.customer.status}
+                    at={approval.customer.at}
+                />
+                <ApprovalItem
+                    label="Supplier"
+                    name={supplierName}
+                    status={approval.supplier.status}
+                    at={approval.supplier.at}
+                />
             </div>
         </div>
     );

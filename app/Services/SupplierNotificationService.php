@@ -124,17 +124,20 @@ final class SupplierNotificationService
                         ? 'Lebih lama'
                         : $this->timeGroup($createdAt),
                     'icon' => match ($type) {
-                        'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED' => 'check-circle',
+                        'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED', 'VERIFICATION_APPROVED' => 'check-circle',
+                        'VERIFICATION_REJECTED' => 'alert-circle',
                         'PAYMENT_FAILED', 'PAYMENT_CANCELLED', 'DELIVERY_FAILED' => 'alert-circle',
                         'PAYMENT_EXPIRED', 'PAYMENT_PENDING', 'RESERVATION_EXPIRING',
                         'POOL_DEADLINE_REACHED', 'POOL_EXTENSION_REQUIRED',
-                        'RETRY_DEADLINE_EXPIRED' => 'clock',
+                        'RETRY_DEADLINE_EXPIRED', 'VERIFICATION_REVIEW_NOTICE' => 'clock',
                         'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'truck',
                         'REFUND_CREATED', 'REFUND_COMPLETED', 'PAYOUT_PAID', 'PAYOUT_FAILED' => 'wallet',
                         default => 'layers',
                     },
                     'tone' => match ($type) {
-                        'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED', 'REFUND_COMPLETED' => 'green',
+                        'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED', 'REFUND_COMPLETED',
+                        'VERIFICATION_APPROVED' => 'green',
+                        'VERIFICATION_REJECTED' => 'red',
                         'PAYMENT_FAILED', 'PAYMENT_CANCELLED', 'DELIVERY_FAILED',
                         'POOL_DEADLINE_REACHED', 'PAYOUT_FAILED', 'RETRY_DEADLINE_EXPIRED' => 'red',
                         'PAYOUT_PAID' => 'green',
@@ -185,6 +188,8 @@ final class SupplierNotificationService
                 'PAYMENT_SUCCESS', 'PAYMENT_PENDING', 'PAYMENT_FAILED',
                 'PAYMENT_CANCELLED', 'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING',
                 'PAYOUT_PAID', 'PAYOUT_FAILED',
+                'VERIFICATION_APPROVED', 'VERIFICATION_REJECTED',
+                'VERIFICATION_REVIEW_NOTICE',
             ],
         };
     }
@@ -212,6 +217,15 @@ final class SupplierNotificationService
 
         if (in_array($type, ['PAYOUT_PAID', 'PAYOUT_FAILED'], true)) {
             return route('supplier.payouts.index');
+        }
+
+        if ($type === 'VERIFICATION_APPROVED') {
+            return route('supplier.dashboard');
+        }
+
+        if ($type === 'VERIFICATION_REJECTED'
+            || $type === 'VERIFICATION_REVIEW_NOTICE') {
+            return route('supplier.profile.show');
         }
 
         if ($poolId !== null && in_array($type, [
@@ -248,6 +262,18 @@ final class SupplierNotificationService
                 'url' => $url,
                 'tone' => $type === 'PAYOUT_FAILED' ? 'red' : 'amber',
             ];
+        }
+
+        if ($type === 'VERIFICATION_APPROVED') {
+            return ['label' => 'Lihat Dashboard', 'url' => $url, 'tone' => 'amber'];
+        }
+
+        if ($type === 'VERIFICATION_REJECTED') {
+            return ['label' => 'Perbaiki Profil', 'url' => $url, 'tone' => 'amber'];
+        }
+
+        if ($type === 'VERIFICATION_REVIEW_NOTICE') {
+            return ['label' => 'Lengkapi Profil', 'url' => $url, 'tone' => 'amber'];
         }
 
         return null;

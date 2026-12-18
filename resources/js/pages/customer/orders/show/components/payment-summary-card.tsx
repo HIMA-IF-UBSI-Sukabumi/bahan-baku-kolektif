@@ -34,7 +34,10 @@ function formatPaidAt(value: string | null): string | null {
     return dateFormatter.format(date);
 }
 
-export function PaymentSummaryCard({ transactionCode, payment }: PaymentSummaryCardProps) {
+export function PaymentSummaryCard({
+    transactionCode,
+    payment,
+}: PaymentSummaryCardProps) {
     const paidAt = formatPaidAt(payment.paidAt);
 
     return (
@@ -45,21 +48,29 @@ export function PaymentSummaryCard({ transactionCode, payment }: PaymentSummaryC
 
             <div className="flex flex-col gap-2 font-body text-body-sm">
                 <div className="flex justify-between gap-2">
-                    <span className="text-light-on-surface-variant">Kode transaksi</span>
+                    <span className="text-light-on-surface-variant">
+                        Kode transaksi
+                    </span>
                     <span className="font-mono text-label-sm text-warm-brown tabular-nums">
                         {transactionCode ?? '-'}
                     </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                    <span className="text-light-on-surface-variant">Metode bayar</span>
+                    <span className="text-light-on-surface-variant">
+                        Metode bayar
+                    </span>
                     <span className="font-body text-label-sm text-warm-brown">
                         {payment.paymentMethod ?? '-'}
                     </span>
                 </div>
                 {paidAt ? (
                     <div className="flex justify-between gap-2">
-                        <span className="text-light-on-surface-variant">Dibayar pada</span>
-                        <span className="font-body text-label-sm text-warm-brown">{paidAt}</span>
+                        <span className="text-light-on-surface-variant">
+                            Dibayar pada
+                        </span>
+                        <span className="font-body text-label-sm text-warm-brown">
+                            {paidAt}
+                        </span>
                     </div>
                 ) : null}
 
@@ -67,7 +78,8 @@ export function PaymentSummaryCard({ transactionCode, payment }: PaymentSummaryC
 
                 <div className="flex justify-between gap-2">
                     <span className="text-warm-brown">
-                        {payment.quantity} {payment.unit} x {currencyFormatter.format(payment.unitPrice)}
+                        {payment.quantity} {payment.unit} x{' '}
+                        {currencyFormatter.format(payment.unitPrice)}
                     </span>
                     <span className="font-body text-label-lg text-warm-brown tabular-nums">
                         {currencyFormatter.format(payment.subtotal)}
@@ -80,22 +92,34 @@ export function PaymentSummaryCard({ transactionCode, payment }: PaymentSummaryC
                     </span>
                 </div>
                 <div className="flex justify-between gap-2 text-savings-green">
-                    <span>Subsidi ongkir supplier ({payment.shippingSharePercent}%)</span>
+                    <span>
+                        Subsidi ongkir supplier ({payment.shippingSharePercent}
+                        %)
+                    </span>
                     <span className="font-body text-label-lg tabular-nums">
-                        - {currencyFormatter.format(payment.supplierShippingShare)}
+                        -{' '}
+                        {currencyFormatter.format(
+                            payment.supplierShippingShare,
+                        )}
                     </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                    <span className="text-light-on-surface-variant">Ongkir ditanggung customer</span>
+                    <span className="text-light-on-surface-variant">
+                        Ongkir ditanggung customer
+                    </span>
                     <span className="font-body text-label-lg text-warm-brown tabular-nums">
-                        {currencyFormatter.format(payment.customerShippingAmount)}
+                        {currencyFormatter.format(
+                            payment.customerShippingAmount,
+                        )}
                     </span>
                 </div>
 
                 <div className="my-1 border-t border-card-border" />
 
                 <div className="flex items-center justify-between gap-2">
-                    <span className="font-headline text-title-md text-warm-brown">Total dibayar</span>
+                    <span className="font-headline text-title-md text-warm-brown">
+                        Total dibayar
+                    </span>
                     <span className="font-headline text-title-lg text-warm-brown tabular-nums">
                         {currencyFormatter.format(payment.totalAmount)}
                     </span>

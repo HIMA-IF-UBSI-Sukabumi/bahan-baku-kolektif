@@ -32,6 +32,8 @@ export interface AttentionItem {
     description: string;
     actionLabel: string;
     actionTone: AttentionTone;
+    actionUrl: string;
+    handled: boolean;
 }
 
 export interface ActivityItem {

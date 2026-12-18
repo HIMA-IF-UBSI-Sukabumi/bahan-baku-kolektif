@@ -43,7 +43,7 @@ export default function Landing({
             <Head title="Belanja Bahan Baku Bareng, Harga Jadi Lebih Hemat" />
 
             <LandingLayout
-                appName={appName}
+                appName='BahanBakuKolektif'
                 isAuthenticated={isAuthenticated}
 
                 authenticatedHref={authenticatedHref}

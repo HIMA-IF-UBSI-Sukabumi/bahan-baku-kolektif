@@ -35,7 +35,10 @@ export function ExistingReviewCard({ review }: ExistingReviewCardProps) {
                 </p>
             </div>
 
-            <div className="flex items-center gap-0.5" aria-label={`${review.rate} dari 5 bintang`}>
+            <div
+                className="flex items-center gap-0.5"
+                aria-label={`${review.rate} dari 5 bintang`}
+            >
                 {[1, 2, 3, 4, 5].map((star) => (
                     <Star
                         key={star}
@@ -51,7 +54,7 @@ export function ExistingReviewCard({ review }: ExistingReviewCardProps) {
             </div>
 
             {review.description ? (
-                <p className="whitespace-pre-line font-body text-body-md text-warm-brown">
+                <p className="font-body text-body-md whitespace-pre-line text-warm-brown">
                     {review.description}
                 </p>
             ) : null}

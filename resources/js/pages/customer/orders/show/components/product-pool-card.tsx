@@ -9,7 +9,9 @@ interface ProductPoolCardProps {
 export function ProductPoolCard({ product }: ProductPoolCardProps) {
     return (
         <section className="flex flex-col gap-3 rounded-lg border border-card-border bg-light-surface-container-lowest p-5 shadow-sm">
-            <h2 className="font-headline text-title-md text-warm-brown">Produk & Pool</h2>
+            <h2 className="font-headline text-title-md text-warm-brown">
+                Produk & Pool
+            </h2>
 
             <div className="flex items-center gap-3.5">
                 {product.imageUrl ? (
@@ -25,7 +27,9 @@ export function ProductPoolCard({ product }: ProductPoolCardProps) {
                 )}
 
                 <div className="min-w-0 flex-1">
-                    <p className="font-body text-label-lg text-warm-brown">{product.title}</p>
+                    <p className="font-body text-label-lg text-warm-brown">
+                        {product.title}
+                    </p>
                     <p className="font-body text-body-sm text-light-on-surface-variant">
                         {product.supplierName}
                     </p>

@@ -1,5 +1,6 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { AdminLayout } from '@/components/admin-layout';
+import { FlashNotice } from '@/components/flash-notice';
 import { dashboard } from '@/routes';
 import { AttentionTable } from './components/attention-table';
 import { DateRangeFilter } from './components/date-range-filter';
@@ -23,6 +24,8 @@ export default function Dashboard({
     attentionItems,
     recentActivities,
 }: DashboardProps) {
+    const { props } = usePage();
+
     const changeRange = (value: DashboardRange): void => {
         router.get(
             dashboard.url(),
@@ -57,6 +60,8 @@ export default function Dashboard({
 
                     <DateRangeFilter range={range} onChange={changeRange} />
                 </div>
+
+                <FlashNotice message={props.flash?.success} tone="success" />
 
                 <MetricCards cards={statCards} />
 

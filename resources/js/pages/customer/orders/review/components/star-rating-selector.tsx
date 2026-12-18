@@ -28,9 +28,7 @@ export function StarRatingSelector({
     const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
     const activeValue = hovered || value;
     const activeLabel =
-        activeValue > 0
-            ? RATING_LABELS[activeValue]
-            : 'Pilih bintang (1–5)';
+        activeValue > 0 ? RATING_LABELS[activeValue] : 'Pilih bintang (1–5)';
 
     const handleKeyDown = (
         event: KeyboardEvent<HTMLDivElement>,
@@ -108,11 +106,19 @@ export function StarRatingSelector({
                                 role="radio"
                                 aria-checked={isSelected}
                                 aria-label={`${star} bintang - ${RATING_LABELS[star]}`}
-                                tabIndex={value === 0 ? (star === 1 ? 0 : -1) : star === value ? 0 : -1}
+                                tabIndex={
+                                    value === 0
+                                        ? star === 1
+                                            ? 0
+                                            : -1
+                                        : star === value
+                                          ? 0
+                                          : -1
+                                }
                                 onMouseEnter={() => setHovered(star)}
                                 onClick={() => onChange(star)}
                                 className={cn(
-                                    'rounded p-1 transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
+                                    'duration-state-change rounded p-1 transition-colors ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber',
                                     filled
                                         ? 'text-amber-accent'
                                         : 'text-light-surface-dim hover:text-amber-accent',

@@ -2,7 +2,10 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { CustomerLayout } from '@/components/customer-layout';
-import { index as ordersIndex, show as orderShow } from '@/routes/customer/orders';
+import {
+    index as ordersIndex,
+    show as orderShow,
+} from '@/routes/customer/orders';
 import { approve, reject } from '@/routes/customer/orders/delivery-retry';
 import { ApprovalStatusCard } from './components/approval-status-card';
 import { AttemptHistoryCard } from './components/attempt-history-card';
@@ -44,7 +47,9 @@ export default function DeliveryRetryPage({
     notificationCount,
 }: DeliveryRetryPageProps) {
     const { errors } = usePage<{ errors: { decision?: string } }>().props;
-    const [processing, setProcessing] = useState<'approve' | 'reject' | null>(null);
+    const [processing, setProcessing] = useState<'approve' | 'reject' | null>(
+        null,
+    );
     const [rejectOpen, setRejectOpen] = useState(false);
 
     const canDecide = state === 'awaiting_customer';
@@ -53,63 +58,104 @@ export default function DeliveryRetryPage({
     const postAction = (action: 'approve' | 'reject') => {
         const route = action === 'approve' ? approve : reject;
         setProcessing(action);
-        router.post(route.url({ participant: order.id }), {}, {
-            preserveScroll: true,
-            onFinish: () => {
-                setProcessing(null);
-                setRejectOpen(false);
+        router.post(
+            route.url({ participant: order.id }),
+            {},
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessing(null);
+                    setRejectOpen(false);
+                },
             },
-        });
+        );
     };
 
     return (
         <>
             <Head title="Keputusan Kirim Ulang" />
 
-            <CustomerLayout title="Keputusan Kirim Ulang" notificationCount={notificationCount}>
-                <div className={`flex flex-col gap-4 sm:gap-6 ${canDecide ? 'pb-44 lg:pb-0' : ''}`}>
-                    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-muted-brown">
-                        <Link href={ordersIndex.url()} className="transition-colors hover:text-primary-green">
+            <CustomerLayout
+                title="Keputusan Kirim Ulang"
+                notificationCount={notificationCount}
+            >
+                <div
+                    className={`flex flex-col gap-4 sm:gap-6 ${canDecide ? 'pb-44 lg:pb-0' : ''}`}
+                >
+                    <nav
+                        aria-label="Breadcrumb"
+                        className="text-muted-brown flex flex-wrap items-center gap-1.5 font-body text-body-sm"
+                    >
+                        <Link
+                            href={ordersIndex.url()}
+                            className="hover:text-primary-green transition-colors"
+                        >
                             Pesanan Saya
                         </Link>
-                        <ChevronRight size={14} className="shrink-0 text-soft-brown" aria-hidden="true" />
-                        <Link href={detailUrl} className="transition-colors hover:text-primary-green">
+                        <ChevronRight
+                            size={14}
+                            className="text-soft-brown shrink-0"
+                            aria-hidden="true"
+                        />
+                        <Link
+                            href={detailUrl}
+                            className="hover:text-primary-green transition-colors"
+                        >
                             Detail Pesanan
                         </Link>
-                        <ChevronRight size={14} className="shrink-0 text-soft-brown" aria-hidden="true" />
-                        <span className="font-medium text-warm-brown">Keputusan Kirim Ulang</span>
+                        <ChevronRight
+                            size={14}
+                            className="text-soft-brown shrink-0"
+                            aria-hidden="true"
+                        />
+                        <span className="font-medium text-warm-brown">
+                            Keputusan Kirim Ulang
+                        </span>
                     </nav>
 
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div>
-                            <p className="font-body text-label-sm uppercase tracking-wide text-muted-brown">
-                                {order.transactionCode ? `${order.transactionCode} • ` : ''}
+                            <p className="text-muted-brown font-body text-label-sm tracking-wide uppercase">
+                                {order.transactionCode
+                                    ? `${order.transactionCode} • `
+                                    : ''}
                                 {order.poolTitle}
                             </p>
-                            <h1 className="mt-1 font-heading text-title-md text-warm-brown sm:text-title-lg">
+                            <h1 className="font-heading mt-1 text-title-md text-warm-brown sm:text-title-lg">
                                 Pengiriman perlu keputusanmu
                             </h1>
                             <p className="mt-1 font-body text-body-sm text-medium-brown">
                                 {order.productTitle} • {order.supplierName}
                             </p>
                         </div>
-                        <span className={`inline-flex w-fit items-center rounded-full px-3 py-1.5 font-body text-label-sm font-semibold ${statusBadgeClass(state)}`}>
+                        <span
+                            className={`inline-flex w-fit items-center rounded-full px-3 py-1.5 font-body text-label-sm font-semibold ${statusBadgeClass(state)}`}
+                        >
                             {statusLabel(state)}
                         </span>
                     </div>
 
                     <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
                         <div className="flex flex-col gap-4 lg:col-span-7">
-                            <RetryAlertBanner reason={alert.reason} attemptNumber={alert.attemptNumber} />
+                            <RetryAlertBanner
+                                reason={alert.reason}
+                                attemptNumber={alert.attemptNumber}
+                            />
                             <RetryCountdownCard
                                 deadline={deadline.retryDecisionDeadline}
                                 remainingPercent={deadline.remainingPercent}
                                 isExpired={deadline.isExpired}
                             />
-                            <ApprovalStatusCard approval={approval} supplierName={order.supplierName} />
+                            <ApprovalStatusCard
+                                approval={approval}
+                                supplierName={order.supplierName}
+                            />
 
                             {errors.decision && canDecide && (
-                                <p role="alert" className="rounded-lg border border-danger-red/20 bg-light-error-container px-3 py-2 font-body text-body-sm text-danger-red lg:hidden">
+                                <p
+                                    role="alert"
+                                    className="rounded-lg border border-danger-red/20 bg-light-error-container px-3 py-2 font-body text-body-sm text-danger-red lg:hidden"
+                                >
                                     {errors.decision}
                                 </p>
                             )}
@@ -134,7 +180,10 @@ export default function DeliveryRetryPage({
                         </div>
 
                         <div className="flex flex-col gap-4 lg:col-span-5">
-                            <AttemptHistoryCard attempts={attempts} state={state} />
+                            <AttemptHistoryCard
+                                attempts={attempts}
+                                state={state}
+                            />
                             <RefundEstimateCard estimate={refundEstimate} />
                         </div>
                     </div>

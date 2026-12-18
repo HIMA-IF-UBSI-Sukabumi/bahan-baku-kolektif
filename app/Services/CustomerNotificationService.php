@@ -145,7 +145,7 @@ final class CustomerNotificationService
                 'timeGroup' => $createdAt === null ? 'Lebih lama' : $this->timeGroup($createdAt),
                 'icon' => match ($notification->notification_type) {
                     'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED' => 'check-circle',
-                    'PAYMENT_FAILED', 'DELIVERY_FAILED' => 'alert-circle',
+                    'PAYMENT_FAILED', 'DELIVERY_FAILED', 'REFUND_FAILED' => 'alert-circle',
                     'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING' => 'clock',
                     'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'truck',
                     'REFUND_CREATED', 'REFUND_COMPLETED' => 'wallet',
@@ -153,7 +153,7 @@ final class CustomerNotificationService
                 },
                 'tone' => match ($notification->notification_type) {
                     'PAYMENT_SUCCESS', 'DELIVERY_DELIVERED', 'REFUND_COMPLETED' => 'green',
-                    'PAYMENT_FAILED', 'DELIVERY_FAILED' => 'red',
+                    'PAYMENT_FAILED', 'DELIVERY_FAILED', 'REFUND_FAILED' => 'red',
                     'DELIVERY_SHIPPED', 'RETRY_APPROVED' => 'blue',
                     default => 'amber',
                 },
@@ -206,6 +206,14 @@ final class CustomerNotificationService
             ];
         }
 
+        if ($type === 'REFUND_FAILED') {
+            return [
+                'label' => 'Lihat Refund',
+                'url' => route('customer.orders.refund', $participant),
+                'tone' => 'red',
+            ];
+        }
+
         $productId = $participant->pool?->product_id;
 
         if ($type === 'DELIVERY_DELIVERED'
@@ -230,7 +238,7 @@ final class CustomerNotificationService
             return 'shipping';
         }
 
-        if (in_array($type, ['REFUND_CREATED', 'REFUND_COMPLETED'], true)) {
+        if (in_array($type, ['REFUND_CREATED', 'REFUND_COMPLETED', 'REFUND_FAILED'], true)) {
             return 'refund';
         }
 
@@ -242,7 +250,7 @@ final class CustomerNotificationService
     {
         return match ($category) {
             'shipping' => ['DELIVERY_FAILED', 'DELIVERY_SHIPPED', 'DELIVERY_DELIVERED', 'RETRY_APPROVED'],
-            'refund' => ['REFUND_CREATED', 'REFUND_COMPLETED'],
+            'refund' => ['REFUND_CREATED', 'REFUND_COMPLETED', 'REFUND_FAILED'],
             default => [
                 'POOL_MOQ_REACHED', 'PAYMENT_SUCCESS', 'PAYMENT_FAILED', 'PAYMENT_EXPIRED', 'RESERVATION_EXPIRING',
             ],

@@ -36,7 +36,10 @@ export function OrderDetailHeader({ order }: OrderDetailHeaderProps) {
                     <h1 className="font-headline text-headline-md text-warm-brown tabular-nums">
                         {order.transactionCode ?? 'Kode TRX belum tersedia'}
                     </h1>
-                    <OrderStatusBadge state={order.state} label={order.statusLabel} />
+                    <OrderStatusBadge
+                        state={order.state}
+                        label={order.statusLabel}
+                    />
                 </div>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                     Dipesan pada {formatJoinedAt(order.joinedAt)}

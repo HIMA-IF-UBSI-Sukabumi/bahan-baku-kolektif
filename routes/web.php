@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardAttentionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OperationalMonitoringController;
 use App\Http\Controllers\Admin\SupplierVerificationController;
@@ -270,6 +271,10 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:ADMIN'])
     ->group(function () {
+        Route::get('/dashboard', DashboardController::class)
+            ->name('dashboard');
+        Route::post('/dashboard/attention/{item}/handle', DashboardAttentionController::class)
+            ->name('dashboard.attention.handle');
         Route::get('/categories', [CategoryController::class, 'index'])
             ->name('categories.index');
         Route::post('/categories', [CategoryController::class, 'store'])

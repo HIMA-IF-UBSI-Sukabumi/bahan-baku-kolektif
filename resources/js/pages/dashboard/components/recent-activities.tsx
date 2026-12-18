@@ -9,10 +9,7 @@ interface RecentActivitiesProps {
 
 export function RecentActivities({ activities }: RecentActivitiesProps) {
     return (
-        <ChartCard
-            title="Aktivitas Terbaru"
-            className="lg:col-span-7"
-        >
+        <ChartCard title="Aktivitas Terbaru" className="lg:col-span-7">
             <DataTable
                 columns={activityColumns}
                 rows={activities}

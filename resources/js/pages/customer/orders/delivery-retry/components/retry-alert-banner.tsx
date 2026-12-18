@@ -5,7 +5,10 @@ interface RetryAlertBannerProps {
     attemptNumber: number;
 }
 
-export function RetryAlertBanner({ reason, attemptNumber }: RetryAlertBannerProps) {
+export function RetryAlertBanner({
+    reason,
+    attemptNumber,
+}: RetryAlertBannerProps) {
     return (
         <div
             role="alert"
@@ -23,7 +26,9 @@ export function RetryAlertBanner({ reason, attemptNumber }: RetryAlertBannerProp
                         Paket tidak berhasil diterima pada percobaan ini.
                     </p>
                     <p className="mt-2 font-body text-body-sm text-medium-brown">
-                        <span className="font-semibold text-warm-brown">Alasan dari kurir:</span>{' '}
+                        <span className="font-semibold text-warm-brown">
+                            Alasan dari kurir:
+                        </span>{' '}
                         {reason}
                     </p>
                 </div>

@@ -1,4 +1,7 @@
-import { BarChartWidget, type BarChartDatum } from '@/components/bar-chart-widget';
+import {
+    BarChartWidget,
+    type BarChartDatum,
+} from '@/components/bar-chart-widget';
 import { ChartCard } from '@/components/chart-card';
 
 interface PoolStatusChartProps {

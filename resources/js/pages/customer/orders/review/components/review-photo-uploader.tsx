@@ -99,14 +99,13 @@ export function ReviewPhotoUploader({
 
             <label
                 htmlFor="review-photo-input"
-                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-card-border bg-pale-cream p-4 text-center transition-colors duration-state-change ease-state-change hover:border-harvest-amber sm:p-6"
+                className="duration-state-change flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-card-border bg-pale-cream p-4 text-center transition-colors ease-state-change hover:border-harvest-amber sm:p-6"
             >
                 <span className="flex size-10 items-center justify-center rounded-full border border-card-border bg-light-surface-container-lowest text-warm-brown sm:size-11">
                     <Camera className="size-5" aria-hidden="true" />
                 </span>
                 <span className="font-body text-label-lg text-warm-brown">
-                    Tarik &amp; lepas foto di sini, atau klik untuk memilih
-                    file
+                    Tarik &amp; lepas foto di sini, atau klik untuk memilih file
                 </span>
                 <span className="font-body text-body-sm text-light-on-surface-variant">
                     Opsional. JPG, PNG, atau WEBP, maksimal 5 MB per foto.
@@ -150,7 +149,10 @@ export function ReviewPhotoUploader({
                 </div>
             ) : null}
 
-            <FieldError id="review-images-error" message={clientError ?? error} />
+            <FieldError
+                id="review-images-error"
+                message={clientError ?? error}
+            />
         </div>
     );
 }

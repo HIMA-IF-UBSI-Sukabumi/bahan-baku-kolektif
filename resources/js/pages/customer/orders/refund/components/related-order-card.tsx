@@ -27,7 +27,9 @@ export function RelatedOrderCard({ order }: RelatedOrderCardProps) {
                 )}
 
                 <div className="min-w-0 flex-1">
-                    <p className="font-body text-label-lg text-warm-brown">{order.poolTitle}</p>
+                    <p className="font-body text-label-lg text-warm-brown">
+                        {order.poolTitle}
+                    </p>
                     <p className="mt-0.5 font-body text-body-sm text-light-on-surface-variant">
                         {order.quantity} {order.unit} • {order.subtotalLabel}
                     </p>
@@ -36,7 +38,7 @@ export function RelatedOrderCard({ order }: RelatedOrderCardProps) {
 
             <Link
                 href={order.detailUrl}
-                className="inline-flex w-full items-center justify-center rounded border border-card-border bg-pale-cream px-4 py-2.5 font-body text-label-lg text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
+                className="duration-state-change inline-flex w-full items-center justify-center rounded border border-card-border bg-pale-cream px-4 py-2.5 font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:bg-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber"
             >
                 Lihat Detail Pesanan
             </Link>

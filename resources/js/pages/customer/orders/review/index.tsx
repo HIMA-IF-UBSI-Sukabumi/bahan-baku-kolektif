@@ -151,7 +151,11 @@ export default function WriteReviewPage({
                             <StarRatingSelector
                                 value={form.data.rate}
                                 onChange={handleRatingChange}
-                                error={ratingError ?? serverRatingError ?? undefined}
+                                error={
+                                    ratingError ??
+                                    serverRatingError ??
+                                    undefined
+                                }
                                 groupRef={starGroupRef}
                             />
 
@@ -184,8 +188,8 @@ export default function WriteReviewPage({
                                     className="w-full rounded border border-card-border bg-light-surface-container-lowest p-3 font-body text-body-md text-warm-brown placeholder:text-light-on-surface-variant focus:border-harvest-amber focus:ring-2 focus:ring-harvest-amber focus:outline-none sm:p-3.5"
                                 />
                                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                                    Contoh: kualitas, kemasan, kesesuaian
-                                    dengan deskripsi.
+                                    Contoh: kualitas, kemasan, kesesuaian dengan
+                                    deskripsi.
                                 </p>
                                 <FieldError
                                     id="review-description-error"
@@ -206,14 +210,14 @@ export default function WriteReviewPage({
                             <div className="flex flex-col-reverse gap-2.5 border-t border-card-border pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3 sm:pt-2">
                                 <Link
                                     href={orderDetailUrl}
-                                    className="inline-flex w-full cursor-pointer items-center justify-center rounded border border-card-border bg-light-surface-container-lowest px-5 py-3 font-body text-label-lg text-warm-brown transition-colors duration-state-change ease-state-change hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:w-auto"
+                                    className="duration-state-change inline-flex w-full cursor-pointer items-center justify-center rounded border border-card-border bg-light-surface-container-lowest px-5 py-3 font-body text-label-lg text-warm-brown transition-colors ease-state-change hover:bg-pale-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber sm:w-auto"
                                 >
                                     Batal
                                 </Link>
                                 <button
                                     type="submit"
                                     disabled={submitting || form.processing}
-                                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-harvest-amber px-5 py-3 font-body text-label-lg text-on-harvest-amber transition-colors duration-state-change ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                                    className="duration-state-change inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-harvest-amber px-5 py-3 font-body text-label-lg text-on-harvest-amber transition-colors ease-state-change hover:bg-amber-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-amber disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                                 >
                                     {submitting || form.processing ? (
                                         <>

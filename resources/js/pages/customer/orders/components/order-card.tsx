@@ -3,7 +3,13 @@ import { AlertTriangle, Clock, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrderCardItem } from '../types';
 import { formatRemainingTime, useCountdown } from '@/hooks/use-countdown';
-import { payment as paymentRoute, show as orderShowRoute, deliveryRetry, refund as refundRoute, review as reviewRoute } from '@/routes/customer/orders';
+import {
+    payment as paymentRoute,
+    show as orderShowRoute,
+    deliveryRetry,
+    refund as refundRoute,
+    review as reviewRoute,
+} from '@/routes/customer/orders';
 import { OrderStatusBadge } from './order-status-badge';
 
 interface OrderCardProps {
@@ -176,17 +182,24 @@ export function OrderCard({ order }: OrderCardProps) {
                                     : 'Waktu pembayaran habis'}
                             </span>
                         </span>
-                        <Link
-                            href={paymentRoute.url({
-                                participant: order.id,
-                            })}
-                            className={cn(
-                                primaryActionClass,
-                                'w-full sm:w-auto',
-                            )}
-                        >
-                            Bayar Sekarang
-                        </Link>
+                        {order.canPay ? (
+                            <Link
+                                href={paymentRoute.url({
+                                    participant: order.id,
+                                })}
+                                className={cn(
+                                    primaryActionClass,
+                                    'w-full sm:w-auto',
+                                )}
+                            >
+                                Bayar Sekarang
+                            </Link>
+                        ) : (
+                            <span className="font-body text-body-sm text-light-on-surface-variant">
+                                Pembayaran tidak tersedia untuk pool yang sudah
+                                berakhir.
+                            </span>
+                        )}
                     </div>
                 ) : null}
 
@@ -237,7 +250,9 @@ export function OrderCard({ order }: OrderCardProps) {
                                 Lacak Pengiriman
                             </Link>
                             <Link
-                                href={orderShowRoute.url({ participant: order.id })}
+                                href={orderShowRoute.url({
+                                    participant: order.id,
+                                })}
                                 className={cn(
                                     secondaryActionClass,
                                     'w-full sm:w-auto',

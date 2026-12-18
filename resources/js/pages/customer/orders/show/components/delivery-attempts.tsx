@@ -30,8 +30,13 @@ function formatDate(value: string | null): string {
 
 export function DeliveryAttempts({ attempts }: DeliveryAttemptsProps) {
     return (
-        <div id="percobaan-sebelumnya" className="flex scroll-mt-24 flex-col gap-3 border-t border-card-border pt-4">
-            <h3 className="font-headline text-title-md text-warm-brown">Riwayat Percobaan Pengiriman</h3>
+        <div
+            id="percobaan-sebelumnya"
+            className="flex scroll-mt-24 flex-col gap-3 border-t border-card-border pt-4"
+        >
+            <h3 className="font-headline text-title-md text-warm-brown">
+                Riwayat Percobaan Pengiriman
+            </h3>
 
             <div className="flex flex-col gap-3">
                 {attempts.map((attempt) => {
@@ -50,7 +55,10 @@ export function DeliveryAttempts({ attempts }: DeliveryAttemptsProps) {
                                 </p>
                                 {attempt.isFailed ? (
                                     <span className="inline-flex items-center gap-1 rounded-full bg-light-tertiary-container px-2.5 py-1 font-body text-label-sm text-danger-red">
-                                        <AlertTriangle className="size-3.5" aria-hidden="true" />
+                                        <AlertTriangle
+                                            className="size-3.5"
+                                            aria-hidden="true"
+                                        />
                                         Gagal
                                     </span>
                                 ) : (
@@ -63,7 +71,9 @@ export function DeliveryAttempts({ attempts }: DeliveryAttemptsProps) {
                             <dl className="mt-2 flex flex-col gap-1 font-body text-body-sm text-light-on-surface-variant">
                                 <div className="flex justify-between gap-3">
                                     <dt>Kurir</dt>
-                                    <dd className="text-warm-brown">{attempt.courierName ?? '-'}</dd>
+                                    <dd className="text-warm-brown">
+                                        {attempt.courierName ?? '-'}
+                                    </dd>
                                 </div>
                                 <div className="flex justify-between gap-3">
                                     <dt>Resi</dt>
@@ -73,19 +83,24 @@ export function DeliveryAttempts({ attempts }: DeliveryAttemptsProps) {
                                 </div>
                                 <div className="flex justify-between gap-3">
                                     <dt>Dibuat</dt>
-                                    <dd className="text-warm-brown">{formatDate(attempt.createdAt)}</dd>
+                                    <dd className="text-warm-brown">
+                                        {formatDate(attempt.createdAt)}
+                                    </dd>
                                 </div>
                                 {attempt.failedAt ? (
                                     <div className="flex justify-between gap-3">
                                         <dt>Gagal pada</dt>
-                                        <dd className="text-danger-red">{formatDate(attempt.failedAt)}</dd>
+                                        <dd className="text-danger-red">
+                                            {formatDate(attempt.failedAt)}
+                                        </dd>
                                     </div>
                                 ) : null}
                             </dl>
 
                             {previousAttempt ? (
                                 <p className="mt-2 font-body text-label-sm text-light-on-surface-variant">
-                                    Lanjutan dari percobaan ke-{previousAttempt.attemptNumber}
+                                    Lanjutan dari percobaan ke-
+                                    {previousAttempt.attemptNumber}
                                 </p>
                             ) : null}
                         </article>

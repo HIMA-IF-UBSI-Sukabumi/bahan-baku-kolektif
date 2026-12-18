@@ -2,6 +2,7 @@
 
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
+use App\Models\Notification;
 use App\Models\Supplier;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -72,6 +73,12 @@ test('admin can approve a supplier and the decision is audited', function () {
         ->and($supplier->verified_at)->not->toBeNull()
         ->and($supplier->verified_by)->toBe($admin->id)
         ->and($supplier->rejection_reason)->toBeNull();
+
+    $notification = Notification::query()
+        ->where('user_id', $supplier->user_id)
+        ->where('notification_type', 'VERIFICATION_APPROVED')
+        ->firstOrFail();
+    expect($notification->message)->toContain('disetujui');
 });
 
 test('admin cannot reject a supplier without a reason', function () {
@@ -107,6 +114,12 @@ test('admin can reject a supplier with a reason and the decision is audited', fu
         ->and($supplier->rejection_reason)->toBe($reason)
         ->and($supplier->verified_at)->not->toBeNull()
         ->and($supplier->verified_by)->toBe($admin->id);
+
+    $notification = Notification::query()
+        ->where('user_id', $supplier->user_id)
+        ->where('notification_type', 'VERIFICATION_REJECTED')
+        ->firstOrFail();
+    expect($notification->message)->toContain($reason);
 });
 
 test('guests are redirected and non-admin roles cannot access supplier verification', function (UserRole $role) {

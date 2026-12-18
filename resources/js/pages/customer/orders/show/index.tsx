@@ -32,7 +32,10 @@ export default function OrderDetailPage({
         <>
             <Head title="Detail Pesanan" />
 
-            <CustomerLayout title="Detail Pesanan" notificationCount={notificationCount}>
+            <CustomerLayout
+                title="Detail Pesanan"
+                notificationCount={notificationCount}
+            >
                 <div className="flex flex-col gap-4 sm:gap-6">
                     <FlashNotice message={flash.success} tone="success" />
                     <FlashNotice message={flash.info} tone="info" />
@@ -61,7 +64,9 @@ export default function OrderDetailPage({
 
                     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
                         <div className="flex flex-col gap-6 lg:col-span-7">
-                            {delivery ? <TrackingCard delivery={delivery} /> : null}
+                            {delivery ? (
+                                <TrackingCard delivery={delivery} />
+                            ) : null}
 
                             <ShippingAddressCard address={address} />
                         </div>

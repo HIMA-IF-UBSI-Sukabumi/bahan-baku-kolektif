@@ -60,10 +60,7 @@ export function ProductSummaryCard({
 
             {receivedLabel ? (
                 <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-savings-bg px-2.5 py-1 font-body text-label-sm text-savings-green sm:px-3 sm:py-1.5">
-                    <CheckCircle2
-                        className="size-3.5"
-                        aria-hidden="true"
-                    />
+                    <CheckCircle2 className="size-3.5" aria-hidden="true" />
                     <span className="tabular-nums">
                         Diterima pada {receivedLabel}
                     </span>

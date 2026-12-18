@@ -38,19 +38,31 @@ function formatDate(value: string | null): string | null {
     return dateFormatter.format(date);
 }
 
-function statusBadge(state: RefundHeroCardProps['state']): { label: string; className: string } {
+function statusBadge(state: RefundHeroCardProps['state']): {
+    label: string;
+    className: string;
+} {
     if (state === 'completed') {
-        return { label: 'Selesai', className: 'bg-savings-bg text-savings-green' };
+        return {
+            label: 'Selesai',
+            className: 'bg-savings-bg text-savings-green',
+        };
     }
 
     if (state === 'failed') {
-        return { label: 'Gagal', className: 'bg-light-error-container text-danger-red' };
+        return {
+            label: 'Gagal',
+            className: 'bg-light-error-container text-danger-red',
+        };
     }
 
     return { label: 'Diproses', className: 'bg-warm-cream text-amber-hover' };
 }
 
-function heroCopy(state: RefundHeroCardProps['state'], completedAt: string | null): { title: string; description: string } {
+function heroCopy(
+    state: RefundHeroCardProps['state'],
+    completedAt: string | null,
+): { title: string; description: string } {
     if (state === 'completed') {
         const completedLabel = formatDate(completedAt);
 
@@ -65,13 +77,15 @@ function heroCopy(state: RefundHeroCardProps['state'], completedAt: string | nul
     if (state === 'failed') {
         return {
             title: 'Refund gagal',
-            description: 'Dana belum dapat dikembalikan ke metode pembayaran awal kamu.',
+            description:
+                'Dana belum dapat dikembalikan ke metode pembayaran awal kamu.',
         };
     }
 
     return {
         title: 'Refund sedang diproses',
-        description: 'Dana akan dikembalikan otomatis ke metode pembayaran awal kamu.',
+        description:
+            'Dana akan dikembalikan otomatis ke metode pembayaran awal kamu.',
     };
 }
 
@@ -103,8 +117,12 @@ export function RefundHeroCard({
         <section className="flex flex-col gap-4 rounded-xl border border-card-border bg-light-surface-container-lowest p-5 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
-                    <h1 className="font-mono text-headline-md text-warm-brown tabular-nums">{code}</h1>
-                    <span className={`inline-flex items-center rounded-full px-3 py-1 font-body text-label-sm ${badge.className}`}>
+                    <h1 className="font-mono text-headline-md text-warm-brown tabular-nums">
+                        {code}
+                    </h1>
+                    <span
+                        className={`inline-flex items-center rounded-full px-3 py-1 font-body text-label-sm ${badge.className}`}
+                    >
                         {badge.label}
                     </span>
                 </div>
@@ -120,8 +138,12 @@ export function RefundHeroCard({
                     <StateIcon state={state} />
                 </span>
                 <div className="min-w-0 flex-1">
-                    <p className="font-headline text-title-md text-warm-brown">{copy.title}</p>
-                    <p className="mt-1 font-body text-body-sm text-medium-brown">{copy.description}</p>
+                    <p className="font-headline text-title-md text-warm-brown">
+                        {copy.title}
+                    </p>
+                    <p className="mt-1 font-body text-body-sm text-medium-brown">
+                        {copy.description}
+                    </p>
                     {state === 'processing' ? (
                         <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">
                             Estimasi 1–2 hari kerja
@@ -129,14 +151,17 @@ export function RefundHeroCard({
                     ) : null}
                     {reference ? (
                         <p className="mt-2 font-body text-body-sm text-warm-brown">
-                            Nomor referensi: <span className="font-mono tabular-nums">{reference}</span>
+                            Nomor referensi:{' '}
+                            <span className="font-mono tabular-nums">
+                                {reference}
+                            </span>
                         </p>
                     ) : null}
                 </div>
             </div>
 
             <div className="rounded-lg bg-pale-cream p-4">
-                <p className="font-body text-label-sm uppercase tracking-wide text-light-on-surface-variant">
+                <p className="font-body text-label-sm tracking-wide text-light-on-surface-variant uppercase">
                     Total Refund
                 </p>
                 <p className="mt-1 font-mono text-headline-md text-warm-brown tabular-nums">
