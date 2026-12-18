@@ -6,6 +6,7 @@ import {
     email as sendResetLink,
     request as forgotPasswordRoute,
 } from '@/routes/password';
+import { login as loginRoute } from '@/routes';
 import { LoginLayout } from './components/login-layout';
 import { AuthCard } from './reset-password/components/auth-card';
 
@@ -95,7 +96,7 @@ export default function ForgotPassword() {
 
                     <div className="border-t border-card-border pt-2 text-center">
                         <Link
-                            href={forgotPasswordRoute.url()}
+                            href={loginRoute.url()}
                             className="inline-flex items-center gap-1.5 font-body text-label-lg text-amber-hover hover:underline"
                         >
                             <ArrowLeft className="size-4" aria-hidden="true" />
