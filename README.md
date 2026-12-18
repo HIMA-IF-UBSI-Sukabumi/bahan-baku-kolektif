@@ -19,11 +19,12 @@ Aplikasi ini dibangun dengan arsitektur *full-stack* modern yang menggabungkan:
 
 ## Akun Uji / Auth User
 
-| Username | Password | Role |
-| :--- | :--- | :--- |
-| `admin123` | `admin123` | `admin` |
-| `user01` | `User1234` | `customer` |
-| `sumber-pangan-jaya` | `user1234` | `supplier` |
+| Username | Password | Role | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `admin123` | `admin123` | `admin` | - |
+| `user01` | `User1234` | `customer` | - |
+| `sumber-pangan-jaya` | `user1234` | `supplier` | supplier verified |
+| `supplier-baru` | `User1234` | `supplier` | supplier yang belum verified |
 
 ## Ringkasan Project
 
@@ -40,7 +41,7 @@ Aplikasi ini dibangun dengan arsitektur *full-stack* modern yang menggabungkan:
 
 ## Role Pengguna & Tanggung Jawab
 
-- **Admin:** Mengelola operasional platform serta memantau *pool*, pengguna, verifikasi *supplier*, transaksi, *delivery*, *refund*, dan *payout* sesuai kewenangan.
+- **Admin:** Mengelola operasional platform serta memantau *pool*, pengguna, verifikasi *supplier* (supplier yang ditolak verifikasi bisa ditinjau ulang di dashboard admin->verifikasi supplier), transaksi, *delivery*, *refund*, dan *payout* sesuai kewenangan.
 - **Customer:** Mendaftar, mengelola profil dan alamat, bergabung ke *pool*, melakukan pembayaran simulasi, memantau *delivery*, menyetujui/menolak *retry* pengiriman, memantau *refund*, dan memberi ulasan.
 - **Supplier (Penyelenggara Pool):** Mengelola profil usaha, produk, *pool*, persentase subsidi ongkir, menutup *pool* secara manual setelah MOQ tercapai, mengatur kurir (platform atau milik *supplier*), mengelola pengiriman & keputusan *retry*, serta mengajukan *payout*.
 
@@ -119,5 +120,16 @@ npm run dev               # Menjalankan Vite untuk pengembangan frontend
 php artisan migrate       # Menerapkan migrasi database terbaru
 npm run build             # Membuat aset frontend untuk aplikasi
 php artisan boost:install # Memasang atau membuat ulang konfigurasi agent Laravel Boost
+php artisan db:seed --class=JuryScenarioSeeder # Membuat data skenario uji juri
 
+```
+
+Seeder `JuryScenarioSeeder` menyiapkan data skenario pool, pengiriman, keputusan kirim ulang, dan payout untuk akun uji. Seeder dapat dijalankan kembali: jika data skenario sudah ada, proses akan berhenti tanpa membuat duplikat. Untuk membangun ulang skenario dari awal, reset hanya data milik seeder ini lalu jalankan kembali:
+
+```bash
+# Bash / macOS / Linux
+QA_JURY_SCENARIO_RESET=1 php artisan db:seed --class=JuryScenarioSeeder
+
+# PowerShell
+$env:QA_JURY_SCENARIO_RESET = "1"; php artisan db:seed --class=JuryScenarioSeeder; Remove-Item Env:QA_JURY_SCENARIO_RESET
 ```
