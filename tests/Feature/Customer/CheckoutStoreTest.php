@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CourierType;
 use App\Enums\ParticipantStatus;
 use App\Enums\PoolStatus;
 use App\Enums\UserRole;
@@ -10,6 +11,7 @@ use App\Models\CustomerAddress;
 use App\Models\Pool;
 use App\Models\PoolParticipant;
 use App\Models\Product;
+use App\Models\ShippingCourier;
 use App\Models\Supplier;
 use App\Models\User;
 use Carbon\CarbonInterface;
@@ -137,6 +139,27 @@ test('checkout store creates participant and first transaction with snapshots', 
     ]);
     expect($pool->fresh()->current_quantity)->toBe(50);
     expect($participant->reservation_expires_at->between(now()->addMinutes(29), now()->addMinutes(31)))->toBeTrue();
+});
+
+test('checkout store joins a pool that already has couriers attached', function () {
+    [$user, $pool, $address] = createCheckoutStoreFixture(currentQuantity: 0, targetQuantity: 100);
+
+    $courier = ShippingCourier::query()->create([
+        'courier_name' => 'JNE Cargo',
+        'courier_code' => 'JNE',
+        'courier_type' => CourierType::Platform,
+        'is_active' => true,
+    ]);
+    $pool->couriers()->attach($courier->id);
+
+    $this->actingAs($user)->post(route('customer.pools.checkout.store', $pool), [
+        'quantity' => 5,
+        'customer_address_id' => $address->id,
+    ])->assertRedirect();
+
+    $participant = PoolParticipant::query()->firstOrFail();
+    expect($participant->preferred_courier_id)->toBe($courier->id)
+        ->and($pool->fresh()->current_quantity)->toBe(5);
 });
 
 test('quantity above remaining quota is rejected', function () {

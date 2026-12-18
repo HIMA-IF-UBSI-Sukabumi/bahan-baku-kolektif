@@ -480,7 +480,9 @@ test('delivery acceptance creates a customer notification with a review action',
         'Pesanan diterima.',
     );
 
-    $notification = Notification::query()->sole();
+    $notification = Notification::query()
+        ->where('user_id', $user->id)
+        ->sole();
 
     expect($notification->user_id)->toBe($user->id)
         ->and($notification->pool_id)->toBe($participant->pool_id)

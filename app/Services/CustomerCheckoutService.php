@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\CourierType;
 use App\Enums\VerificationStatus;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
@@ -106,13 +107,26 @@ class CustomerCheckoutService
         int $quantity,
     ): array {
         return DB::transaction(function () use ($customer, $pool, $address, $quantity): array {
+            // Checkout saat ini belum punya pilihan kurir; pilih kurir aktif
+            // yang diizinkan pool (prioritas kurir platform) agar joinPool
+            // tidak menolak pool yang sudah punya kurir terdaftar.
+            $courier = $pool->couriers()
+                ->where('shipping_couriers.is_active', true)
+                ->orderByRaw(
+                    'CASE WHEN shipping_couriers.courier_type = ? THEN 0 ELSE 1 END',
+                    [CourierType::Platform->value],
+                )
+                ->orderBy('shipping_couriers.courier_name')
+                ->first();
+
             $participant = $this->reservations->joinPool(
                 $customer,
                 $pool,
                 $address,
                 $quantity,
-                $this->shipping->costFor($address),
+                (string) $this->shipping->costFor($address),
                 30,
+                $courier !== null ? (string) $courier->getKey() : null,
             );
 
             $transaction = $this->payments->createAttempt($participant, 'QRIS');

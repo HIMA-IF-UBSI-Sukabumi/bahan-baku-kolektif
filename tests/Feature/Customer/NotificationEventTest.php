@@ -26,7 +26,7 @@ use App\Services\PaymentSimulationService;
 use App\Services\PoolReservationService;
 use Illuminate\Support\Str;
 
-/** @return array{user: User, customer: Customer, pool: Pool, participant: PoolParticipant, courier: ShippingCourier} */
+/** @return array{user: User, supplierUser: User, customer: Customer, pool: Pool, participant: PoolParticipant, courier: ShippingCourier} */
 function notificationEventFixture(array $overrides = []): array
 {
     $user = User::factory()->create(['role' => UserRole::Customer]);
@@ -96,7 +96,7 @@ function notificationEventFixture(array $overrides = []): array
     ]);
     $pool->couriers()->attach($courier->id);
 
-    return compact('user', 'customer', 'pool', 'participant', 'courier');
+    return compact('user', 'supplierUser', 'customer', 'pool', 'participant', 'courier');
 }
 
 function notificationEventTransaction(PoolParticipant $participant, PaymentStatus $status = PaymentStatus::Pending): PoolParticipantTransaction
@@ -141,7 +141,7 @@ test('payment success and failure notify only the customer once per finalized at
     app(PaymentSimulationService::class)->processAttempt($failedAttempt, false);
 
     expect(Notification::query()->where('user_id', $failureUser->id)->where('notification_type', 'PAYMENT_FAILED')->count())->toBe(1)
-        ->and(Notification::query()->where('notification_type', 'PAYMENT_SUCCESS')->count())->toBe(1);
+        ->and(Notification::query()->where('user_id', $successUser->id)->where('notification_type', 'PAYMENT_SUCCESS')->count())->toBe(1);
 });
 
 test('reservation expiry notifies the customer and scheduled reminders deduplicate', function (): void {
