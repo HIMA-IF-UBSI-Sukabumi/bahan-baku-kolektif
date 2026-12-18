@@ -5,7 +5,7 @@
 Aplikasi ini dibangun dengan arsitektur *full-stack* modern yang menggabungkan:
 
 - **Backend & Routing:** Laravel (dengan Inertia.js sebagai *bridge* dan Wayfinder untuk *routing* terketik)
-- **Frontend:** React.js + Vite (antarmuka responsif *mobile* & *desktop*, termasuk referensi desain Stitch dan token Autumn Harvest)
+- **Frontend:** React (TypeScript) + Vite (antarmuka responsif *mobile* & *desktop*, termasuk referensi desain Stitch dan token Autumn Harvest)
 - **Database & Infrastruktur Data:** Supabase (PostgreSQL dengan UUID PK, `TIMESTAMPTZ`, `NUMERIC(14,2)`, serta dukungan transaksi *atomic* / RPC dan *scheduled job*)
 
 ## Table of Contents
